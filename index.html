@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="geoaltersense-api-base" content="https://asi-geoaltersense-mercury-gateway-node-api.arybit.co.ke" />
+
+  <title>GeoAlterSense™ | DIOS Mercury Exposure-Risk Intelligence</title>
+  <meta name="description" content="GeoAlterSense supports evidence-bounded Mercury environmental investigation planning with authorized measurements and contextual geospatial data. It does not confirm contamination, estimate human exposure, or provide clinical guidance." />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="author" content="Arybit Technologies" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="Mercury, environmental investigation, exposure-risk intelligence, geospatial evidence, field measurements, Kenya, GeoAlterSense" />
+  <link rel="canonical" href="https://asi-geoaltersense-dios-trust-portal.arybit.co.ke/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GeoAlterSense™ | Mercury Exposure-Risk Intelligence" />
+  <meta property="og:description" content="Evidence-bounded environmental investigation planning using authorized measurements and geospatial context. Not a contamination finding, exposure estimate, or clinical assessment." />
+  <meta property="og:url" content="https://asi-geoaltersense-dios-trust-portal.arybit.co.ke/" />
+  <meta property="og:site_name" content="GeoAlterSense™ | Mercury Exposure-Risk Intelligence" />
+  <meta property="og:image" content="https://asi-geoaltersense-dios-trust-portal.arybit.co.ke/img/arybit-geoaltersense-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GeoAlterSense™ | Mercury Exposure-Risk Intelligence" />
+  <meta name="twitter:description" content="Plan evidence-bounded Mercury environmental investigations. No contamination confirmation, exposure estimates, or clinical decisions." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="img/arybit-geoaltersense-icon.svg" type="image/svg+xml" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GeoAlterSense™ | Mercury Exposure-Risk Intelligence",
+    "applicationCategory": "Environmental Monitoring",
+    "operatingSystem": "Web",
+    "description": "GeoAlterSense™ supports evidence-bounded Mercury environmental investigation planning with authorized measurements and geospatial context. It does not confirm contamination or estimate human exposure.",
+    "author": {
+      "@type": "Organization",
+      "name": "Arybit Technologies"
+    }
+  }
+  </script>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="dns-prefetch" href="https://asi-geoaltersense-mercury-gateway-node-api.arybit.co.ke" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet" media="all" />
+
+  <!-- Bootstrap 5.3.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Leaflet for Geospatial -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin />
+
+  <!-- Production bundle consolidating the core, theme, layout, component, and responsive CSS modules. -->
+  <link rel="stylesheet" href="css/fsqspatialagent.css" />
+  <!-- Mercury workflow styles are maintained as a dedicated feature module. -->
+  <link rel="stylesheet" href="css/components/mercury-workspace.css" />
+  <link rel="stylesheet" href="css/components/map-first-workspace.css?v=20261129-0746" />
+  <link rel="stylesheet" href="css/vendor/leaflet-overrides.css" />
+</head>
+<body>
+
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Mobile Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       APP SHELL
+  ═══════════════════════════════════════════ -->
+  <div class="app-shell">
+
+    <!-- ── HEADER ── -->
+    <header class="app-header" role="banner">
+      <div class="header-left">
+        <span class="control-help-anchor control-help-anchor--right">
+          <button id="menuBtn" class="icon-btn menu-toggle-btn" type="button" aria-label="Open investigation history" aria-describedby="menuButtonHelp" aria-expanded="false" aria-controls="appSidebar">
+            <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+          </button>
+          <section class="leaflet-control-layers-list control-help-popup" id="menuButtonHelp">Open or close the investigation history sidebar.</section>
+        </span>
+
+        <a class="header-brand" href="https://asi-geoaltersense-dios-trust-portal.arybit.co.ke/" aria-label="GeoAlterSense Mercury Exposure-Risk Intelligence home">
+          <img src="img/arybit-geoaltersense-icon.svg" width="36" height="36" alt="GeoAlterSense Logo" class="brand-mark" />
+          <div class="brand-wordmark">
+            <div class="brand-main-row">
+              <span class="brand-name">GeoAlterSense</span>
+              <span class="brand-sub">™</span>
+            </div>
+            <div class="brand-sub-row">
+              <div class="system-status" id="systemStatus">
+                <div class="status-pulse" id="statusPulse" aria-hidden="true" data-state="checking"></div>
+              </div>
+              <span class="brand-name">DIOS</span>
+              <span id="liveText" class="status-label status-idle" title="Public gateway health status" role="status" aria-live="polite">Checking gateway…</span>
+            </div>
+          </div>
+        </a>
+        <div id="externalStatusPulses" class="external-status-pulses" role="group" aria-label="External service health"></div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-nav">
+          <span class="control-help-anchor control-help-anchor--left">
+            <button id="openMercuryAssistant" class="icon-btn" type="button" aria-label="Open Mercury investigation guidance" aria-describedby="assistantButtonHelp">
+              <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+            </button>
+            <section class="leaflet-control-layers-list control-help-popup" id="assistantButtonHelp">Open Mercury investigation guidance.</section>
+          </span>
+          <span class="control-help-anchor control-help-anchor--left">
+            <button id="openMercuryWorkspace" class="nav-link-btn" type="button" aria-label="Open GeoAlterSense Mercury investigation workspace" aria-describedby="mercuryWorkspaceButtonHelp">
+              <i class="bi bi-droplet-half" aria-hidden="true"></i>
+              <span>Mercury</span>
+            </button>
+            <section class="leaflet-control-layers-list control-help-popup" id="mercuryWorkspaceButtonHelp">Open Mercury investigation planning and evidence workflows.</section>
+          </span>
+          <span class="control-help-anchor control-help-anchor--left">
+            <button id="openProviderCredentials" class="nav-link-btn" type="button" aria-label="Configure dataset provider credentials" aria-describedby="providerCredentialsButtonHelp">
+              <i class="bi bi-key" aria-hidden="true"></i>
+              <span>Provider keys</span>
+            </button>
+            <section class="leaflet-control-layers-list control-help-popup" id="providerCredentialsButtonHelp">Configure dataset provider credentials.</section>
+          </span>
+          <span class="control-help-anchor control-help-anchor--left">
+            <button id="themeToggle" class="icon-btn" aria-label="Switch to light mode" aria-describedby="themeToggleButtonHelp">
+              <i class="bi bi-sun" aria-hidden="true"></i>
+            </button>
+            <section class="leaflet-control-layers-list control-help-popup" id="themeToggleButtonHelp">Switch between light and dark themes.</section>
+          </span>
+        </div>
+        <a href="/account/auth/login/index.html?redirect_to=..%2Findex.html" class="auth-btn" id="loginBtn">
+          <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+          <span>Sign In</span>
+        </a>
+        <a href="/account/auth/signup/index.html?redirect_to=..%2Findex.html" class="auth-btn auth-btn--primary" id="signupBtn">
+          <span>Get Started</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="https://account.arybit.co.ke/user/" class="user-avatar is-hidden" id="userAvatar" role="link" aria-label="User account" title="User">
+          <img id="avatarImage" src="img/arybit-geoaltersense-icon.svg" data-fallback-src="img/arybit-geoaltersense-icon.svg" alt="" referrerpolicy="no-referrer" />
+          <div class="avatar-status-dot is-visible" id="avatarStatusDot" aria-hidden="true"></div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="app-sidebar" id="appSidebar" role="complementary" aria-label="Mission control sidebar">
+
+      <!-- New workstream -->
+      <div class="sidebar-top">
+        <button id="newWorkstreamBtn" class="new-matter-btn" type="button">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          <span>New investigation</span>
+        </button>
+      </div>
+
+      <!-- Scrollable sidebar body -->
+      <div class="sidebar-scroll">
+        <!-- Workstream history -->
+        <div class="sidebar-section sidebar-section--flex">
+          <div class="section-label">
+            <i class="bi bi-clock-history" aria-hidden="true"></i>
+            Investigation history
+          </div>
+          <div class="workstream-list" id="workstreamList" role="list" aria-label="Investigation history" aria-live="polite" aria-busy="true">
+            <div class="workstream-empty" role="status">Loading investigation history…</div>
+          </div>
+        </div>
+
+      </div><!-- /sidebar-scroll -->
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="app-main" id="main-content" tabindex="-1" aria-label="GeoAlterSense Mercury investigation workspace">
+
+      <!-- Messages Container -->
+      <div class="messages-container" id="messagesContainer"></div>
+
+      <!-- Map View -->
+      <div id="map-view">
+        <!-- Map Container -->
+        <div id="map" role="application" aria-label="Geospatial context map. Demo explorer layers are not Mercury evidence."></div>
+
+        <div id="liveLocationControlAnchor" class="control-help-anchor map-location-control-anchor">
+          <button id="liveLocationBtn" class="map-location-button" type="button" aria-label="Center map on your current location. Long press to toggle live tracking" aria-describedby="liveLocationHelp" aria-pressed="false">
+            <i class="bi bi-crosshair" aria-hidden="true"></i>
+          </button>
+          <section class="leaflet-control-layers-list control-help-popup" id="liveLocationHelp">Tap to center the map on your location. Press and hold to start or stop live location tracking.</section>
+        </div>
+        <!-- Map HUD -->
+        <div class="map-hud">
+          <span class="control-help-anchor control-help-anchor--left bbox-hud-help">
+            <button class="hud-box" id="bboxHud" type="button" aria-describedby="bboxHudHelp" aria-controls="bboxHudHelp">BBOX: not set</button>
+            <section class="leaflet-control-layers-list control-help-popup" id="bboxHudHelp">
+              <strong>Bounding box (BBOX)</strong>
+              <p>Coordinates use WGS84 decimal degrees:</p>
+              <ul>
+                <li>West and east are longitude (-180 to 180).</li>
+                <li>South and north are latitude (-90 to 90).</li>
+              </ul>
+              <p>Draw a rectangle on the map or enter the bounds in the mission form.</p>
+              <dl class="bbox-help-values" id="bboxHelpValues">
+                <dt>West</dt><dd data-bbox-value="west">—</dd>
+                <dt>South</dt><dd data-bbox-value="south">—</dd>
+                <dt>East</dt><dd data-bbox-value="east">—</dd>
+                <dt>North</dt><dd data-bbox-value="north">—</dd>
+                <dt>Center</dt><dd data-bbox-value="center">—</dd>
+                <dt>Approx. width</dt><dd data-bbox-value="width">—</dd>
+                <dt>Approx. height</dt><dd data-bbox-value="height">—</dd>
+                <dt>Approx. area</dt><dd data-bbox-value="area">—</dd>
+              </dl>
+              <p class="bbox-help-calculation" id="bboxHelpCalculation">Enter valid west, south, east, and north bounds to calculate center, dimensions, and area.</p>
+            </section>
+          </span>
+          <div class="hud-box" id="coordDisplay">LAT — LON —</div>
+        </div>
+
+        <section class="aarab-brain-panel" id="aarabBrainPanel" aria-label="AARAB Brain log and Mercury investigation workspace" data-collapsed="true" data-pinned="false" data-workspace-open="false" data-workspace-view="brain" data-state="ready">
+          <div class="aarab-brain-heading">
+            <span class="control-help-anchor control-help-anchor--right brain-toggle-help">
+              <button class="aarab-brain-toggle" id="aarabBrainToggle" type="button" aria-label="Open AARAB Brain panel" aria-controls="aarabBrainLog mercuryWorkspace" aria-describedby="aarabBrainToggleHelp" aria-expanded="false">
+                <i class="bi bi-cpu" aria-hidden="true"></i>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="aarabBrainToggleHelp">Show or hide the AARAB Brain log and Mercury workspace.</section>
+            </span>
+            <h2><i class="bi bi-cpu" aria-hidden="true"></i> AARAB Brain</h2>
+            <span class="aarab-brain-status" id="aarabBrainStatus" role="status" aria-live="polite" data-state="ready">Ready</span>
+            <span class="control-help-anchor control-help-anchor--left brain-close-help">
+              <button class="aarab-brain-close" id="aarabBrainClose" type="button" aria-label="Collapse AARAB Brain panel" aria-describedby="aarabBrainCloseHelp">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="aarabBrainCloseHelp">Collapse the AARAB Brain panel.</section>
+            </span>
+          </div>
+          <div class="aarab-brain-heading aarab-brain-assistant-heading" id="aarabBrainAssistantHeading" hidden>
+            <span class="control-help-anchor control-help-anchor--right brain-toggle-help">
+              <button class="aarab-brain-toggle" id="aarabBrainAssistantToggle" type="button" aria-label="Collapse Mercury investigation guidance" aria-controls="aarabBrainLog mercuryWorkspace" aria-describedby="aarabBrainToggleHelp" aria-expanded="true">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+            </span>
+            <div class="mercury-assistant-panel-title">
+              <p class="mercury-eyebrow" id="mercuryPanelViewEyebrow">GeoAlterSense™ · Mercury investigation workflow</p>
+              <h2 id="mercuryPanelViewTitle"><i id="mercuryPanelViewIcon" class="bi bi-droplet-half" aria-hidden="true"></i> <span id="mercuryPanelViewTitleText">Mercury Exposure-Risk Intelligence</span></h2>
+            </div>
+            <span class="control-help-anchor control-help-anchor--left brain-close-help">
+              <button class="aarab-brain-close" id="aarabBrainAssistantClose" type="button" aria-label="Collapse Mercury investigation guidance" aria-describedby="aarabBrainCloseHelp">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </span>
+          </div>
+          <div class="aarab-brain-heading aarab-brain-assistant-heading" id="aarabBrainProviderHeading" hidden>
+            <span class="control-help-anchor control-help-anchor--right brain-toggle-help">
+              <button class="aarab-brain-toggle" id="aarabBrainProviderToggle" type="button" aria-label="Collapse provider credentials" aria-controls="aarabBrainLog mercuryWorkspace" aria-describedby="aarabBrainToggleHelp" aria-expanded="true">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+            </span>
+            <div class="mercury-assistant-panel-title">
+              <p class="mercury-eyebrow">GeoAlterSense™ · Provider configuration</p>
+              <h2 id="mercuryProviderPanelTitle"><i class="bi bi-key" aria-hidden="true"></i> Dataset provider credentials</h2>
+            </div>
+            <span class="control-help-anchor control-help-anchor--left brain-close-help">
+              <button class="aarab-brain-close" id="aarabBrainProviderClose" type="button" aria-label="Collapse provider credentials" aria-describedby="aarabBrainCloseHelp">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </span>
+          </div>
+          <nav class="aarab-brain-section-nav" aria-label="Mercury workspace sections">
+            <div class="mercury-section-heading aarab-brain-assistant-nav-heading">
+              <h3 id="mercuryAssistantTitle" tabindex="-1"><i class="bi bi-chat-square-text" aria-hidden="true"></i> AI-assisted Mercury workflow</h3>
+              <span class="mercury-dataset-state">Guidance, not scientific evidence</span>
+            </div>
+            <div class="aarab-brain-section-nav-actions">
+            <span class="control-help-anchor control-help-anchor--left">
+              <button id="mercuryDrawAoi" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Draw rectangular investigation area" aria-describedby="mercuryDrawAoiButtonHelp">
+                <i class="bi bi-bounding-box" aria-hidden="true"></i><span>Draw area</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryDrawAoiButtonHelp">Draw a rectangular investigation area on the map. This does not delineate a watershed or catchment.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left">
+              <button id="mercuryUseMapExtent" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Use current map extent as investigation area" aria-describedby="mercuryUseMapExtentButtonHelp">
+                <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span>Use map extent</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryUseMapExtentButtonHelp">Set the current rectangular map extent as the investigation area.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left">
+              <button id="mercurySearchImagery" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Search satellite scenes" aria-describedby="mercurySearchImageryButtonHelp">
+                <i class="bi bi-images" aria-hidden="true"></i><span>Search scenes</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercurySearchImageryButtonHelp">Search satellite scene metadata for the selected rectangular area. A search does not guarantee image acquisition.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left">
+              <button id="mercuryAssistantSubmit" class="btn btn-primary aarab-brain-workspace-action" type="button" aria-label="Compose an AI investigation objective" aria-describedby="mercuryAssistantSubmitButtonHelp">
+                <i class="bi bi-send" aria-hidden="true"></i><span>Ask AI</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryAssistantSubmitButtonHelp">Copy the default objective into the composer. Edit it and send it to the authenticated AARAB assistant.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-mission-nav-anchor">
+              <button id="mercuryMissionComposerTrigger" class="btn btn-primary aarab-brain-workspace-action" type="button" aria-label="Enter mission plan in composer" aria-describedby="mercuryMissionComposerHelp">
+                <i class="bi bi-chat-dots" aria-hidden="true"></i><span>Enter mission plan in composer</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryMissionComposerHelp">Enter authorized, pseudonymous mission data as JSON in the composer, then send it to create a pending plan. Approval is still required to run it.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-mission-nav-anchor">
+              <button id="approveMercuryMission" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Approve and run pending mission" aria-describedby="approveMercuryMissionHelp" hidden><i class="bi bi-play-circle" aria-hidden="true"></i><span>Approve and run</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="approveMercuryMissionHelp">Approve and start the pending mission using only its supplied evidence.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-mission-nav-anchor">
+              <button id="refreshMercuryMission" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Refresh mission status" aria-describedby="refreshMercuryMissionHelp" hidden><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh status</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="refreshMercuryMissionHelp">Fetch the latest status for the current Mercury mission.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-mission-nav-anchor">
+              <button id="downloadMercuryReport" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Download mission evidence report" aria-describedby="downloadMercuryReportHelp" hidden><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Download report</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="downloadMercuryReportHelp">Download the evidence-bounded PDF report for the current mission.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-mission-nav-anchor">
+              <button id="cancelMercuryMission" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Cancel current mission" aria-describedby="cancelMercuryMissionHelp" hidden><i class="bi bi-x-circle" aria-hidden="true"></i><span>Cancel mission</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="cancelMercuryMissionHelp">Request cancellation of the current Mercury mission.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-mission-nav-anchor">
+              <button id="retryMercuryMission" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Retry failed mission" aria-describedby="retryMercuryMissionHelp" hidden><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span>Retry mission</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="retryMercuryMissionHelp">Retry the failed mission when the service marks it eligible.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-mission-nav-anchor">
+              <button id="loadMercuryMissionHistory" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Reload recent mission history" aria-describedby="loadMercuryMissionHistoryHelp" aria-controls="mercuryMissionHistoryPanel" aria-expanded="false">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Reload history</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="loadMercuryMissionHistoryHelp">Reload the recent Mercury mission list.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-mission-nav-anchor">
+              <button id="loadMercuryEvidenceAtlas" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Load Mercury evidence report summary" aria-describedby="loadMercuryEvidenceAtlasHelp" aria-controls="mercuryEvidenceAtlasPanel" aria-expanded="false" disabled>
+                <i class="bi bi-file-earmark-bar-graph" aria-hidden="true"></i><span>Load report summary</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="loadMercuryEvidenceAtlasHelp">Load the evidence summary for the selected mission.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-provider-nav-anchor">
+              <button id="mercuryProviderCredentialsComposerTrigger" class="btn btn-primary aarab-brain-workspace-action" type="button" aria-label="Update credentials in composer" aria-describedby="mercuryProviderCredentialsComposerHelp">
+                <i class="bi bi-chat-dots" aria-hidden="true"></i><span>Update credentials in composer</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup mercury-provider-credentials-help" id="mercuryProviderCredentialsComposerHelp">
+                Enter a JSON object using provider field names, for example <code>{"worldpop_api_key":"…"}</code>.
+                Supported names: <code>worldpop_api_key</code>, <code>opentopography_api_key</code>,
+                <code>usgs_m2m_api_token</code>, <code>nasa_earthdata_token</code>, <code>cds_api_key</code>,
+                <code>un_population_api_key</code>, <code>healthsites_api_key</code>, <code>dhs_api_key</code>,
+                <code>mining_cadastre_api_token</code>, <code>national_environment_api_token</code>,
+                <code>copernicus_client_id</code>, <code>copernicus_client_secret</code>,
+                <code>copernicus_username</code>, and <code>copernicus_password</code>.
+                Submission goes directly to provider settings, never to the AI assistant. The composer is cleared after submission.
+              </section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-provider-nav-anchor">
+              <button id="clearMercuryProviderCredentials" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Remove all saved credentials" aria-describedby="clearMercuryProviderCredentialsHelp">
+                <i class="bi bi-trash3" aria-hidden="true"></i><span>Remove all saved credentials</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="clearMercuryProviderCredentialsHelp">Remove all saved provider credentials from your authenticated account. This action does not use the composer.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left">
+              <button id="openMercuryCatalog" class="nav-link-btn" type="button" aria-label="Browse catalogued context datasets" aria-describedby="mercuryCatalogButtonHelp">
+                <i class="bi bi-database" aria-hidden="true"></i>
+                <span>Catalog</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryCatalogButtonHelp">Browse and filter catalogued Mercury context datasets.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left aarab-brain-nav-action mercury-catalog-nav-anchor">
+              <button id="reloadMercuryCatalog" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Refresh catalog" aria-describedby="reloadMercuryCatalogHelp"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh catalog</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="reloadMercuryCatalogHelp">Refresh the catalogued Mercury context dataset list.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-catalog-nav-anchor">
+              <button id="mercuryCatalogComposerTrigger" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Filter catalog through composer" aria-describedby="mercuryCatalogComposerHelp"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Filter through composer</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryCatalogComposerHelp">Enter catalog search terms in the composer. This filters the loaded catalog locally and does not search for new datasets.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left">
+              <button id="openMercuryPriority" class="nav-link-btn" type="button" aria-label="Calculate exploratory investigation priority" aria-describedby="mercuryPriorityButtonHelp">
+                <i class="bi bi-bar-chart-steps" aria-hidden="true"></i>
+                <span>Priority</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryPriorityButtonHelp">Calculate an exploratory priority from caller-declared context indicators.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-priority-nav-anchor">
+              <button id="mercuryPriorityComposerTrigger" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Enter priority indicators through composer" aria-describedby="mercuryPriorityComposerHelp"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Enter indicators through composer</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryPriorityComposerHelp">Provide a pseudonymous AOI ID and at least three source-declared indicators as JSON in the composer.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left">
+              <button id="openMercuryMeasurement" class="nav-link-btn" type="button" aria-label="Validate environmental sample metadata" aria-describedby="mercuryMeasurementButtonHelp">
+                <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>
+                <span>Measurements</span>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryMeasurementButtonHelp">Validate authorized, pseudonymous environmental sample metadata.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left mercury-measurement-nav-anchor">
+              <button id="mercuryMeasurementComposerTrigger" class="btn btn-secondary aarab-brain-workspace-action" type="button" aria-label="Enter sample records through composer" aria-describedby="mercuryMeasurementComposerHelp"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Enter records through composer</span></button>
+              <section class="leaflet-control-layers-list control-help-popup" id="mercuryMeasurementComposerHelp">Enter 1–500 authorized, pseudonymous environmental sample records as a JSON array in the composer. Do not submit patient data or credentials.</section>
+            </span>
+            </div>
+          </nav>
+          <ol class="aarab-brain-log" id="aarabBrainLog" aria-label="Recent AARAB processing events" aria-live="polite" aria-relevant="additions">
+            <li class="aarab-brain-entry" data-state="ready">
+              <span class="aarab-brain-entry-text">Waiting for a request.</span>
+              <time class="aarab-brain-entry-time">Ready</time>
+            </li>
+          </ol>
+          <div class="aarab-brain-workspace-slot" id="aarabBrainWorkspaceSlot"></div>
+        </section>
+
+        <!-- Draw Hint -->
+        <div class="draw-hint" id="drawHint" role="status" aria-live="polite">
+          <div class="big"><i class="bi bi-bounding-box" aria-hidden="true"></i></div>
+          Draw a rectangular area of interest; this does not delineate a watershed
+        </div>
+
+        <!-- Thumbnail Panel -->
+        <div class="img-panel" id="imgPanel" role="dialog" aria-label="Scene thumbnail">
+          <button class="close-btn" aria-label="Close thumbnail" aria-describedby="thumbnailCloseHelp"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <section class="leaflet-control-layers-list control-help-popup thumbnail-close-help" id="thumbnailCloseHelp">Close the scene thumbnail.</section>
+          <img id="imgPreview" src="" alt="Scene thumbnail" />
+          <div class="img-title" id="imgTitle"></div>
+          <div class="img-meta" id="imgMeta"></div>
+          <button class="btn btn-primary" id="exportBtn" type="button" disabled>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open provider asset
+          </button>
+        </div>
+      </div>
+
+      <!-- ── COMPOSER UI ── -->
+      <div class="composer-dock" id="composerDock">
+
+        <!-- Status Bar -->
+        <div class="composer-status" id="statusBar" role="status" aria-live="polite" aria-atomic="true" style="padding:0;min-height:20px;"></div>
+
+        <!-- Main Composer -->
+        <div class="composer-box" id="composerBox">
+          <input type="file" id="fileInput" hidden="" multiple="" accept=".pdf,.doc,.docx,.txt,.rtf,.md,.geojson,.kml,.kmz,.tiff,.tif,.shp,.csv" />
+          <div class="composer-input-row">
+            <span class="control-help-anchor control-help-anchor--right">
+              <button class="composer-tool" id="attachBtn" type="button" aria-label="Attach geospatial documents" aria-describedby="attachButtonHelp">
+                <i class="bi bi-paperclip" aria-hidden="true"></i>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup media-help-popup" id="attachButtonHelp">
+                <span>Tap to select one or more geospatial documents to attach.</span>
+                <div id="filePreview" class="attachment-preview is-hidden" role="region" aria-label="Attached documents">
+                  <div id="fileAttachmentList" class="attachment-list" role="list" aria-live="polite"></div>
+                </div>
+              </section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--right">
+              <button class="composer-tool" id="cameraBtn" type="button" aria-label="Tap to take a photo or hold to record a video" aria-describedby="cameraButtonHelp">
+                <i class="bi bi-camera" aria-hidden="true"></i>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup media-help-popup" id="cameraButtonHelp">
+                <span id="cameraButtonHelpText">Tap to take a photo or press and hold to record a video without audio.</span>
+                <div id="cameraLivePreviewSlot"></div>
+                <div id="cameraAttachmentPreview" class="attachment-preview is-hidden" role="region" aria-label="Camera captures">
+                  <div id="cameraAttachmentList" class="attachment-list" role="list" aria-live="polite"></div>
+                </div>
+              </section>
+            </span>
+            <textarea id="prompt" class="composer-textarea" placeholder="Ask GeoAlterSense for help planning a bounded Mercury environmental investigation…" rows="1" maxlength="8000" aria-label="Message to GeoAlterSense investigation assistant" aria-describedby="composerHint" spellcheck="true" style="height:24px;"></textarea>
+            <span class="control-help-anchor control-help-anchor--left">
+              <button class="composer-tool voice-input-btn" id="micBtn" type="button" aria-label="Start voice input" aria-describedby="micButtonHelp" aria-pressed="false">
+                <i class="bi bi-mic" aria-hidden="true"></i>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup media-help-popup" id="micButtonHelp">
+                <span>Tap to dictate text. Press and hold to record audio; release to attach it.</span>
+                <div id="audioRecordingStatus" class="audio-recording-status" role="status" aria-live="polite" hidden>
+                  <i class="bi bi-record-circle" aria-hidden="true"></i> Recording audio…
+                </div>
+                <div id="audioAttachmentPreview" class="attachment-preview is-hidden" role="region" aria-label="Audio recordings">
+                  <div id="audioAttachmentList" class="attachment-list" role="list" aria-live="polite"></div>
+                </div>
+              </section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--left composer-send-anchor">
+              <button class="composer-send" id="sendBtn" type="button" aria-label="Send message" aria-describedby="sendButtonHelp">
+                <i class="bi bi-send-fill" aria-hidden="true"></i>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="sendButtonHelp">Send your message to the GeoAlterSense investigation assistant.</section>
+            </span>
+            <span class="control-help-anchor control-help-anchor--right composer-collapse-anchor">
+              <button class="composer-tool" id="composerCollapseBtn" type="button" aria-label="Collapse composer to send button" aria-describedby="composerCollapseHelp">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+              <section class="leaflet-control-layers-list control-help-popup" id="composerCollapseHelp">Collapse the composer to its send button. Your current message will be kept.</section>
+            </span>
+          </div>
+          <p class="composer-hint" id="composerHint">Use the microphone for voice input. Verify dictated details before sending.</p>
+        </div>
+      </div>
+
+      <!-- Reports View -->
+      <div class="reports-container" id="reports-view"></div>
+    </main>
+
+    <!-- ── RIGHT INSPECTOR ── -->
+    <aside class="app-inspector" id="intelligenceInspector" role="complementary" aria-label="Mission analysis and annotations">
+      <div class="inspector-rail">
+        <button class="inspector-tab active" data-panel="mission" type="button" aria-label="Mission details">
+          <i class="bi bi-map" aria-hidden="true"></i>
+          <span>Mission</span>
+        </button>
+        <button class="inspector-tab" data-panel="sources" type="button" aria-label="Data sources">
+          <i class="bi bi-database" aria-hidden="true"></i>
+          <span>Sources</span>
+        </button>
+        <button class="inspector-tab" data-panel="analysis" type="button" aria-label="Analysis results">
+          <div style="position:relative;">
+            <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+            <span>Analysis</span>
+            <span id="missionBadge" style="display:none;position:absolute;top:-4px;right:-8px;background:var(--danger,#ef4444);color:#fff;font-size:9px;width:16px;height:16px;border-radius:50%;line-height:16px;text-align:center;font-weight:600;"></span>
+          </div>
+        </button>
+        <button class="inspector-tab" data-panel="evidence" type="button" aria-label="Evidence">
+          <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+          <span>Evidence</span>
+        </button>
+        <button class="inspector-tab" data-panel="notes" type="button" aria-label="Mission notes">
+          <i class="bi bi-sticky" aria-hidden="true"></i>
+          <span>Notes</span>
+        </button>
+      </div>
+      <div class="inspector-body">
+
+        <!-- Mission Panel -->
+        <div class="inspector-panel active" id="panel-mission">
+          <div class="panel-header">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            General Explorer Mission
+          </div>
+          <div class="inspector-empty" role="note">
+            <p>This general explorer uses configured Gateway provider routes and is separate from Mercury workflows. Provider availability and coverage are confirmed only by returned data. Use the Mercury workspace—not this general mission form—for Mercury investigation plans.</p>
+          </div>
+          <div id="missionDetails">
+            <div class="form-group">
+              <label for="missionType">General mission type</label>
+              <select id="missionType">
+                <option value="mineral_exploration">Mineral exploration</option>
+                <option value="drilling">Drilling</option>
+                <option value="groundwater">Groundwater</option>
+                <option value="geothermal">Geothermal</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="missionPrompt">Objective</label>
+              <textarea id="missionPrompt" class="mission-objective-input" rows="3" placeholder="Describe the authorized general geospatial investigation objective."></textarea>
+            </div>
+            <div class="form-group">
+              <div class="bbox-coordinate-heading">
+                <span>Bounding box (BBOX)</span>
+                <span class="control-help-anchor control-help-anchor--left">
+                  <button class="bbox-help-trigger" type="button" aria-label="Help with bounding box coordinates" aria-describedby="bboxCoordinatesHelp">
+                    <i class="bi bi-question-circle" aria-hidden="true"></i>
+                  </button>
+                  <section class="leaflet-control-layers-list control-help-popup" id="bboxCoordinatesHelp">
+                    Enter WGS84 decimal-degree coordinates: west and east are longitude (-180 to 180),
+                    south and north are latitude (-90 to 90). West must be less than east, and south
+                    less than north. Use Draw to fill the bounds by dragging a rectangle on the map.
+                  </section>
+                </span>
+              </div>
+              <div class="coord-grid">
+                <div>
+                  <label for="bboxW">Min Lon (W)</label>
+                  <input type="number" id="bboxW" step="0.001" />
+                </div>
+                <div>
+                  <label for="bboxE">Max Lon (E)</label>
+                  <input type="number" id="bboxE" step="0.001" />
+                </div>
+                <div>
+                  <label for="bboxS">Min Lat (S)</label>
+                  <input type="number" id="bboxS" step="0.001" />
+                </div>
+                <div>
+                  <label for="bboxN">Max Lat (N)</label>
+                  <input type="number" id="bboxN" step="0.001" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Date Range</label>
+              <div class="coord-grid">
+                <input type="date" id="dateStart" />
+                <input type="date" id="dateEnd" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cloudCover">Max Cloud Cover: <span id="cloudVal">30%</span></label>
+              <input type="range" id="cloudCover" min="0" max="100" value="30" />
+            </div>
+            <div class="action-row">
+              <button id="drawBtn" class="btn btn-secondary">✏️ Draw</button>
+              <button id="locateBtn" class="btn btn-secondary">📍 Locate</button>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;">
+              <button id="searchBtn" class="btn btn-primary" style="flex:1;padding:8px;font-size:12px;">Search Gateway Scenes</button>
+              <button id="processBtn" class="btn btn-accent" style="flex:1;padding:8px;font-size:12px;background:linear-gradient(135deg,var(--brand-700,#4c1480),var(--brand-500,#9333ea));border:none;border-radius:var(--r-md,10px);color:#fff;font-weight:600;">🚀 Start Mission</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sources Panel -->
+        <div class="inspector-panel" id="panel-sources">
+          <div class="panel-header">
+            <i class="bi bi-database" aria-hidden="true"></i>
+            Data Sources
+          </div>
+          <div id="dataSourceContainer" style="max-height:400px;overflow-y:auto;">
+            <div class="inspector-empty">
+              <i class="bi bi-cloud" aria-hidden="true"></i>
+              <p>Loading available datasets...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis Panel -->
+        <div class="inspector-panel" id="panel-analysis">
+          <div class="panel-header">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            Gateway Scene Results <span id="resultCount" style="font-size:10px;color:var(--text-tertiary,#505870);margin-left:6px;"></span>
+          </div>
+          <div id="resultsList" style="max-height:400px;overflow-y:auto;">
+            <div class="inspector-empty">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <p>Search for satellite scenes to see results here</p>
+            </div>
+          </div>
+          <div class="panel-header" style="margin-top:16px;border-top:1px solid var(--border-subtle,rgba(255,255,255,0.055));padding-top:14px;">
+            <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
+            Active Missions
+          </div>
+          <div id="missionContainer" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="inspector-empty">
+              <i class="bi bi-box" aria-hidden="true"></i>
+              <p>No active missions. Start one from the Mission panel.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Evidence Panel -->
+        <div class="inspector-panel" id="panel-evidence">
+          <div class="panel-header">
+            <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+            Evidence & Provenance
+          </div>
+          <div id="evidenceContainer">
+            <div class="inspector-empty">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <p>Evidence and data provenance will appear here as missions progress.</p>
+            </div>
+          </div>
+          <div class="panel-header target-detail-heading">Selected Mission Target</div>
+          <div id="selectedTargetContainer" aria-live="polite">
+            <div class="inspector-empty">
+              <p>Select a mission target to inspect its returned recommendation details.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes Panel -->
+        <div class="inspector-panel" id="panel-notes">
+          <div class="panel-header">
+            <i class="bi bi-sticky-fill" aria-hidden="true"></i>
+            Mission Notes
+          </div>
+          <div class="notes-area">
+            <textarea id="matterNotes" class="notes-textarea" placeholder="Add field notes, observations, or annotations…" aria-label="Mission notes" spellcheck="true"></textarea>
+            <div class="notes-footer">
+              <span id="notesSaveStatus" class="notes-save-status"></span>
+              <button id="saveNotesBtn" class="save-notes-btn" type="button">
+                <i class="bi bi-floppy" aria-hidden="true"></i> Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- /app-shell -->
+
+  <section id="mercuryWorkspace" class="mercury-workspace" aria-labelledby="mercuryWorkspaceTitle" hidden>
+    <header class="mercury-workspace-header">
+      <div>
+        <p class="mercury-eyebrow">GeoAlterSense™ · Mercury investigation workflow</p>
+        <h2 id="mercuryWorkspaceTitle"><i class="bi bi-droplet-half" aria-hidden="true"></i> Mercury Exposure-Risk Intelligence</h2>
+      </div>
+    </header>
+    <p class="mercury-notice">
+      This workflow organizes authorized, caller-supplied environmental observations and
+      aggregate context for investigation planning. It does not confirm contamination, estimate
+      human exposure, establish health outcomes, or replace field and laboratory validation.
+    </p>
+    <div class="mercury-workspace-grid">
+      <section id="mercuryAssistantSection" class="mercury-section mercury-section-wide" aria-labelledby="mercuryAssistantTitle">
+        <p class="mercury-muted">
+          Use the composer to describe the investigation objective and send it to the authenticated
+          AARAB assistant. Select a rectangular area of interest (AOI); this map tool does not
+          delineate a watershed or catchment.
+        </p>
+        <p id="mercuryAssistantResult" class="mercury-result mercury-assistant-result" role="status" aria-live="polite">
+          Ready. Define the rectangular search AOI before querying the satellite data service. The service's imagery-acquisition status is reported only if it returns one.
+        </p>
+        <ul class="mercury-capability-list">
+          <li><strong>Current mission workflow:</strong> persistent mission plans, explicit approval, authorized supplied-evidence processing, measurement summaries, AOI-level population context, facility counts, and straight-line facility proximity.</li>
+          <li><strong>Not available:</strong> satellite acquisition, catchment delineation, mining-disturbance classification, population-grid analysis, road travel-time accessibility, contamination interpolation, exposure estimates, or health-outcome attribution.</li>
+        </ul>
+      </section>
+      <section id="mercuryMissionSection" class="mercury-section mercury-section-wide" aria-labelledby="mercuryMissionTitle">
+        <div class="mercury-section-heading">
+          <h3 id="mercuryMissionTitle" tabindex="-1"><i class="bi bi-clipboard2-check" aria-hidden="true"></i> Create an evidence-bounded investigation mission</h3>
+          <span class="mercury-dataset-state">Approval required</span>
+        </div>
+        <p class="mercury-muted">
+          Select the rectangular AOI and provide only authorized, pseudonymous environmental data
+          and aggregate context. Plans are private to the authenticated user and stored in the job
+          registry retention window. AI-assisted missions wait for an explicit approval action.
+        </p>
+        <p class="mercury-notice" role="note">
+          <strong>Maternal vulnerability context:</strong> population fields such as women aged
+          15–49, children under five, and estimated pregnancies are source-declared AOI aggregates;
+          maternal facility locations are contextual data. These inputs are not individual health
+          records and do not establish Mercury exposure, maternal vulnerability, clinical need, or
+          care eligibility. Small subgroup counts may be suppressed, which does not guarantee
+          anonymity. The separate Maternal Environmental Vulnerability Index (MEVI) prototype in
+          the Geospatial API is not called by this Portal or this Mercury workflow; its score is
+          experimental and unvalidated and must not guide care or resource allocation.
+        </p>
+        <p class="mercury-muted">Use the composer to enter the mission plan as JSON. Include an <code>aoi_id</code>, objective, and any authorized supplied evidence; the map AOI must be selected separately. Do not include person-level data or credentials.</p>
+        <form id="mercuryMissionForm" hidden>
+          <input id="mercuryMissionAoiId" name="aoiId" required maxlength="64" value="selected_aoi" pattern="[A-Za-z0-9_\\-]+" autocomplete="off">
+          <textarea id="mercuryMissionMeasurements">[]</textarea>
+          <textarea id="mercuryMissionPopulation"></textarea>
+          <textarea id="mercuryMissionFacilities">[]</textarea>
+          <textarea id="mercuryMissionRoadNodes">[]</textarea>
+          <textarea id="mercuryMissionRoadSegments">[]</textarea>
+          <input id="mercuryMissionUseGhsl" type="checkbox">
+          <input id="mercuryMissionGhslFilename">
+          <input id="mercuryMissionGhslYear" type="number">
+          <select id="mercuryMissionGhslUnits"><option value=""></option><option value="persons_per_pixel">Persons per pixel</option><option value="persons_per_square_kilometre">Persons per square kilometre</option></select>
+          <input id="mercuryMissionGhslResolution" type="number">
+          <textarea id="mercuryMissionCommunities">[]</textarea>
+          <textarea id="mercuryMissionMiningSites">[]</textarea>
+          <textarea id="mercuryMissionWaterContext">[]</textarea>
+        </form>
+        <p id="mercuryMissionResult" class="mercury-result" role="status" aria-live="polite"></p>
+        <section id="mercuryMissionHistoryPanel" aria-labelledby="mercuryMissionHistoryTitle" hidden>
+          <div class="mercury-history-heading">
+            <h4 id="mercuryMissionHistoryTitle"><i class="bi bi-clock-history" aria-hidden="true"></i> Recent missions</h4>
+          </div>
+          <p id="mercuryMissionHistoryStatus" class="mercury-muted" role="status" aria-live="polite"></p>
+          <div id="mercuryMissionHistory" class="mercury-mission-history" role="list" aria-label="Recent Mercury missions"></div>
+        </section>
+        <section id="mercuryEvidenceAtlasPanel" aria-labelledby="mercuryEvidenceAtlasTitle" hidden>
+          <div class="mercury-history-heading">
+            <h4 id="mercuryEvidenceAtlasTitle"><i class="bi bi-map" aria-hidden="true"></i> Mercury evidence atlas</h4>
+          </div>
+          <p class="mercury-muted">
+            Select a completed or partially completed mission above. This authenticated API-backed
+            view shows report metadata, missing evidence, and scientific limitations; it does not
+            calculate MEVI or display individual-level health information.
+          </p>
+          <p id="mercuryEvidenceAtlasStatus" class="mercury-muted" role="status" aria-live="polite">
+            Select a completed mission to load its evidence summary.
+          </p>
+          <div id="mercuryEvidenceAtlas" class="mercury-evidence-atlas" role="region" aria-labelledby="mercuryEvidenceAtlasTitle" aria-live="polite"></div>
+        </section>
+      </section>
+      <section id="mercuryProviderCredentialsSection" class="mercury-section" aria-labelledby="mercuryProviderCredentialsTitle">
+        <h3 id="mercuryProviderCredentialsTitle" tabindex="-1"><i class="bi bi-key" aria-hidden="true"></i> Dataset provider credentials</h3>
+        <p class="mercury-muted">
+          Update provider credentials through the composer. The values are sent directly to your
+          authenticated provider-settings endpoint and are not sent to the AARAB assistant. Saved
+          values are never displayed; only credentials used by selected datasets are passed to the
+          geospatial service.
+        </p>
+        <p id="mercuryProviderCredentialsStatus" class="mercury-result" role="status" aria-live="polite"></p>
+      </section>
+      <section id="mercuryCatalogSection" class="mercury-section" aria-labelledby="mercuryCatalogTitle">
+        <div class="mercury-section-heading">
+          <h3 id="mercuryCatalogTitle" tabindex="-1"><i class="bi bi-database" aria-hidden="true"></i> Catalogued context datasets</h3>
+        </div>
+        <input id="mercuryCatalogFilter" type="search" hidden autocomplete="off">
+        <p id="mercuryCatalogStatus" role="status" aria-live="polite">Catalog not loaded.</p>
+        <div id="mercuryCatalogList" class="mercury-catalog-list"></div>
+      </section>
+      <section id="mercuryPrioritySection" class="mercury-section" aria-labelledby="mercuryPriorityTitle">
+        <h3 id="mercuryPriorityTitle" tabindex="-1"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i> Exploratory investigation priority</h3>
+        <p class="mercury-muted">
+          Provide at least three normalized context indicators (0–1). Inputs are caller-declared
+          and are not independently verified. The result is not a mercury risk probability,
+          concentration, contamination finding, or diagnosis.
+        </p>
+        <p class="mercury-muted">Enter the pseudonymous AOI ID and at least three normalized, source-declared indicators in the composer as JSON. The input is validated before submission.</p>
+        <form id="mercuryPriorityForm" hidden>
+          <input name="aoiId" required maxlength="64" pattern="[A-Za-z][A-Za-z0-9_\\-]*" autocomplete="off">
+          <div id="mercuryIndicators" class="mercury-indicators"></div>
+        </form>
+        <p id="mercuryPriorityResult" class="mercury-result" role="status" aria-live="polite"></p>
+      </section>
+      <section id="mercuryMeasurementSection" class="mercury-section mercury-section-wide" aria-labelledby="mercuryMeasurementTitle">
+        <h3 id="mercuryMeasurementTitle" tabindex="-1"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i> Validate environmental sample metadata</h3>
+        <p class="mercury-muted">
+          Submit only authorized, pseudonymous environmental sample records. Human biomonitoring
+          records are not accepted. The service validates records in memory and returns aggregate
+          counts; it does not persist them or determine whether contamination is present.
+        </p>
+        <p class="mercury-muted">Enter an authorized JSON array of 1–500 pseudonymous environmental sample records in the composer. Do not include patient data, credentials, or records you are not authorized to submit.</p>
+        <form id="mercuryMeasurementForm" hidden>
+          <textarea id="mercuryMeasurementRecords" name="records" required spellcheck="false"></textarea>
+          <details class="mercury-schema-help">
+            <summary><i class="bi bi-list-check" aria-hidden="true"></i> View required environmental record fields</summary>
+            <ul>
+              <li>Sample: <code>sample_id</code>, <code>collection_date</code>, <code>matrix</code>, and <code>sampling_method</code>.</li>
+              <li>Location: finite WGS84 <code>latitude</code>/<code>longitude</code> and <code>coordinate_uncertainty_m</code>.</li>
+              <li>Result: <code>analyte</code>, supported <code>chemical_species</code> for mercury, <code>result</code> (null when censored), <code>unit</code>, and <code>qualifier</code>.</li>
+              <li>Quality and provenance: <code>laboratory</code>, <code>analytical_method</code>, <code>qa_status</code>, <code>source</code>, <code>permission_reference</code>, and <code>access_classification</code>.</li>
+              <li>Optional: <code>detection_limit</code>, <code>quantification_limit</code>, <code>measurement_uncertainty</code>, <code>sample_time_utc</code>, <code>sample_preparation_method</code>, <code>source_document</code>, and <code>chain_of_custody_reference</code>.</li>
+              <li>Allowed matrices: soil, sediment, surface_water, groundwater, tailings, fish_tissue, crop, and air. Use a supported species such as total_mercury, methylmercury, elemental_mercury, inorganic_mercury, mercury_vapor, or unspecified.</li>
+            </ul>
+          </details>
+        </form>
+        <p id="mercuryMeasurementResult" class="mercury-result" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </section>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" role="alert" aria-live="assertive" aria-atomic="true" id="toastContainer"></div>
+
+  <!-- ─── SCRIPTS ─── -->
+  <!-- Leaflet -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/georaster" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/georaster-layer-for-leaflet" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.0/dist/purify.min.js" defer></script>
+
+  <script src="js/runtime-config.js"></script>
+  <!-- GeoAlterSense Main App -->
+  <script type="module" src="js/fsqspatialagent.js?v=20261129-0746" charset="utf-8" crossorigin="anonymous"></script>
+
+</body>
+</html>

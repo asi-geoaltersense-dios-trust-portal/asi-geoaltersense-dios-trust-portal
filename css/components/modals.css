@@ -1,0 +1,833 @@
+/**
+ * modals.css - GeoAlterSense Modal Components
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * Styles for modal dialogs, confirm dialogs, camera modals, and overlays.
+ * 
+ * © 2026 Arybit Technologies. All rights reserved.
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MODAL OVERLAY
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+   .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background: var(--surface-overlay);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: modalFadeIn 0.2s ease both;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CONFIRM MODAL
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.confirm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: modalFadeIn 0.18s ease;
+}
+
+.confirm-modal {
+    width: min(440px, 100%);
+    background: var(--surface-base);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-xl);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-lg);
+    animation: modalSlideUp 0.22s ease;
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.confirm-modal.leaving {
+    animation: modalSlideDown 0.18s ease forwards;
+}
+
+@keyframes modalSlideDown {
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+/* ── Confirm Icon ── */
+.confirm-icon-area {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.confirm-icon-area.type-warn {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger);
+}
+
+.confirm-icon-area.type-info {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--info);
+}
+
+.confirm-icon-area.type-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success);
+}
+
+/* ── Confirm Content ── */
+.confirm-modal h3 {
+    text-align: center;
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.confirm-modal p {
+    text-align: center;
+    margin: 0 0 20px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* ── Confirm Actions ── */
+.confirm-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.confirm-actions button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--t-fast);
+    font-family: var(--font-ui);
+    font-size: 13px;
+}
+
+.confirm-actions button:hover {
+    transform: translateY(-1px);
+}
+
+.confirm-actions button:active {
+    transform: scale(0.96);
+}
+
+.btn-secondary {
+    background: var(--surface-raised);
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    background: var(--surface-hover);
+}
+
+.btn-primary.type-warn {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn-primary.type-warn:hover {
+    filter: brightness(1.06);
+}
+
+.btn-primary.type-info {
+    background: var(--info);
+    color: #fff;
+}
+
+.btn-primary.type-info:hover {
+    filter: brightness(1.06);
+}
+
+.btn-primary.type-success {
+    background: var(--success);
+    color: #fff;
+}
+
+.btn-primary.type-success:hover {
+    filter: brightness(1.06);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CAMERA MODAL
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.live-camera-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    z-index: 1100;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.82);
+    border: 0;
+    border-radius: 0;
+}
+
+.live-camera-modal .camera-modal-dialog {
+    width: min(760px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+    background: var(--surface-base);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.live-camera-modal video {
+    width: 100%;
+    max-height: calc(100vh - 120px);
+    aspect-ratio: 16 / 9;
+    background: #000;
+    object-fit: cover;
+    display: block;
+}
+
+.camera-modal {
+    width: 100%;
+    max-width: 540px;
+    background: var(--surface-base);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+#cameraPreview {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.camera-controls {
+    padding: 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    background: var(--surface-card);
+    flex-wrap: wrap;
+}
+
+.camera-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--r-md);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--t-fast);
+    font-family: var(--font-ui);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.camera-controls button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+.camera-controls button:active {
+    transform: scale(0.96);
+}
+
+.capture-btn {
+    background: var(--brand-600);
+    color: #fff;
+}
+
+.record-btn {
+    background: var(--danger);
+    color: #fff;
+}
+
+.cancel-btn {
+    background: var(--surface-raised);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-mid);
+}
+
+.cancel-btn:hover {
+    background: var(--surface-hover);
+}
+
+/* ── Waveform Visualizer ── */
+.waveform-visualizer {
+    width: 100%;
+    height: 80px;
+    background: var(--surface-root);
+    border: 1px solid var(--border-brand);
+    border-radius: var(--r-lg);
+    margin: 15px 0;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+    display: block;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EXECUTIVE DASHBOARD MODAL
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.exec-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background: rgba(7, 11, 19, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: modalFadeIn var(--t-fast) ease-out;
+}
+
+.exec-modal {
+    background: var(--surface-base);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-xl);
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+}
+
+.exec-modal .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.exec-modal .modal-header h2 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    margin: 0;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.exec-modal .modal-header h2 i {
+    color: var(--text-brand);
+}
+
+.exec-modal .close-modal {
+    background: none;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: var(--r-sm);
+    transition: all var(--t-fast);
+}
+
+.exec-modal .close-modal:hover {
+    background: var(--surface-raised);
+    color: var(--text-primary);
+}
+
+.exec-modal .modal-body {
+    padding: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* ── KPI Grid ── */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    padding: 24px;
+}
+
+.kpi-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    text-align: center;
+}
+
+.kpi-value {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-brand);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.kpi-card.risk .kpi-value {
+    color: var(--danger);
+}
+
+/* ── Dashboard Visuals ── */
+.dashboard-visuals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 24px 24px;
+}
+
+.chart-box {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    padding: 12px;
+    height: 180px;
+    position: relative;
+}
+
+/* ── Vertical Breakdown ── */
+.vertical-breakdown {
+    padding: 0 24px;
+    margin-bottom: 24px;
+}
+
+.vertical-breakdown h3 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+}
+
+.vertical-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface-raised);
+    border-radius: var(--r-md);
+    margin-bottom: 8px;
+}
+
+.vertical-row span:first-child {
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.vertical-row span:last-child {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ── Activity Feed ── */
+.activity-feed {
+    padding: 0 24px 24px;
+}
+
+.activity-feed h3 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activity-item {
+    padding: 12px 16px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.activity-feed .empty {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    text-align: center;
+    padding: 16px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE ADJUSTMENTS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 12px;
+    }
+
+    .confirm-modal {
+        padding: 20px 16px;
+        margin: 12px;
+        border-radius: var(--r-lg);
+    }
+
+    .confirm-modal h3 {
+        font-size: 16px;
+    }
+
+    .confirm-modal p {
+        font-size: 13px;
+    }
+
+    .confirm-actions button {
+        padding: 8px 14px;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    .confirm-icon-area {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .camera-modal {
+        max-width: 100%;
+        margin: 12px;
+        border-radius: var(--r-lg);
+    }
+
+    .camera-controls {
+        padding: 16px;
+        gap: 8px;
+    }
+
+    .camera-controls button {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .exec-modal {
+        max-width: 100%;
+        margin: 12px;
+        border-radius: var(--r-lg);
+    }
+
+    .exec-modal .modal-header {
+        padding: 16px 20px;
+    }
+
+    .exec-modal .modal-header h2 {
+        font-size: 18px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .kpi-value {
+        font-size: 26px;
+    }
+
+    .dashboard-visuals {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 0 16px 16px;
+    }
+
+    .vertical-breakdown {
+        padding: 0 16px;
+        margin-bottom: 16px;
+    }
+
+    .activity-feed {
+        padding: 0 16px 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .modal-overlay {
+        padding: 8px;
+    }
+
+    .confirm-modal {
+        padding: 16px 12px;
+        margin: 8px;
+        border-radius: var(--r-lg);
+    }
+
+    .confirm-modal h3 {
+        font-size: 14px;
+    }
+
+    .confirm-modal p {
+        font-size: 12px;
+        margin-bottom: 16px;
+    }
+
+    .confirm-actions button {
+        padding: 6px 12px;
+        font-size: 11px;
+        border-radius: 6px;
+    }
+
+    .confirm-icon-area {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .camera-controls {
+        padding: 12px;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .camera-controls button {
+        padding: 6px 10px;
+        font-size: 11px;
+        flex: 1;
+        min-width: 60px;
+        justify-content: center;
+    }
+
+    .exec-modal .modal-header {
+        padding: 12px 16px;
+    }
+
+    .exec-modal .modal-header h2 {
+        font-size: 16px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .kpi-card {
+        padding: 12px;
+        border-radius: var(--r-md);
+    }
+
+    .kpi-value {
+        font-size: 22px;
+    }
+
+    .kpi-label {
+        font-size: 9px;
+    }
+
+    .dashboard-visuals {
+        padding: 0 12px 12px;
+        gap: 8px;
+    }
+
+    .chart-box {
+        height: 140px;
+        padding: 8px;
+    }
+
+    .vertical-breakdown {
+        padding: 0 12px;
+        margin-bottom: 12px;
+    }
+
+    .vertical-row {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .vertical-row span:last-child {
+        font-size: 11px;
+    }
+
+    .activity-feed {
+        padding: 0 12px 12px;
+    }
+
+    .activity-item {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .exec-modal .close-modal {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .confirm-modal {
+        padding: 12px 10px;
+        border-radius: var(--r-lg);
+    }
+
+    .confirm-modal h3 {
+        font-size: 13px;
+    }
+
+    .confirm-modal p {
+        font-size: 11px;
+    }
+
+    .confirm-icon-area {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .confirm-actions {
+        gap: 6px;
+    }
+
+    .confirm-actions button {
+        padding: 4px 10px;
+        font-size: 11px;
+        border-radius: 6px;
+    }
+
+    .camera-modal {
+        border-radius: var(--r-lg);
+    }
+
+    .camera-controls {
+        padding: 8px;
+        gap: 4px;
+    }
+
+    .camera-controls button {
+        font-size: 10px;
+        padding: 4px 8px;
+        border-radius: var(--r-sm);
+    }
+
+    #cameraPreview {
+        aspect-ratio: 4/3;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 8px;
+    }
+
+    .kpi-card {
+        padding: 8px;
+    }
+
+    .kpi-value {
+        font-size: 18px;
+    }
+
+    .kpi-label {
+        font-size: 8px;
+    }
+
+    .chart-box {
+        height: 100px;
+    }
+
+    .vertical-row {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .vertical-row span:last-child {
+        font-size: 10px;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REDUCED MOTION
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay,
+    .confirm-modal-overlay {
+        animation: none !important;
+    }
+
+    .confirm-modal {
+        animation: none !important;
+    }
+
+    .confirm-modal.leaving {
+        animation: none !important;
+        opacity: 0;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRINT OVERRIDES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media print {
+    .modal-overlay,
+    .confirm-modal-overlay,
+    .exec-modal-overlay {
+        display: none !important;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   END OF FILE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */

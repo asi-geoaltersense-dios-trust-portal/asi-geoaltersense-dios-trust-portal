@@ -1,0 +1,183 @@
+/**
+ * reset.css - GeoAlterSense Reset & Base Styles
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * Modern CSS reset and base styles for the GeoAlterSense platform.
+ * Includes box-sizing, font rendering, and accessibility foundations.
+ * 
+ * © 2026 Arybit Technologies. All rights reserved.
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESET
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+   *,
+   *::before,
+   *::after {
+       box-sizing: border-box;
+       margin: 0;
+       padding: 0;
+   }
+   
+   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      HTML & BODY
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   
+   html {
+       height: 100%;
+       font-size: 14px;
+       -webkit-text-size-adjust: 100%;
+       text-size-adjust: 100%;
+       -webkit-tap-highlight-color: transparent;
+       scroll-behavior: smooth;
+   }
+   
+   body {
+       height: 100%;
+       background: var(--surface-root);
+       color: var(--text-primary);
+       font-family: var(--font-ui);
+       font-size: 14px;
+       line-height: 1.6;
+       overflow: hidden;
+       -webkit-font-smoothing: antialiased;
+       -moz-osx-font-smoothing: grayscale;
+       font-feature-settings: 'kern' 1, 'liga' 1;
+       text-rendering: optimizeLegibility;
+   }
+   
+   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      SCROLLBAR
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   
+   ::-webkit-scrollbar {
+       width: 3px;
+       height: 3px;
+   }
+   
+   ::-webkit-scrollbar-track {
+       background: transparent;
+   }
+   
+   ::-webkit-scrollbar-thumb {
+       background: var(--border-mid);
+       border-radius: 2px;
+   }
+   
+   ::-webkit-scrollbar-thumb:hover {
+       background: var(--border-strong);
+   }
+   
+   /* Firefox scrollbar */
+   * {
+       scrollbar-width: thin;
+       scrollbar-color: var(--border-mid) transparent;
+   }
+   
+   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      FOCUS
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   
+   :focus-visible {
+       outline: 2px solid var(--brand-400);
+       outline-offset: 2px;
+       border-radius: var(--r-sm);
+   }
+   
+   :focus:not(:focus-visible) {
+       outline: none;
+   }
+   
+   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      SKIP LINK
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   
+   .skip-link {
+       position: absolute;
+       top: -100%;
+       left: 16px;
+       z-index: 10000;
+       padding: 8px 16px;
+       background: var(--brand-600);
+       color: white;
+       border-radius: 0 0 var(--r-md) var(--r-md);
+       font-size: 13px;
+       font-weight: 600;
+       text-decoration: none;
+       transition: top var(--t-fast);
+   }
+   
+   .skip-link:focus {
+       top: 0;
+   }
+   
+   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      SELECTION
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   
+   ::selection {
+       background: var(--brand-500);
+       color: #fff;
+   }
+   
+   ::-moz-selection {
+       background: var(--brand-500);
+       color: #fff;
+   }
+   
+   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      RESPONSIVE FONT SIZE
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   
+   @media (max-width: 768px) {
+       html {
+           font-size: 13px;
+       }
+   }
+   
+   @media (max-width: 576px) {
+       html {
+           font-size: 12px;
+       }
+   }
+   
+   @media (max-width: 400px) {
+       html {
+           font-size: 11px;
+       }
+   }
+   
+   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      REDUCED MOTION
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   
+   @media (prefers-reduced-motion: reduce) {
+       *,
+       *::before,
+       *::after {
+           animation-duration: 0.01ms !important;
+           animation-iteration-count: 1 !important;
+           transition-duration: 0.01ms !important;
+       }
+   
+       html {
+           scroll-behavior: auto;
+       }
+
+       /* Comprehensive reduced motion support */
+       *,
+       *::before,
+       *::after {
+           animation-duration: 0.01ms !important;
+           animation-iteration-count: 1 !important;
+           transition-duration: 0.01ms !important;
+           scroll-behavior: auto !important;
+       }
+       .brand-mark, .welcome-glyph, .status-pulse, .typing-dot, .suggestion-card { animation: none !important; }
+       .composer-send:hover:not(:disabled) { transform: none !important; }
+   }
+   
+   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      END OF FILE
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */

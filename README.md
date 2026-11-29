@@ -1,188 +1,106 @@
-# GeoAlterSense — DIOS Trust Portal
+# GeoAlterSense™ Portal — Mercury Exposure-Risk Intelligence
 
-**Data Integrity, Oversight and Stewardship (DIOS)**
+Standalone HTML/CSS/JavaScript ES-module Portal for evidence-bounded Mercury environmental investigation planning. The authenticated Mercury workspace organizes mission plans, authorized environmental observations, aggregate context, provider settings, and data provenance. It does not confirm contamination, estimate human exposure, diagnose illness, or provide clinical guidance.
 
-A geospatial decision-support initiative for environmental evidence management, investigation prioritization, and accountable human-led oversight in mining-affected communities.
+The general geospatial explorer remains separate from Mercury mission planning. Dataset registry entries are request definitions, not proof of provider access or coverage. Data overlays render only authenticated provider responses; unsupported routes and unavailable providers produce explicit errors rather than local sample layers. Hard-coded mineral tender zones and pilot AOIs have been removed.
 
-[![Repository](https://img.shields.io/badge/GitHub-Public-blue?logo=github)](https://github.com/asi-geoaltersense-dios-trust-portal/asi-geoaltersense-dios-trust-portal)
-[![Status](https://img.shields.io/badge/Release-Not%20Production%20Accepted-orange)](#release-status)
+`js/controllers/AtlasData.js` contains only the authenticated Mercury evidence-report contract. Report summaries load from the selected mission's authenticated Gateway response.
 
-🌍 **Live Portal:** https://asi-geoaltersense-dios-trust-portal.arybit.co.ke/
+## Maternal vulnerability and MEVI
 
----
+Mercury mission population fields (such as women aged 15–49, children under five, and estimated pregnancies) are source-declared AOI-level aggregates. Maternal facility locations are contextual points. They do not measure an individual's exposure, maternal vulnerability, clinical need, or eligibility for care. Small subgroup suppression reduces disclosure risk but is not a guarantee of anonymity.
 
-## 1. Project Overview
+The Geospatial API source contains a separate authenticated Maternal Environmental Vulnerability Index (MEVI) prototype route. The Portal does not call it, and it is not part of the Mercury mission population summary. The prototype explicitly reports `experimental_unvalidated_screening`; it must not be used for care decisions, eligibility, or resource allocation.
 
-GeoAlterSense is a proposed geospatial intelligence and environmental decision-support platform designed to organize environmental evidence and help prioritize field investigations in mining-affected areas.
+## Included
 
-The initial pilot concept focuses on mercury-related environmental investigation in Kenyan artisanal and small-scale mining (ASM) contexts.
+- Responsive geospatial workspace with mission navigation, dataset controls, and a Leaflet map.
+- Mercury workflow dialog for authenticated mission plans, approval/status actions, measurement metadata validation, exploratory investigation-priority inputs, context-dataset discovery, and provider credentials.
+- API-backed Mercury evidence summary for a selected completed mission, showing report metadata, missing evidence, validation status, and limitations without exposing the full evidence payload or a MEVI score.
+- Evidence and uncertainty guardrails that distinguish supplied measurements from environmental proxies, aggregate context, and unavailable provider sources.
+- Theme toggle, authenticated mission creation, CSV exports, accessible dialog and navigation.
+- Guided Mercury assistant using authenticated `/mercury/assistant` and `/mercury/imagery/search` gateway routes, map AOI drawing/current extent, and backend satellite service search.
+- Request-driven AARAB Brain guidance using authenticated `/aarab/brain/process`; instructions remain advisory, with only explicit allowlisted dataset, AOI, and scene-search workflows dispatched by the portal.
+- Imagery collection choices loaded from authenticated `/stac/collections`; selected collections search through `/stac/search`, with returned scene footprints rendered on the map and provider assets opened only when a safe URL is supplied.
+- A full-canvas map with a compact floating composer, lightweight investigation-history drawer, and Mercury-focused navigation.
+- Optional browser speech recognition inserts dictated text into the composer for review; it does not send audio or submit dictated text automatically. Support depends on the browser and microphone permission.
+- Modular design tokens, CSS cascade layers, feature modules, core API boundaries, reusable map module.
 
-The DIOS Trust Portal introduces a governance-oriented approach to:
+## Run
 
-- Environmental evidence organization.
-- Geospatial investigation planning.
-- Data provenance and integrity.
-- Human-led review and oversight.
-- Transparent decision workflows.
-- Responsible environmental intelligence.
+ES modules require an HTTP server. From this folder:
 
-The platform is intended to support accountable investigation, not replace scientific testing or qualified human judgment.
+```bash
+python -m http.server 8080
+```
 
-## 2. Project Objectives
+Open http://localhost:8080/ . No npm install is required. The page loads third-party fonts, UI libraries, map libraries, and map tiles from external CDNs/providers; internet access and applicable provider terms are required for those assets.
 
-1. Improve organization and traceability of environmental evidence.
-2. Support identification of candidate areas for field investigation.
-3. Integrate authorized geospatial and environmental datasets.
-4. Promote transparent review and approval workflows.
-5. Support independent scientific validation.
-6. Strengthen responsible data stewardship and governance.
+## Provider data and mission limits
 
-## 3. System Architecture
+The Portal has no local synthetic imagery, sample EIKG graph, random alteration results, energy-sector fixture data, tender-zone polygons, or placeholder dataset geometries. General imagery discovery and scene search use the authenticated Gateway STAC routes; the guided Mercury workflow may use `/mercury/imagery/search`. Geological, geophysical, and borehole requests use the configured authenticated Gateway routes. Provider responses are rendered only when they contain GeoJSON or a supported tile/raster URL and valid bounds. Catalog presence is not proof of provider access, coverage, licensing, or scientific suitability. Unavailable routes and malformed responses are reported rather than replaced with local data.
 
-The referenced application architecture consists of four separately maintained components:
+The Mercury workspace persists plans through the authenticated Gateway and requires approval in manual/AI-assisted mode. Mission inputs must be authorized and source records are not independently verified. Population values are AOI-level aggregates; facility proximity uses supplied points and straight-line distance only. Small subgroup suppression reduces disclosure risk but is not a guarantee of anonymity. The guided assistant uses `/mercury/assistant`; satellite searches use `/mercury/imagery/search`, and scene discovery does not imply imagery acquisition. The live catalog may include discovered but unverified sources.
 
-| Component | Responsibility |
-|---|---|
-| DIOS Trust Portal | Browser-based user interface |
-| PHP Gateway | Authenticated API gateway |
-| Authentication API | Identity and user authentication |
-| Geospatial API | Geospatial processing and mission operations |
+The assistant provides bounded workflow guidance, not evidence. The map AOI is a rectangle, not a watershed delineation. The Mercury mission worker does not automatically acquire imagery, delineate hydrology, classify mining disturbance, interpolate mercury measurements, estimate exposures, infer health outcomes, or render analyzed Mercury layers. Completed missions offer an authenticated evidence summary with provenance and data gaps; it is not a complete scientific report. The Portal does not calculate or validate MEVI.
 
-The browser Portal communicates with the PHP Gateway, which coordinates authentication and geospatial API requests.
+## Integration into existing repository
 
-Production geospatial mission processing depends on Redis/RQ infrastructure and a compatible worker.
+1. Back up and diff existing `web-ui/platforms/Geoaltersense` files before merging. Do not overwrite working modules blindly.
+2. Keep existing platform routing and shell conventions; merge the provided feature views, design styles and shared map abstraction.
+3. Preserve the existing Leaflet `MapController` and map lifecycle; verify provider CRS, attribution, authentication, and coverage before rendering new tile/vector/raster services.
+4. Verify the configured Gateway routes and schemas against the deployed Gateway and Geospatial API, including authentication, CORS, provider credentials, and upstream error behavior.
+5. Continue validating mission orchestration, reporting, scientific provenance, and provider error/loading states against deployed services.
+6. Add unit, integration, browser and accessibility tests; set CSP and security headers at the server; confirm mobile and keyboard workflows.
+7. Do not treat a catalog entry or successful request as scientific validation or provider approval.
 
-## 4. Environmental Evidence Framework
+## Relevant source files
 
-GeoAlterSense distinguishes between different evidence categories.
+- `index.html` entry point and Portal content
+- `js/fsqspatialagent.js` main workspace shell and geospatial interactions
+- `js/controllers/MercuryController.js` authenticated Mercury workflow
+- `js/controllers/HealthController.js` service health indicators
+- `js/core/` API configuration, event bus, and telemetry
+- `css/` design tokens, layouts, and feature styles
+- `img/` local icons and images
 
-### Direct environmental observations
-Authorized soil, sediment and water measurements with appropriate provenance and quality assurance.
+No secrets or privileged credentials should ever be embedded in frontend assets.
 
-### Remote sensing and mining context
-Satellite imagery, surface changes and mining-related contextual information.
+## Browser observability
 
-### Terrain and hydrology
-Digital elevation models, drainage networks and catchment information.
+The portal emits structured production diagnostics to the browser console for UI
+click/change/submit events, API request and response status/timing, response data
+shapes, and runtime errors. Request bodies and response values are not logged;
+only shape/type metadata is recorded, and query strings and likely identifier
+path segments are excluded. Authentication, prompt, message, location, and
+measurement fields are excluded from data summaries.
 
-### Population and service context
-Aggregated demographic and public-service information, subject to privacy protections.
+Class-method call/completion traces are disabled by default because they can be
+high-volume. Enable them only for a controlled debugging session by setting
+`LOG_METHOD_CALLS: true` in `window.GEOALTERSENSE_CONFIG`. Set
+`LOGGING_ENABLED: false` to disable observability logging. These events are
+browser-console output only and are not centrally retained; a backend telemetry
+ingestion service is required for centralized production monitoring.
 
-### Exploratory model outputs
-Transparent, preliminary indicators used to support investigation planning.
 
-**Important:** Exploratory scores are not calibrated contamination probabilities or measurements of human exposure.
+## Interactive Leaflet map integration (October 2026)
 
-## 5. Mercury Exposure-Risk Intelligence
+The interactive Leaflet map uses third-party OSM, OpenTopoMap, and Esri basemap tiles, which require an internet connection and compliance with provider terms. Provider overlays are rendered only from actual returned GeoJSON or supported raster/tile responses. A basemap or catalog listing is not a scientific observation or Mercury evidence.
 
-The Mercury pilot concept explores how geospatial information can support environmental investigation planning in mining-affected communities.
-
-The platform does not:
-
-- Detect mercury directly from satellite imagery.
-- Confirm environmental contamination.
-- Measure individual human exposure.
-- Diagnose mercury poisoning or other diseases.
-- Establish causal relationships between mining and health outcomes.
-
-Environmental measurements, laboratory confirmation and qualified human interpretation remain essential.
-
-## 6. DIOS Governance Principles
-
-The Data Integrity, Oversight and Stewardship framework emphasizes:
-
-- Evidence provenance and traceability.
-- Authorized access and review responsibilities.
-- Jurisdiction-aware governance.
-- Separation of duties.
-- Evidence lifecycle management.
-- Privacy and retention controls.
-- Auditable human decisions.
-- Independent validation and accountability.
-
-Historical DIOS workflow concepts are retained for product discovery. Their presence does not establish that a production DIOS review, evidence-upload or audit service is currently deployed.
-
-## 7. Technology and Infrastructure
-
-The referenced system architecture includes:
-
-- Browser-based Portal.
-- PHP Gateway API.
-- Authentication API.
-- Python Geospatial API.
-- Redis.
-- RQ asynchronous job processing.
-- External geospatial data providers.
-
-External provider integrations depend on configuration, credentials, licensing, authorization and network availability.
-
-## 8. Security and Data Stewardship
-
-Production deployment requires appropriate controls for:
-
-- Authentication and authorization.
-- Tenant and jurisdiction isolation.
-- Credential protection.
-- Database and backup security.
-- Evidence access and retention.
-- API authorization.
-- Audit assurance.
-- Operational monitoring.
-
-Provider credentials do not independently establish permission to access or use external datasets.
-
-## 9. Proposed Pilot Evaluation
-
-Before operational deployment, the project requires:
-
-1. Agreement on the pilot geography.
-2. Environmental evidence availability assessment.
-3. Dataset licensing and rights review.
-4. Independent field and laboratory reference measurements.
-5. Defined scientific validation protocols.
-6. Spatial and temporal holdout evaluation.
-7. Uncertainty and geographic bias assessment.
-8. Approved operational thresholds and stop/go criteria.
-
-Any proposed pilot schedule or performance target must be evaluated rather than treated as an achieved result.
-
-## 10. Maternal and Environmental Health Considerations
-
-Environmental information may support broader public-health planning.
-
-However, geographic proxies cannot establish pregnancy status, individual exposure, diagnosis or clinical risk.
-
-Health-related applications require separate scientific, privacy and institutional review.
-
-## 11. Release Status
-
-**NOT PRODUCTION ACCEPTED**
-
-The referenced source architecture requires further verification, including:
-
-- Production API contract testing.
-- Tenant-isolation testing.
-- Worker lifecycle verification.
-- Database and secrets-management controls.
-- Deployment and rollback exercises.
-- Provider licensing and rights review.
-- Scientific validation.
-- Privacy and security sign-off.
-
-Source-code availability must not be interpreted as proof that every service or integration is operational.
-
-## 12. Project Vision
-
-GeoAlterSense aims to contribute to more transparent, evidence-driven and accountable environmental investigation.
-
-Through geospatial intelligence, responsible data stewardship and independent scientific validation, the initiative seeks to support better-informed environmental decisions in mining-affected communities.
+Layer visibility and heatmap opacity controls work with Leaflet overlays. Any future analytical layer must use authenticated, provenance-bearing data with validated CRS and explicit uncertainty. A dedicated server-side tile service is required for large raster imagery. No Mercury exposure analysis is executed by this generic explorer.
 
 ---
 
-**Project:** GeoAlterSense  
-**Governance Framework:** DIOS — Data Integrity, Oversight and Stewardship  
-**Initial Focus:** Mercury-related environmental investigation  
-**Geographic Focus:** Kenya  
-**Repository:** asi-geoaltersense-dios-trust-portal
+## Archive audit integration status
 
-*Building responsible environmental intelligence through evidence, transparency and human accountability.*
+## Production-readiness audit status — 12 November 2026
+
+No browser test harness or package manifest is included in this Portal. Verify deployed backend endpoints, authentication, provider errors, provenance, scientific outputs, and responsive/accessibility behavior before production use.
+
+The PHP Core autoloader is present, but the audit's Core health smoke test logged a PDO MySQL driver-related Memory Service initialization failure in its review runtime. The DIOS and MEVI APIs are prototypes, and this UI is not verified as integrated with them end to end. Do not treat API client modules or configured service URLs as proof of a working integration. Verify each route and schema against a running Gateway and Python service before promoting the UI.
+
+## Related documentation
+
+- [Mercury exposure-risk concept](../../geoalterSense-mercury-exposure-risk-intelligence.md) and [project overview](../../README.md)
+- [Architecture](../../docs/architecture/README.md) and [API contracts](../../docs/api-contracts/README.md)
+- [Demonstration scripts](../../demonstration/scripts/README.md) and [known limitations](../../release/known-limitations.md)

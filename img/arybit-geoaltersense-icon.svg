@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Arybit GeoAlterSense DIOS icon</title>
+<desc id="desc">Gold shield and check mark with a green leaf over a cyan geospatial globe on navy.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#12365b"/><stop offset="1" stop-color="#061326"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#d99a12"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#8cf4ff"/><stop offset="1" stop-color="#00a9df"/></linearGradient>
+ <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#b5f36a"/><stop offset="1" stop-color="#329c48"/></linearGradient>
+ <clipPath id="globe"><circle cx="256" cy="246" r="174"/></clipPath>
+</defs>
+<rect width="512" height="512" rx="100" fill="url(#bg)"/>
+<g fill="none" stroke="url(#cyan)" opacity=".8">
+ <ellipse cx="256" cy="246" rx="220" ry="92" stroke-width="5" transform="rotate(-24 256 246)"/>
+ <ellipse cx="256" cy="246" rx="198" ry="132" stroke-width="2.5" transform="rotate(28 256 246)"/>
+</g>
+<circle cx="256" cy="246" r="174" fill="#0b4162" stroke="url(#cyan)" stroke-width="7"/>
+<g clip-path="url(#globe)" fill="none" stroke="#58d8e8" opacity=".38">
+ <path d="M70 246h372M91 174h330M91 318h330" stroke-width="2"/>
+ <ellipse cx="256" cy="246" rx="82" ry="174" stroke-width="2"/>
+ <ellipse cx="256" cy="246" rx="145" ry="174" stroke-width="2"/>
+</g>
+<path d="M180 139l28-25 30 0 20 23-17 28-28 8-12 25-28-5-13-27z M277 180l28-19 38 9 15 25-18 23-31-4-13 22-29-11z M222 248l25-15 22 16-8 35-22 17-20-22z" fill="#73c978" opacity=".8"/>
+<path d="M256 139l129 48v105c0 86-55 145-129 181-74-36-129-95-129-181V187z" fill="#07182d" fill-opacity=".95" stroke="url(#gold)" stroke-width="13" stroke-linejoin="round"/>
+<path d="M184 270l49 49 99-111" fill="none" stroke="url(#gold)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M251 351c5-55 36-101 104-127-1 68-31 116-104 127z" fill="url(#leaf)" stroke="#d5ff9b" stroke-width="4"/>
+<path d="M254 347c29-37 56-63 88-91" fill="none" stroke="#174b2d" stroke-width="5" stroke-linecap="round"/>
+<circle cx="83" cy="112" r="6" fill="#7defff"/><circle cx="429" cy="358" r="6" fill="#7defff"/><circle cx="399" cy="91" r="4" fill="#f6c94d"/>
+</svg>

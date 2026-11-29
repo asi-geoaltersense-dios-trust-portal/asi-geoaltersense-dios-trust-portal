@@ -1,0 +1,788 @@
+/**
+ * main.css - GeoAlterSense Main Layout
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * Styles for the main application area including the map view, console,
+ * reports view, and main content containers.
+ * 
+ * © 2026 Arybit Technologies. All rights reserved.
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MAIN CONTAINER
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+   .app-main {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-root);
+    overflow: hidden;
+    position: relative;
+    height: calc(100vh - var(--header-h));
+    min-height: 0;
+    flex: 1;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MAP VIEW
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+#map-view {
+    display: flex !important;
+    flex: 1 !important;
+    position: relative !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+/* When map is loaded and there are no messages, map takes full height */
+body.map-loaded:not(:has(.msg-group)) #map-view {
+    flex: 1 1 100% !important;
+    height: 100% !important;
+}
+
+/* When messages are visible, map shares space */
+body.map-loaded:has(.msg-group) #map-view {
+    flex: 1 1 auto !important;
+    min-height: 300px !important;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MAP HUD (Heads-Up Display)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.map-hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.hud-box {
+    background: var(--surface-overlay);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 8px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-mid);
+    font: 500 11px/1 var(--font-mono);
+    color: var(--text-secondary);
+    pointer-events: auto;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DRAW HINT
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.draw-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    background: rgba(7, 11, 19, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 24px 32px;
+    border-radius: 16px;
+    border: 1px solid var(--border-brand);
+    text-align: center;
+    display: none;
+}
+
+.draw-hint.show {
+    display: block;
+}
+
+.draw-hint .big {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   IMAGE THUMBNAIL PANEL
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.img-panel {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--surface-base);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-lg);
+    padding: 16px;
+    max-width: 280px;
+    box-shadow: var(--shadow-lg);
+    display: none;
+}
+
+.img-panel.visible {
+    display: block;
+}
+
+.img-panel .close-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 16px;
+    cursor: pointer;
+    transition: color var(--t-fast);
+}
+
+.img-panel .close-btn:hover {
+    color: var(--text-primary);
+}
+
+.img-panel .img-preview {
+    width: 100%;
+    border-radius: var(--r-md);
+    margin-bottom: 8px;
+}
+
+.img-panel .img-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.img-panel .img-meta {
+    font-size: 10px;
+    color: var(--text-tertiary);
+}
+
+.img-panel .btn {
+    margin-top: 8px;
+    padding: 6px;
+    font-size: 10px;
+    width: 100%;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CONSOLE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.console {
+    flex-shrink: 0;
+    background: var(--surface-base);
+    border-top: 1px solid var(--border-subtle);
+    padding: 8px 16px;
+    max-height: 100px;
+    overflow-y: auto;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+}
+
+.log-line {
+    padding: 2px 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.log-line:last-child {
+    border-bottom: none;
+}
+
+.log-time {
+    color: var(--text-tertiary);
+    margin-right: 8px;
+    font-weight: 500;
+}
+
+.log-ok {
+    color: var(--success);
+}
+
+.log-err {
+    color: var(--danger);
+}
+
+.log-warn {
+    color: var(--warn);
+}
+
+.log-info {
+    color: var(--info);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REPORTS VIEW
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.reports-container {
+    display: none;
+    overflow-y: auto;
+    flex: 1;
+    background: var(--surface-root);
+    padding: 20px;
+}
+
+.reports-container.active {
+    display: block;
+}
+
+/* ── Report Loading State ── */
+.report-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 200px;
+    gap: 16px;
+    color: var(--text-secondary);
+}
+
+.report-loading .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-mid);
+    border-top-color: var(--brand-500);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Report Error State ── */
+.report-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 200px;
+    gap: 16px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.report-error i {
+    font-size: 48px;
+    color: var(--danger);
+}
+
+.report-error h3 {
+    font-size: 20px;
+    color: var(--text-primary);
+}
+
+.report-error p {
+    font-size: 14px;
+    max-width: 400px;
+}
+
+.report-error .btn {
+    margin-top: 8px;
+}
+
+/* ── Report Content ── */
+.reports-container h1,
+.reports-container h2,
+.reports-container h3,
+.reports-container h4 {
+    color: var(--text-primary);
+}
+
+.reports-container p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.reports-container img {
+    max-width: 100%;
+    border-radius: var(--r-md);
+}
+
+.reports-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+
+.reports-container th,
+.reports-container td {
+    padding: 8px 12px;
+    border: 1px solid var(--border-subtle);
+    text-align: left;
+}
+
+.reports-container th {
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.reports-container td {
+    color: var(--text-secondary);
+}
+
+.reports-container blockquote {
+    border-left: 4px solid var(--border-brand);
+    padding: 8px 16px;
+    margin: 12px 0;
+    background: var(--brand-glow-lg);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    color: var(--text-secondary);
+}
+
+.reports-container code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--surface-raised);
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+    color: var(--text-brand);
+}
+
+.reports-container pre {
+    background: var(--surface-base);
+    border: 1px solid var(--border-mid);
+    border-radius: var(--r-md);
+    padding: 12px 16px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SWITCH TO MAP BUTTON
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+#switchToMapBtn {
+    display: none;
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--brand-600);
+    color: #fff;
+    border: none;
+    border-radius: var(--r-md);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-brand);
+    transition: all var(--t-fast);
+    font-family: var(--font-ui);
+}
+
+#switchToMapBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--brand-glow);
+}
+
+#switchToMapBtn i {
+    margin-right: 6px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE ADJUSTMENTS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (max-width: 768px) {
+    .app-main {
+        height: calc(100vh - var(--header-h));
+    }
+
+    .console {
+        max-height: 80px;
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+
+    .hud-box {
+        font-size: 9px;
+        padding: 4px 8px;
+        border-radius: var(--r-sm);
+    }
+
+    .draw-hint {
+        padding: 16px 20px;
+        font-size: 12px;
+    }
+
+    .draw-hint .big {
+        font-size: 24px !important;
+    }
+
+    .img-panel {
+        bottom: 80px;
+        right: 12px;
+        max-width: 200px;
+        padding: 12px;
+    }
+
+    .img-panel .close-btn {
+        top: 6px;
+        right: 8px;
+        font-size: 14px;
+    }
+
+    .img-panel .img-title {
+        font-size: 11px;
+    }
+
+    .img-panel .img-meta {
+        font-size: 9px;
+    }
+
+    .reports-container {
+        padding: 12px;
+    }
+
+    #switchToMapBtn {
+        bottom: 80px;
+        right: 12px;
+        padding: 8px 14px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hud-box {
+        font-size: 8px;
+        padding: 3px 6px;
+        border-radius: var(--r-xs);
+    }
+
+    .console {
+        max-height: 60px;
+        padding: 4px 8px;
+        font-size: 9px;
+    }
+
+    .log-line {
+        padding: 1px 0;
+    }
+
+    .log-time {
+        font-size: 8px;
+        margin-right: 4px;
+    }
+
+    .img-panel {
+        max-width: 160px;
+        padding: 10px;
+        bottom: 72px;
+        right: 8px;
+    }
+
+    .img-panel .close-btn {
+        top: 4px;
+        right: 6px;
+        font-size: 12px;
+    }
+
+    .img-panel .img-title {
+        font-size: 10px;
+    }
+
+    .img-panel .img-meta {
+        font-size: 8px;
+    }
+
+    .img-panel .btn {
+        font-size: 9px;
+        padding: 4px 6px;
+        margin-top: 4px;
+    }
+
+    .draw-hint {
+        padding: 12px 16px;
+        font-size: 10px;
+        border-radius: 12px;
+        max-width: 80%;
+    }
+
+    .draw-hint .big {
+        font-size: 20px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .reports-container {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .reports-container h1 {
+        font-size: 18px;
+    }
+
+    .reports-container h2 {
+        font-size: 16px;
+    }
+
+    .reports-container h3 {
+        font-size: 14px;
+    }
+
+    .reports-container p {
+        font-size: 12px;
+    }
+
+    #switchToMapBtn {
+        bottom: 72px;
+        right: 8px;
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .console {
+        max-height: 40px;
+        padding: 2px 6px;
+        font-size: 8px;
+    }
+
+    .log-line {
+        padding: 0;
+        border-bottom: none;
+    }
+
+    .log-time {
+        font-size: 7px;
+        margin-right: 3px;
+    }
+
+    .hud-box {
+        font-size: 7px;
+        padding: 2px 5px;
+        border-radius: var(--r-xs);
+    }
+
+    .img-panel {
+        max-width: 130px;
+        padding: 8px;
+        bottom: 68px;
+        right: 6px;
+    }
+
+    .img-panel .close-btn {
+        top: 3px;
+        right: 4px;
+        font-size: 10px;
+    }
+
+    .img-panel .img-title {
+        font-size: 9px;
+    }
+
+    .img-panel .img-meta {
+        font-size: 7px;
+    }
+
+    .img-panel .btn {
+        font-size: 8px;
+        padding: 2px 4px;
+        margin-top: 2px;
+    }
+
+    .draw-hint {
+        padding: 8px 12px;
+        font-size: 9px;
+        border-radius: 10px;
+        max-width: 90%;
+    }
+
+    .draw-hint .big {
+        font-size: 16px !important;
+        margin-bottom: 2px !important;
+    }
+
+    #switchToMapBtn {
+        bottom: 68px;
+        right: 6px;
+        padding: 4px 10px;
+        font-size: 9px;
+    }
+
+    .reports-container {
+        padding: 6px;
+        font-size: 10px;
+    }
+    .reports-container h1 {
+        font-size: 16px;
+    }
+    .reports-container h2 {
+        font-size: 14px;
+    }
+    .reports-container h3 {
+        font-size: 12px;
+    }
+    .reports-container p {
+        font-size: 10px;
+    }
+}
+
+/* Default visibility for main content areas */
+.messages-container {
+    display: none; /* Hidden by default, shown when chat is active */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LANDSCAPE ORIENTATION OVERRIDES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .app-main {
+        height: calc(100vh - var(--header-h));
+    }
+
+    .console {
+        max-height: 40px;
+        padding: 2px 8px;
+        font-size: 9px;
+    }
+
+    .hud-box {
+        font-size: 8px;
+        padding: 3px 6px;
+    }
+
+    .img-panel {
+        bottom: 60px;
+        max-width: 150px;
+        padding: 8px;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRINT OVERRIDES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media print {
+    .app-main {
+        overflow: visible;
+        height: auto;
+    }
+
+    .console {
+        display: none !important;
+    }
+
+    .map-hud {
+        display: none !important;
+    }
+
+    .img-panel {
+        display: none !important;
+    }
+
+    .draw-hint {
+        display: none !important;
+    }
+
+    #switchToMapBtn {
+        display: none !important;
+    }
+
+    #map-view {
+        height: auto !important;
+        min-height: 400px;
+    }
+
+    #map {
+        height: 400px !important;
+    }
+
+    .reports-container {
+        display: block !important;
+        padding: 0 !important;
+    }
+
+    .reports-container.active {
+        display: block !important;
+    }
+}
+
+/* Default visibility for main content areas */
+#map-view {
+    display: flex; /* Visible by default */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   END OF FILE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EMERGENCY MAP VISIBILITY FIXES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* App main - full height */
+.app-main {
+    display: flex !important;
+    flex-direction: column !important;
+    height: calc(100vh - var(--header-h, 56px)) !important;
+    min-height: 400px !important;
+    overflow: hidden !important;
+}
+
+/* Map view - flex to fill space */
+#map-view {
+    flex: 1 1 auto !important;
+    min-height: 200px !important;
+    height: 100% !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Map - absolute to fill parent */
+#map {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    min-height: 200px !important;
+    z-index: 1 !important;
+}
+
+.leaflet-container {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Messages container - hidden by default, shown when needed */
+.messages-container {
+    display: none !important;
+}
+
+/* Show messages when they exist */
+.messages-container:has(.msg-group),
+.messages-container:has(.welcome-state) {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    max-height: 40vh !important;
+    overflow-y: auto !important;
+    padding: 16px !important;
+}
+
+/* When map loads and there are messages, share space */
+body.map-loaded .messages-container:has(.msg-group) {
+    display: flex !important;
+    max-height: 35vh !important;
+}
+
+/* When map loads and there are messages, map takes remaining space */
+body.map-loaded:has(.msg-group) #map-view {
+    flex: 1 1 auto !important;
+    min-height: 200px !important;
+}

@@ -1,0 +1,268 @@
+/**
+ * toasts.css - GeoAlterSense Toast Notifications
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * Styles for toast notification system including positioning,
+ * animations, and variant styles.
+ * 
+ * © 2026 Arybit Technologies. All rights reserved.
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOAST STACK
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+   .toast-stack {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    max-width: 100%;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOAST ITEM
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.toast-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-mid);
+    border-radius: var(--r-lg);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+    animation: toastSlide 0.28s var(--ease-out-quart) both;
+    pointer-events: auto;
+    min-width: 240px;
+    max-width: 360px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: opacity var(--t-fast), transform var(--t-fast);
+}
+
+.toast-item:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Toast Icon ── */
+.toast-item .toast-icon {
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* ── Toast Message ── */
+.toast-item span:not(.toast-icon) {
+    flex: 1;
+    word-break: break-word;
+}
+
+/* ── Toast Timestamp ── */
+.toast-item .toast-time {
+    font-size: 10px;
+    color: var(--text-tertiary);
+    margin-left: 12px;
+    flex-shrink: 0;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOAST VARIANTS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* Success */
+.toast-item.ok .toast-icon {
+    color: var(--success);
+}
+
+/* Error */
+.toast-item.bad .toast-icon {
+    color: var(--danger);
+}
+
+/* Warning */
+.toast-item.warn .toast-icon {
+    color: var(--warn);
+}
+
+/* Info */
+.toast-item.info .toast-icon {
+    color: var(--info);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOAST ANIMATIONS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@keyframes toastSlide {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toast-item.leaving {
+    animation: toastLeave 0.25s var(--ease-out-quart) both;
+}
+
+@keyframes toastLeave {
+    to {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE ADJUSTMENTS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (max-width: 768px) {
+    .toast-stack {
+        bottom: 80px;
+        right: 12px;
+        left: 12px;
+    }
+
+    .toast-item {
+        max-width: 100%;
+        min-width: 0;
+        font-size: 11px;
+        padding: 10px 14px;
+    }
+
+    .toast-item .toast-time {
+        display: none;
+    }
+
+    .toast-item .toast-icon {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 576px) {
+    .toast-stack {
+        bottom: 72px;
+        right: 8px;
+        left: 8px;
+        gap: 6px;
+    }
+
+    .toast-item {
+        font-size: 10px;
+        padding: 8px 12px;
+        border-radius: var(--r-md);
+        min-width: 0;
+    }
+
+    .toast-item .toast-icon {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 400px) {
+    .toast-stack {
+        bottom: 68px;
+        right: 4px;
+        left: 4px;
+        gap: 4px;
+    }
+
+    .toast-item {
+        font-size: 9px;
+        padding: 6px 10px;
+        border-radius: var(--r-sm);
+        gap: 6px;
+    }
+
+    .toast-item .toast-icon {
+        font-size: 11px;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LANDSCAPE ORIENTATION OVERRIDES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .toast-stack {
+        bottom: 60px;
+        right: 12px;
+        left: 12px;
+    }
+
+    .toast-item {
+        font-size: 10px;
+        padding: 6px 10px;
+        min-width: 160px;
+    }
+
+    .toast-item .toast-time {
+        display: none;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HIGH CONTRAST
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (prefers-contrast: high) {
+    .toast-item {
+        border-width: 2px;
+    }
+
+    .toast-item.ok {
+        border-color: var(--success);
+    }
+
+    .toast-item.bad {
+        border-color: var(--danger);
+    }
+
+    .toast-item.warn {
+        border-color: var(--warn);
+    }
+
+    .toast-item.info {
+        border-color: var(--info);
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REDUCED MOTION
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (prefers-reduced-motion: reduce) {
+    .toast-item {
+        animation: none !important;
+    }
+
+    .toast-item.leaving {
+        animation: none !important;
+        opacity: 0;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRINT OVERRIDES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media print {
+    .toast-stack {
+        display: none !important;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   END OF FILE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */

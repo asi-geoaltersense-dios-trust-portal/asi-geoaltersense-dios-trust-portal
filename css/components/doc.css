@@ -1,0 +1,294 @@
+/**
+ * doc.css - GeoAlterSense Document Viewer
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * Styles for the document viewer overlay, rendering engine,
+ * and document content display.
+ * 
+ * © 2026 Arybit Technologies. All rights reserved.
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DOCUMENT VIEWER OVERLAY
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+   .document-viewer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: none;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.document-viewer-overlay.visible {
+    display: block;
+}
+
+/* ── Viewer Controls ── */
+.document-viewer-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+}
+
+.document-viewer-controls .close-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-mid);
+    border-radius: var(--r-md);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all var(--t-fast);
+}
+
+.document-viewer-controls .close-btn:hover {
+    background: var(--surface-raised);
+    border-color: var(--border-strong);
+}
+
+/* ── Viewer Content ── */
+.document-viewer-wrapper {
+    height: 100%;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.document-content {
+    width: 100%;
+    max-width: 900px;
+    background: var(--surface-base);
+    border-radius: var(--r-lg);
+    padding: 30px;
+    border: 1px solid var(--border-mid);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    line-height: 1.7;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DOCUMENT RENDERED CONTENT
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.doc-render h1 {
+    font-size: 24px;
+    color: var(--brand-400);
+    margin: 20px 0 10px;
+    font-family: var(--font-serif);
+}
+
+.doc-render h2 {
+    font-size: 20px;
+    color: var(--brand-400);
+    margin: 16px 0 8px;
+    font-family: var(--font-serif);
+}
+
+.doc-render h3 {
+    font-size: 16px;
+    margin: 12px 0 6px;
+    font-family: var(--font-serif);
+}
+
+.doc-render p {
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+
+.doc-render .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.doc-render .card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    padding: 16px;
+}
+
+.doc-render .card h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.doc-render .card p {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin: 0;
+}
+
+.doc-render .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.doc-render .metric-card {
+    text-align: center;
+    padding: 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    background: var(--surface-card);
+}
+
+.doc-render .metric-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--brand-400);
+    font-family: var(--font-serif);
+}
+
+.doc-render .metric-label {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.doc-render table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+.doc-render th,
+.doc-render td {
+    padding: 8px 12px;
+    border: 1px solid var(--border-subtle);
+    text-align: left;
+}
+
+.doc-render th {
+    background: var(--surface-raised);
+    font-weight: 600;
+}
+
+.doc-render .callout {
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-left: 4px solid var(--brand-400);
+    background: var(--surface-raised);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.doc-render .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--r-full);
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--brand-glow-lg);
+    color: var(--text-brand);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE ADJUSTMENTS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (max-width: 768px) {
+    .document-viewer-wrapper {
+        padding: 12px;
+    }
+
+    .document-content {
+        padding: 16px;
+        max-height: calc(100vh - 60px);
+    }
+
+    .document-viewer-controls {
+        top: 12px;
+        right: 12px;
+    }
+
+    .document-viewer-controls .close-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .doc-render h1 {
+        font-size: 20px;
+    }
+
+    .doc-render h2 {
+        font-size: 17px;
+    }
+
+    .doc-render h3 {
+        font-size: 14px;
+    }
+
+    .doc-render .card-grid,
+    .doc-render .metric-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .document-viewer-wrapper {
+        padding: 8px;
+    }
+
+    .document-content {
+        padding: 12px;
+        max-height: calc(100vh - 50px);
+        border-radius: var(--r-md);
+    }
+
+    .document-viewer-controls .close-btn span {
+        display: none;
+    }
+
+    .document-viewer-controls .close-btn {
+        padding: 6px 8px;
+        border-radius: var(--r-sm);
+    }
+
+    .doc-render h1 {
+        font-size: 18px;
+    }
+
+    .doc-render h2 {
+        font-size: 15px;
+    }
+
+    .doc-render h3 {
+        font-size: 13px;
+    }
+
+    .doc-render p {
+        font-size: 13px;
+    }
+
+    .doc-render table {
+        font-size: 12px;
+    }
+
+    .doc-render th,
+    .doc-render td {
+        padding: 4px 8px;
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   END OF FILE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
