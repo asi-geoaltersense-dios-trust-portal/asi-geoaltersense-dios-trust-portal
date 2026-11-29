@@ -9,7 +9,7 @@ The general geospatial explorer remains separate from Mercury mission planning. 
 ## Maternal vulnerability and MEVI
 
 Mercury mission population fields (such as women aged 15–49, children under five, and estimated pregnancies) are source-declared AOI-level aggregates. Maternal facility locations are contextual points. They do not measure an individual's exposure, maternal vulnerability, clinical need, or eligibility for care. Small subgroup suppression reduces disclosure risk but is not a guarantee of anonymity.
-
+ 
 The Geospatial API source contains a separate authenticated Maternal Environmental Vulnerability Index (MEVI) prototype route. The Portal does not call it, and it is not part of the Mercury mission population summary. The prototype explicitly reports `experimental_unvalidated_screening`; it must not be used for care decisions, eligibility, or resource allocation.
 
 ## Included
