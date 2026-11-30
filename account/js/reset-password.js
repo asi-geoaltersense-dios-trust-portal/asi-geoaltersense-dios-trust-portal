@@ -1,8 +1,30 @@
 /**
- * ResetPasswordHandler for Arybit Games
- * Manages password reset form submission, client-side validation, and integration with ApiClient.
- * Handles password reset requests, clears stored email, and redirects to login upon success.
- * @class
+ * @file reset-password.js
+ * @description Provides Reset Password behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module reset-password
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Reset Password responsibility owned by this module.
+ *
+ * @exports
+ * This module exposes no explicit ES module exports.
+ *
+ * @dependencies
+ * - Browser APIs and project-local modules.
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
 class ResetPasswordHandler extends FormHandlerBase {
   #isInitialized = false;

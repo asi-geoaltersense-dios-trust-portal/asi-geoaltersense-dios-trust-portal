@@ -1,16 +1,41 @@
 /**
- * FSQEventBus.js - GeoAlterSense Event Bus
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Central event bus for decoupled communication between components.
- * Supports named events, wildcard listeners, priority ordering, and async/await.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file FSQEventBus.js
+ * @description Provides Fsqeventbus behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module FSQEventBus
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Fsqeventbus responsibility owned by this module.
+ *
+ * @exports
+ * FSQEventBus
+ *
+ * @dependencies
+ * - ./Telemetry.js
+ * - ./Utils.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from './Telemetry.js';
 import { LOG } from './Utils.js';
 
+/**
+ * @description Coordinates the FSQEventBus browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class FSQEventBus {
     /**
      * Initialize the Event Bus

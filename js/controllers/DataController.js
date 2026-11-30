@@ -1,18 +1,45 @@
 /**
- * DataController.js - GeoAlterSense Data Controller
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Manages geospatial datasets, data sources, and dataset registry operations.
- * Handles dataset loading, filtering, and UI population for the data sources panel.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file DataController.js
+ * @description Provides Datacontroller behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module DataController
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Datacontroller responsibility owned by this module.
+ *
+ * @exports
+ * DataController
+ *
+ * @dependencies
+ * - ../core/Telemetry.js
+ * - ../core/FSQConfig.js
+ * - ../core/FSQEventBus.js
+ * - ../core/Utils.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from '../core/Telemetry.js';
 import { config } from '../core/FSQConfig.js';
 import { FSQEventBus } from '../core/FSQEventBus.js';
 import { LOG, Toast } from '../core/Utils.js';
 
+/**
+ * @description Coordinates the DataController browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class DataController {
     /**
      * Initialize the Data Controller

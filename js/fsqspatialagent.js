@@ -1,15 +1,37 @@
 /**
- * GeoAlterSense Mission Workspace
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Powered by the AARAB Autonomous Geospatial Research Agent.
- * 
- * Enhanced with mature UI patterns from Arybit Intelligence Core.
- * Includes full map functionality, dataset integration, and mission management.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file fsqspatialagent.js
+ * @description Provides Fsqspatialagent behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module fsqspatialagent
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Fsqspatialagent responsibility owned by this module.
+ *
+ * @exports
+ * This module exposes no explicit ES module exports.
+ *
+ * @dependencies
+ * - ./core/FSQConfig.js
+ * - ./core/Telemetry.js
+ * - ./core/Utils.js?v=20261128-0943
+ * - ./core/HealthStatus.js
+ * - ./controllers/MercuryController.js?v=20261129-0745
+ * - ./core/AARABBrainConnector.js
+ * - ./core/Cursor.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 'use strict';
 import { config } from './core/FSQConfig.js';
 import { Telemetry } from './core/Telemetry.js';

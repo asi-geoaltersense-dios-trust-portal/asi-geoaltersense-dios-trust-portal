@@ -1,12 +1,32 @@
 /**
- * helpers.css - GeoAlterSense Utility Helpers
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Reusable utility classes for spacing, typography, layout, and common patterns.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file        helpers.css
+ * @description Provides Helpers styling for the GeoAlterSense DIOS trust portal.
+ * @standard    AEFHS-CSS
+ * @version     14.1.2
+ * @author      Arybit Super Intelligence
+ * @module      GeoAlterSense DIOS trust-portal styling
+ * @classification Proprietary
+ *
+ * @purpose
+ * Defines component, layout, theme, or utility presentation rules used by the portal.
+ *
+ * @scope
+ * GeoAlterSense DIOS trust-portal styling
+ *
+ * @dependencies
+ * - HTML document structure
+ * - Design tokens and shared theme variables
+ * - Portal components and layout containers
+ *
+ * @compatibility
+ * Modern evergreen browsers.
+ *
+ * @maintainer
+ * Arybit Super Intelligence Engineering
+ *
+ * @license
+ * Proprietary.
  */
-
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    SPACING UTILITIES
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */

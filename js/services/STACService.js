@@ -1,18 +1,45 @@
 /**
- * STACService.js - GeoAlterSense STAC (SpatioTemporal Asset Catalog) Service
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Manages interactions with STAC-compliant catalogs for satellite imagery search,
- * collection management, and asset discovery.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file STACService.js
+ * @description Provides Stacservice behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module STACService
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Stacservice responsibility owned by this module.
+ *
+ * @exports
+ * STACService
+ *
+ * @dependencies
+ * - ../core/Telemetry.js
+ * - ../core/FSQConfig.js
+ * - ../core/FSQEventBus.js
+ * - ../core/Utils.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from '../core/Telemetry.js';
 import { config } from '../core/FSQConfig.js';
 import { FSQEventBus } from '../core/FSQEventBus.js';
 import { LOG, Toast, formatISO, safeFloat, safeInt } from '../core/Utils.js';
 
+/**
+ * @description Coordinates the STACService browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class STACService {
     /**
      * Initialize the STAC Service

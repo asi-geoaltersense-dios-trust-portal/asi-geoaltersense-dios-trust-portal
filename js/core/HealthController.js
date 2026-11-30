@@ -1,18 +1,45 @@
 /**
- * HealthController.js - GeoAlterSense Health Controller
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Manages system health monitoring, status indicators, and circuit breaker logic.
- * Tracks API health, service status, and system availability.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file HealthController.js
+ * @description Provides Healthcontroller behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module HealthController
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Healthcontroller responsibility owned by this module.
+ *
+ * @exports
+ * HealthController
+ *
+ * @dependencies
+ * - ./Telemetry.js
+ * - ./FSQConfig.js
+ * - ./FSQEventBus.js
+ * - ./Utils.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from './Telemetry.js';
 import { config } from './FSQConfig.js';
 import { FSQEventBus } from './FSQEventBus.js';
 import { LOG, Toast } from './Utils.js';
 
+/**
+ * @description Coordinates the HealthController browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class HealthController {
     /**
      * Initialize the Health Controller

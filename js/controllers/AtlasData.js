@@ -1,3 +1,31 @@
+/**
+ * @file AtlasData.js
+ * @description Provides Atlasdata behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module AtlasData
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Atlasdata responsibility owned by this module.
+ *
+ * @exports
+ * loadMercuryEvidenceAtlas
+ *
+ * @dependencies
+ * - ../core/FSQConfig.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
+ */
 import { config } from '../core/FSQConfig.js';
 
 /**
@@ -11,6 +39,15 @@ import { config } from '../core/FSQConfig.js';
 /**
  * Load and validate the authenticated Gateway report for a completed Mercury mission.
  * Only report metadata and the evidence-bounded summary are returned to UI consumers.
+ */
+/**
+ * @description Executes the loadMercuryEvidenceAtlas operation.
+ *
+ * @param {*} [missionId] - Input value accepted by this function.
+ * @param {*} [apiRequest] - Input value accepted by this function.
+ *
+ * @returns {*} Operation result.
+ * @throws {Error} If the operation cannot complete.
  */
 export async function loadMercuryEvidenceAtlas(missionId, apiRequest) {
     if (typeof missionId !== 'string' || !/^mercury_[a-f0-9]{32}$/.test(missionId)) {

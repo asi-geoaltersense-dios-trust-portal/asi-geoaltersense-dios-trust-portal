@@ -1,14 +1,31 @@
 /**
- * FSQConfig.js - GeoAlterSense Production Configuration
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Centralized application configuration & authentication state.
- * Uses cookie-based authentication (HttpOnly cookies) with bearer token fallback.
- * Complete dataset registry for all geospatial intelligence verticals.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file FSQConfig.js
+ * @description Provides Fsqconfig behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module FSQConfig
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Fsqconfig responsibility owned by this module.
+ *
+ * @exports
+ * config
+ *
+ * @dependencies
+ * - ./Telemetry.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from './Telemetry.js';
 
 class AppConfig {

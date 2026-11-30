@@ -1,19 +1,45 @@
 /**
- * FSQApiClient.js - GeoAlterSense API Client
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Centralized HTTP client for all API communications.
- * Handles authentication, request/response interception, retries, circuit breaker,
- * and error handling.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file FSQApiClient.js
+ * @description Provides Fsqapiclient behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module FSQApiClient
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Fsqapiclient responsibility owned by this module.
+ *
+ * @exports
+ * FSQApiClient
+ *
+ * @dependencies
+ * - ./Telemetry.js
+ * - ./FSQConfig.js
+ * - ./FSQEventBus.js
+ * - ./Utils.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from './Telemetry.js';
 import { config } from './FSQConfig.js';
 import { FSQEventBus } from './FSQEventBus.js';
 import { LOG, HTTP_STATUS } from './Utils.js';
 
+/**
+ * @description Coordinates the FSQApiClient browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class FSQApiClient {
     /**
      * Initialize the API Client

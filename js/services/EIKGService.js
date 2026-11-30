@@ -1,19 +1,45 @@
 /**
- * EIKGService.js - GeoAlterSense Evidence-Intelligence Knowledge Graph Service
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Manages the Evidence-Intelligence Knowledge Graph (EIKG) for provenance,
- * reasoning, and evidence tracking. Provides methods for querying, storing,
- * and analyzing relationships between geospatial data, analyses, and decisions.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file EIKGService.js
+ * @description Provides Eikgservice behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module EIKGService
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Eikgservice responsibility owned by this module.
+ *
+ * @exports
+ * EIKGService
+ *
+ * @dependencies
+ * - ../core/Telemetry.js
+ * - ../core/FSQConfig.js
+ * - ../core/FSQEventBus.js
+ * - ../core/Utils.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from '../core/Telemetry.js';
 import { config } from '../core/FSQConfig.js';
 import { FSQEventBus } from '../core/FSQEventBus.js';
 import { LOG, Toast, generateId, formatISO } from '../core/Utils.js';
 
+/**
+ * @description Coordinates the EIKGService browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class EIKGService {
     /**
      * Initialize the EIKG Service

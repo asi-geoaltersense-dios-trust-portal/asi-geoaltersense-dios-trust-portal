@@ -1,3 +1,38 @@
+/**
+ * @file IntelligentSim.js
+ * @description Provides Intelligentsim behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module IntelligentSim
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Intelligentsim responsibility owned by this module.
+ *
+ * @exports
+ * IntelligentSim
+ *
+ * @dependencies
+ * - ./Telemetry.js
+ * - ./AARABBrainConnector.js
+ * - ./Cursor.js
+ * - ./FSQConfig.js
+ * - ./CodeExtractor.js
+ * - ./Orchestrator.js
+ * - ./SemanticCache.js
+ * - ./VisionEnhancer.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
+ */
 /*!
  * ============================================================================
  * IntelligentSim — AABAB Autonomous Browser Agent
@@ -23,6 +58,12 @@ import { getSemanticCache } from './SemanticCache.js';
 import { getVisionEnhancer } from './VisionEnhancer.js';
 import { getFeedbackSystem } from './FeedbackSystem.js';
 
+/**
+ * @description Coordinates the IntelligentSim browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class IntelligentSim {
   constructor(options = {}) {
     const doc = options.document || document;

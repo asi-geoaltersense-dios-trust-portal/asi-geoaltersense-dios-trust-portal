@@ -1,13 +1,32 @@
 /**
- * tokens.css - GeoAlterSense Design Tokens
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Core design tokens including colors, typography, spacing, shadows,
- * and animation values. These are the foundation for all components.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file        tokens.css
+ * @description Provides Tokens styling for the GeoAlterSense DIOS trust portal.
+ * @standard    AEFHS-CSS
+ * @version     14.1.2
+ * @author      Arybit Super Intelligence
+ * @module      GeoAlterSense DIOS trust-portal styling
+ * @classification Proprietary
+ *
+ * @purpose
+ * Defines component, layout, theme, or utility presentation rules used by the portal.
+ *
+ * @scope
+ * GeoAlterSense DIOS trust-portal styling
+ *
+ * @dependencies
+ * - HTML document structure
+ * - Design tokens and shared theme variables
+ * - Portal components and layout containers
+ *
+ * @compatibility
+ * Modern evergreen browsers.
+ *
+ * @maintainer
+ * Arybit Super Intelligence Engineering
+ *
+ * @license
+ * Proprietary.
  */
-
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    ROOT VARIABLES - Dark Theme (Default)
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */

@@ -1,9 +1,30 @@
 /**
- * VerifyCodeHandler for Arybit Games
- * Manages verification code form submission for email verification or password reset.
- * Handles client-side validation, pre-fills form fields from URL parameters, and redirects based on purpose.
- * Integrates with ApiClient for code verification, CSRF token handling, and error handling.
- * @class
+ * @file verify-code.js
+ * @description Provides Verify Code behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module verify-code
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Verify Code responsibility owned by this module.
+ *
+ * @exports
+ * This module exposes no explicit ES module exports.
+ *
+ * @dependencies
+ * - Browser APIs and project-local modules.
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
 class VerifyCodeHandler extends FormHandlerBase {
   #isInitialized = false;

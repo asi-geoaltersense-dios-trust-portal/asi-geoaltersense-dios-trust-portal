@@ -1,17 +1,43 @@
 /**
- * InspectorController.js - GeoAlterSense Inspector Controller
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Manages the right-side inspector panel, including tab switching, panel content,
- * mission notes, and evidence display.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file InspectorController.js
+ * @description Provides Inspectorcontroller behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module InspectorController
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Inspectorcontroller responsibility owned by this module.
+ *
+ * @exports
+ * InspectorController
+ *
+ * @dependencies
+ * - ../core/Telemetry.js
+ * - ../core/FSQEventBus.js
+ * - ../core/Utils.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from '../core/Telemetry.js';
 import { FSQEventBus } from '../core/FSQEventBus.js';
 import { LOG, Toast, formatISO, escHtml } from '../core/Utils.js';
 
+/**
+ * @description Coordinates the InspectorController browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class InspectorController {
     /**
      * Initialize the Inspector Controller

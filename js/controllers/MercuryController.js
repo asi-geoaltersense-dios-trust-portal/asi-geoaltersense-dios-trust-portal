@@ -1,3 +1,34 @@
+/**
+ * @file MercuryController.js
+ * @description Provides Mercurycontroller behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module MercuryController
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Mercurycontroller responsibility owned by this module.
+ *
+ * @exports
+ * MercuryController
+ *
+ * @dependencies
+ * - ../core/Telemetry.js
+ * - ../core/Utils.js?v=20261128-0901
+ * - ../core/FSQConfig.js
+ * - ./AtlasData.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
+ */
 import { Telemetry } from '../core/Telemetry.js';
 import { ControlHelpNotice } from '../core/Utils.js?v=20261128-0901';
 import { config } from '../core/FSQConfig.js';
@@ -29,6 +60,12 @@ const element = (tag, className, text) => {
     return node;
 };
 
+/**
+ * @description Coordinates the MercuryController browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class MercuryController {
     constructor({ app }) {
         if (!app || typeof app._apiRequest !== 'function') {

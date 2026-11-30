@@ -1,18 +1,45 @@
 /**
- * MapController.js - GeoAlterSense Map Controller
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Manages the Leaflet map, including initialization, layers, bounding box,
- * drawing, markers, and geospatial interactions.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file MapController.js
+ * @description Provides Mapcontroller behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module MapController
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Mapcontroller responsibility owned by this module.
+ *
+ * @exports
+ * MapController
+ *
+ * @dependencies
+ * - ../core/Telemetry.js
+ * - ../core/FSQConfig.js
+ * - ../core/FSQEventBus.js
+ * - ../core/Utils.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from '../core/Telemetry.js';
 import { config } from '../core/FSQConfig.js';
 import { FSQEventBus } from '../core/FSQEventBus.js';
 import { LOG, Toast } from '../core/Utils.js';
 
+/**
+ * @description Coordinates the MapController browser-side responsibility.
+ *
+ * @class
+ * @returns {void}
+ */
 export class MapController {
     /**
      * Initialize the Map Controller

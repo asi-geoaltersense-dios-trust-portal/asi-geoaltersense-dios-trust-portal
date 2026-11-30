@@ -1,3 +1,31 @@
+/**
+ * @file Telemetry.js
+ * @description Provides Telemetry behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module Telemetry
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Telemetry responsibility owned by this module.
+ *
+ * @exports
+ * Telemetry
+ *
+ * @dependencies
+ * - Browser APIs and project-local modules.
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
+ */
 const SENSITIVE_KEY_PATTERN = /authorization|token|secret|password|credential|api[-_]?key|cookie|session|email|phone|address|latitude|longitude|coordinates|geometry|prompt|content|message|record|sample|population|name/i;
 
 function isEnabled() {

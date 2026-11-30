@@ -1,30 +1,31 @@
 /**
- * ============================================================================
- * Cursor - AABAB Shared Human-Like Cursor Engine
- * Version: 1.3.0 • June 2026
- * Author: Stephen Karitu • Arybit Technologies • https://arybit.co.ke
+ * @file Cursor.js
+ * @description Provides Cursor behavior for the GeoAlterSense DIOS trust portal.
  *
- * Responsibilities:
- * -----------------
- * • Provide a single, shared, high-fidelity cursor instance across the entire
- *   AABAB browser agent ecosystem.
- * • Create and manage a visually prominent custom cursor overlay.
- * • Execute natural, human-like movements using randomized quadratic Bézier curves.
- * • Ensure smooth, frame-accurate positioning with realistic acceleration.
- * • Serve as the centralized low-level pointer simulation layer.
- * • Support coding agent visual feedback and status indicators.
- * • Provide visual feedback for code generation, review, testing, and deployment.
+ * @module Cursor
  *
- * Design:
- * -------
- * • Strict singleton pattern — only one cursor exists per document context.
- * • Fully self-contained, no external dependencies.
- * • Optimized for visual realism in autonomous agent demonstrations.
- * • Enhanced with coding action visual feedback.
- * • Supports multiple visual states for different coding operations.
- * ============================================================================
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Cursor responsibility owned by this module.
+ *
+ * @exports
+ * cursor
+ *
+ * @dependencies
+ * - ./Telemetry.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from './Telemetry.js';
 
 class Cursor {

@@ -1,8 +1,30 @@
 /**
- * LoginHandler for Arybit Games
- * Manages login form submission, client-side validation, "remember me" functionality, social login, and user redirection.
- * Integrates with ApiClient for secure authentication, token management, and error handling.
- * @class
+ * @file login.js
+ * @description Provides Login behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module login
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Login responsibility owned by this module.
+ *
+ * @exports
+ * This module exposes no explicit ES module exports.
+ *
+ * @dependencies
+ * - Browser APIs and project-local modules.
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
 class LoginHandler extends FormHandlerBase {
   #isInitialized = false;

@@ -1,8 +1,30 @@
 /**
- * SignupHandler for Arybit Games
- * Manages signup form submission, client-side validation, social signup, and integration with ApiClient.
- * Handles user registration, displays feedback, and redirects to verification upon success.
- * @class
+ * @file signup.js
+ * @description Provides Signup behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module signup
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Signup responsibility owned by this module.
+ *
+ * @exports
+ * This module exposes no explicit ES module exports.
+ *
+ * @dependencies
+ * - Browser APIs and project-local modules.
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
 class SignupHandler extends FormHandlerBase {
   #isInitialized = false;

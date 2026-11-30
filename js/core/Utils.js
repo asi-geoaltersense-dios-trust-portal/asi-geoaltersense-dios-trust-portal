@@ -1,18 +1,43 @@
 /**
- * Utils.js - GeoAlterSense Utility Functions
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- * Shared utility functions, helpers, and logger for the GeoAlterSense platform.
- * 
- * © 2026 Arybit Technologies. All rights reserved.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * @file Utils.js
+ * @description Provides Utils behavior for the GeoAlterSense DIOS trust portal.
+ *
+ * @module Utils
+ *
+ * @author Arybit Super Intelligence Energy Core (ASI Energy Core)
+ * @version 14.1.2
+ * @since 1.0.0
+ *
+ * @architecture
+ * Browser-side portal module within the GeoAlterSense DIOS trust portal.
+ *
+ * @responsibility
+ * Implements the Utils responsibility owned by this module.
+ *
+ * @exports
+ * redirectToAuth, LOG, HTTP_STATUS, escHtml, formatISO, formatDate, formatRelativeTime, safeInt, safeFloat, clamp, formatNumber, formatFileSize, truncate, capitalize, toTitleCase, generateId, deepClone, deepMerge, isEmpty, chunk, shuffle, unique, groupBy, sleep, retry, debounce, throttle, isBrowser, isMobile, isTouchDevice, getUrlParams, getUrlParam, hexToRgb, rgbToHex, randomColor, haversineDistance, isInBbox, bboxCenter, Toast, ControlHelpNotice, Confirm
+ *
+ * @dependencies
+ * - ./Telemetry.js
+ * - ./FSQConfig.js
+ *
+ * @sideEffects
+ * May read browser state, register event handlers, update the DOM, or call network services.
+ *
+ * @security
+ * Validate untrusted input and preserve authentication, authorization, and sensitive-data boundaries.
  */
-
 import { Telemetry } from './Telemetry.js';
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // STRUCTURED LOGGER
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+/**
+ * @description Exposes the LOG browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const LOG = (() => {
     const _stamp = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
     const _fmt = (ns, ...a) => [`[GeoAlterSense ${_stamp()}] [${ns}]`, ...a];
@@ -77,6 +102,11 @@ export const HTTP_STATUS = {
  * @param {string} s - String to escape
  * @returns {string} Escaped string
  */
+/**
+ * @description Exposes the escHtml browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const escHtml = (s) => {
     if (s === null || s === undefined) return '';
     return String(s)
@@ -96,6 +126,11 @@ export const escHtml = (s) => {
  * @param {string|Date} date - Date to format
  * @returns {string} Formatted date string
  */
+/**
+ * @description Exposes the formatISO browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const formatISO = (date) => {
     if (typeof date === 'string') date = new Date(date);
     if (!(date instanceof Date) || isNaN(date.getTime())) date = new Date();
@@ -107,6 +142,11 @@ export const formatISO = (date) => {
  * @param {string|Date} date - Date to format
  * @param {Object} options - Intl.DateTimeFormat options
  * @returns {string} Formatted date string
+ */
+/**
+ * @description Exposes the formatDate browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const formatDate = (date, options = {}) => {
     if (typeof date === 'string') date = new Date(date);
@@ -127,6 +167,11 @@ export const formatDate = (date, options = {}) => {
  * Format a date to a relative time string
  * @param {string|Date} date - Date to format
  * @returns {string} Relative time string
+ */
+/**
+ * @description Exposes the formatRelativeTime browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const formatRelativeTime = (date) => {
     if (typeof date === 'string') date = new Date(date);
@@ -160,6 +205,11 @@ export const formatRelativeTime = (date) => {
  * @param {number} fb - Fallback value
  * @returns {number} Parsed integer or fallback
  */
+/**
+ * @description Exposes the safeInt browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const safeInt = (v, fb = 0) => {
     const n = Number.parseInt(String(v ?? ''), 10);
     return Number.isFinite(n) ? n : fb;
@@ -170,6 +220,11 @@ export const safeInt = (v, fb = 0) => {
  * @param {*} v - Value to parse
  * @param {number} fb - Fallback value
  * @returns {number} Parsed float or fallback
+ */
+/**
+ * @description Exposes the safeFloat browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const safeFloat = (v, fb = 0) => {
     const n = Number.parseFloat(String(v ?? ''));
@@ -183,6 +238,11 @@ export const safeFloat = (v, fb = 0) => {
  * @param {number} max - Maximum value
  * @returns {number} Clamped value
  */
+/**
+ * @description Exposes the clamp browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
 /**
@@ -190,6 +250,11 @@ export const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
  * @param {number} n - Number to format
  * @param {number} decimals - Number of decimal places
  * @returns {string} Formatted number
+ */
+/**
+ * @description Exposes the formatNumber browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const formatNumber = (n, decimals = 0) => {
     if (n === null || n === undefined) return '0';
@@ -201,6 +266,11 @@ export const formatNumber = (n, decimals = 0) => {
  * @param {number} bytes - Size in bytes
  * @param {number} decimals - Number of decimal places
  * @returns {string} Formatted file size
+ */
+/**
+ * @description Exposes the formatFileSize browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const formatFileSize = (bytes, decimals = 1) => {
     if (bytes === 0) return '0 Bytes';
@@ -222,6 +292,11 @@ export const formatFileSize = (bytes, decimals = 1) => {
  * @param {string} suffix - Suffix to add
  * @returns {string} Truncated string
  */
+/**
+ * @description Exposes the truncate browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const truncate = (s, maxLen = 50, suffix = '…') => {
     if (!s || s.length <= maxLen) return s;
     return s.substring(0, maxLen - suffix.length) + suffix;
@@ -231,6 +306,11 @@ export const truncate = (s, maxLen = 50, suffix = '…') => {
  * Capitalize the first letter of a string
  * @param {string} s - String to capitalize
  * @returns {string} Capitalized string
+ */
+/**
+ * @description Exposes the capitalize browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const capitalize = (s) => {
     if (!s) return '';
@@ -246,6 +326,17 @@ import { config } from './FSQConfig.js';
  * @param {string} opts.path - path on the auth UI host (e.g. 'auth/login/index.html')
  * @param {string} opts.returnUrl - URL to return to after auth
  * @param {'self'|'popup'} opts.mode - 'self' to navigate current tab, 'popup' to open a popup
+ */
+/**
+ * @description Executes the redirectToAuth operation.
+ *
+ * @param {*} [{ path] - Input value accepted by this function.
+ * @param {*} [returnUrl] - Input value accepted by this function.
+ * @param {*} [mode] - Input value accepted by this function.
+ * @param {*} [skipIfAuthenticated] - Input value accepted by this function.
+ *
+ * @returns {*} Operation result.
+ * @throws {Error} If the operation cannot complete.
  */
 export function redirectToAuth({ path = 'auth/login/index.html', returnUrl = window.location.href, mode = 'self', skipIfAuthenticated = true } = {}) {
     try {
@@ -286,6 +377,11 @@ export function redirectToAuth({ path = 'auth/login/index.html', returnUrl = win
  * @param {string} s - String to convert
  * @returns {string} Title case string
  */
+/**
+ * @description Exposes the toTitleCase browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const toTitleCase = (s) => {
     if (!s) return '';
     return s.replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
@@ -296,6 +392,11 @@ export const toTitleCase = (s) => {
  * @param {string} prefix - Optional prefix
  * @param {number} length - Length of the ID
  * @returns {string} Random ID
+ */
+/**
+ * @description Exposes the generateId browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const generateId = (prefix = '', length = 8) => {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -314,6 +415,11 @@ export const generateId = (prefix = '', length = 8) => {
  * Deep clone an object
  * @param {*} obj - Object to clone
  * @returns {*} Cloned object
+ */
+/**
+ * @description Exposes the deepClone browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const deepClone = (obj) => {
     if (obj === null || typeof obj !== 'object') return obj;
@@ -337,6 +443,11 @@ export const deepClone = (obj) => {
  * @param {Object} source - Source object
  * @returns {Object} Merged object
  */
+/**
+ * @description Exposes the deepMerge browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const deepMerge = (target, source) => {
     const result = { ...target };
     for (const key in source) {
@@ -356,6 +467,11 @@ export const deepMerge = (target, source) => {
  * @param {Object} obj - Object to check
  * @returns {boolean} True if empty
  */
+/**
+ * @description Exposes the isEmpty browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const isEmpty = (obj) => {
     if (obj === null || obj === undefined) return true;
     if (typeof obj === 'string') return obj.trim() === '';
@@ -374,6 +490,11 @@ export const isEmpty = (obj) => {
  * @param {number} size - Chunk size
  * @returns {Array<Array>} Chunked array
  */
+/**
+ * @description Exposes the chunk browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const chunk = (arr, size) => {
     const chunks = [];
     for (let i = 0; i < arr.length; i += size) {
@@ -386,6 +507,11 @@ export const chunk = (arr, size) => {
  * Shuffle an array (Fisher-Yates)
  * @param {Array} arr - Array to shuffle
  * @returns {Array} Shuffled array
+ */
+/**
+ * @description Exposes the shuffle browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const shuffle = (arr) => {
     const result = [...arr];
@@ -401,6 +527,11 @@ export const shuffle = (arr) => {
  * @param {Array} arr - Array to deduplicate
  * @returns {Array} Array with unique values
  */
+/**
+ * @description Exposes the unique browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const unique = (arr) => [...new Set(arr)];
 
 /**
@@ -408,6 +539,11 @@ export const unique = (arr) => [...new Set(arr)];
  * @param {Array} arr - Array to group
  * @param {string|Function} key - Key or function to group by
  * @returns {Object} Grouped object
+ */
+/**
+ * @description Exposes the groupBy browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const groupBy = (arr, key) => {
     const result = {};
@@ -428,6 +564,11 @@ export const groupBy = (arr, key) => {
  * @param {number} ms - Milliseconds to sleep
  * @returns {Promise<void>}
  */
+/**
+ * @description Exposes the sleep browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 /**
@@ -439,6 +580,11 @@ export const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
  * @param {number} options.factor - Backoff factor
  * @param {Function} options.shouldRetry - Function to determine if retry should continue
  * @returns {Promise<any>} Result of the function
+ */
+/**
+ * @description Exposes the retry browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const retry = async (fn, options = {}) => {
     const {
@@ -473,6 +619,11 @@ export const retry = async (fn, options = {}) => {
  * @param {number} delay - Debounce delay in ms
  * @returns {Function} Debounced function
  */
+/**
+ * @description Exposes the debounce browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const debounce = (fn, delay = 300) => {
     let timeoutId;
     return function (...args) {
@@ -486,6 +637,11 @@ export const debounce = (fn, delay = 300) => {
  * @param {Function} fn - Function to throttle
  * @param {number} limit - Throttle limit in ms
  * @returns {Function} Throttled function
+ */
+/**
+ * @description Exposes the throttle browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const throttle = (fn, limit = 300) => {
     let inThrottle = false;
@@ -508,11 +664,21 @@ export const throttle = (fn, limit = 300) => {
  * Check if running in a browser environment
  * @returns {boolean} True if in browser
  */
+/**
+ * @description Exposes the isBrowser browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const isBrowser = () => typeof window !== 'undefined' && typeof document !== 'undefined';
 
 /**
  * Check if running in a mobile browser
  * @returns {boolean} True if mobile
+ */
+/**
+ * @description Exposes the isMobile browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const isMobile = () => {
     if (!isBrowser()) return false;
@@ -523,6 +689,11 @@ export const isMobile = () => {
  * Check if the device has touch support
  * @returns {boolean} True if touch supported
  */
+/**
+ * @description Exposes the isTouchDevice browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const isTouchDevice = () => {
     if (!isBrowser()) return false;
     return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
@@ -531,6 +702,11 @@ export const isTouchDevice = () => {
 /**
  * Get the current URL parameters
  * @returns {URLSearchParams} URL parameters
+ */
+/**
+ * @description Exposes the getUrlParams browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const getUrlParams = () => {
     if (!isBrowser()) return new URLSearchParams();
@@ -542,6 +718,11 @@ export const getUrlParams = () => {
  * @param {string} name - Parameter name
  * @param {string} defaultValue - Default value
  * @returns {string|null} Parameter value
+ */
+/**
+ * @description Exposes the getUrlParam browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const getUrlParam = (name, defaultValue = null) => {
     const params = getUrlParams();
@@ -556,6 +737,11 @@ export const getUrlParam = (name, defaultValue = null) => {
  * Convert a hex color to RGB
  * @param {string} hex - Hex color string
  * @returns {Object} RGB object
+ */
+/**
+ * @description Exposes the hexToRgb browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const hexToRgb = (hex) => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -574,6 +760,11 @@ export const hexToRgb = (hex) => {
  * @param {number} b - Blue value
  * @returns {string} Hex color string
  */
+/**
+ * @description Exposes the rgbToHex browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const rgbToHex = (r, g, b) => {
     return '#' + [r, g, b].map(c => Math.round(c).toString(16).padStart(2, '0')).join('');
 };
@@ -581,6 +772,11 @@ export const rgbToHex = (r, g, b) => {
 /**
  * Generate a random hex color
  * @returns {string} Random hex color
+ */
+/**
+ * @description Exposes the randomColor browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const randomColor = () => {
     return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
@@ -598,6 +794,11 @@ export const randomColor = () => {
  * @param {number} lon2 - Longitude of point 2
  * @param {string} unit - Unit ('km', 'm', 'mi')
  * @returns {number} Distance
+ */
+/**
+ * @description Exposes the haversineDistance browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const haversineDistance = (lat1, lon1, lat2, lon2, unit = 'km') => {
     const R = 6371; // Earth's radius in km
@@ -625,6 +826,11 @@ export const haversineDistance = (lat1, lon1, lat2, lon2, unit = 'km') => {
  * @param {Object} bbox - Bounding box {W, S, E, N}
  * @returns {boolean} True if inside
  */
+/**
+ * @description Exposes the isInBbox browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
+ */
 export const isInBbox = (lat, lon, bbox) => {
     return lat >= bbox.S && lat <= bbox.N && lon >= bbox.W && lon <= bbox.E;
 };
@@ -633,6 +839,11 @@ export const isInBbox = (lat, lon, bbox) => {
  * Get the center of a bounding box
  * @param {Object} bbox - Bounding box {W, S, E, N}
  * @returns {Object} Center {lat, lon}
+ */
+/**
+ * @description Exposes the bboxCenter browser-side value or function.
+ *
+ * @returns {*} The configured value or invocation result.
  */
 export const bboxCenter = (bbox) => ({
     lat: (bbox.S + bbox.N) / 2,
