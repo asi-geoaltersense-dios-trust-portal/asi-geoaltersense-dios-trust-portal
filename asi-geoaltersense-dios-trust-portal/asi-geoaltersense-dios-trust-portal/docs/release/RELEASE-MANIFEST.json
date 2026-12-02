@@ -1,0 +1,1486 @@
+{
+  "artifact": "asi-population-intelligence-lab-main",
+  "created_at_utc": "2026-11-13T19:30:54.003751+00:00",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "70b68ba06e9aaaf66897dd8a17f63fac5a96863a399580eb529f0f7fabe19363",
+      "size_bytes": 484
+    },
+    {
+      "path": ".env.providers.example",
+      "sha256": "6c860f5bb39af449cfdf41cdfaa5d4387109491388de207cebc78e32502c7bea",
+      "size_bytes": 3232
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "bd90c4dc13826ad25565659789ff0fb05263f92aa172e558fbd088314c4ba45c",
+      "size_bytes": 586
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "d5013678e15b2414d659a181b16cccbde4f13642369e3b17511370b01580cbd0",
+      "size_bytes": 72
+    },
+    {
+      "path": "Arybit - UNFPA Pitch.pptx",
+      "sha256": "7ece7576ef6b2c01c49343feada3d4827084c53057a6c47b84de741d7b96d1e3",
+      "size_bytes": 16407596
+    },
+    {
+      "path": "GeoAlterSense_AI_for_Environmental_Intelligence_Mercury_Pilot_2026.pptx",
+      "sha256": "3568848d6cdf6f4fd0fd10c5a7fce7037d9c50efa18faeeec2c58bf365da7ddb",
+      "size_bytes": 98510
+    },
+    {
+      "path": "README.md",
+      "sha256": "2c54e036c67d7cd3734d8992631c805027ee5eade59c6eef81b33fdaf8c82c8d",
+      "size_bytes": 10382
+    },
+    {
+      "path": "config/dev-services.json",
+      "sha256": "9d557757840b0578d5570ee917b7852019e725c68b945a8a025fa29705eff75d",
+      "size_bytes": 1216
+    },
+    {
+      "path": "demonstration/scenarios/README.md",
+      "sha256": "67e83dbabb01dcd7f0cd11e9246aade33c51aa045d37bb1110bc09bcc3dd341e",
+      "size_bytes": 1389
+    },
+    {
+      "path": "demonstration/scripts/README.md",
+      "sha256": "dcff214d50917bd3b86e16255b4db5ca3e4a8c9eb1d2fbf0d6aee95677b390ca",
+      "size_bytes": 1224
+    },
+    {
+      "path": "demonstration/synthetic-data/README.md",
+      "sha256": "132a3dec3b3833298e6c423bc54fcdfb0fff3a72cc714eb44fda8bf6eebd5d49",
+      "size_bytes": 1214
+    },
+    {
+      "path": "dev.sh",
+      "sha256": "e07a79bbc80825eed538b7085af25aac77ceca19f45058face39fd34d603a8b6",
+      "size_bytes": 482
+    },
+    {
+      "path": "dios-trust-portal/README.md",
+      "sha256": "98673479275f7439d14d5b8ccda5dc89c01d78febefb96b50a25327dd2c2cd46",
+      "size_bytes": 3736
+    },
+    {
+      "path": "dios-trust-portal/confidence/README.md",
+      "sha256": "2580e387cb39c403d8692921921fe32f4bd34cdb28847b0bb503fc7dde6d8a0b",
+      "size_bytes": 1394
+    },
+    {
+      "path": "dios-trust-portal/feedback/README.md",
+      "sha256": "983e7a85ff97d43d427ceaa325337a1c1453b561102e70b72ff9d5f4f5f5dc7c",
+      "size_bytes": 1338
+    },
+    {
+      "path": "dios-trust-portal/validation/README.md",
+      "sha256": "b24bf3abc3458fd9d17e91a1331782737a6485e00ba28016960b4e8949d2e6b2",
+      "size_bytes": 1738
+    },
+    {
+      "path": "dios-trust-portal/workflows/README.md",
+      "sha256": "99dbb7729776bf67def0a9433ae10f38459f97407cc8dcdd27810d049af87d5e",
+      "size_bytes": 3251
+    },
+    {
+      "path": "docs/acceptance/evidence/database-verification.json",
+      "sha256": "19cc256246f7cd775328bba502f64abf0ee52b300006d89fa7f394068fd614b6",
+      "size_bytes": 1663
+    },
+    {
+      "path": "docs/api-contracts/README.md",
+      "sha256": "e41bb2d1d66f9ede4984ad4e2a4ae665c62129b2e758cda05c69831f03f66156",
+      "size_bytes": 4740
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "sha256": "5180274b3ff85bf0093a38a4ada3dc054dd5ec4c2c389b587a567ec6a0b22c47",
+      "size_bytes": 5093
+    },
+    {
+      "path": "docs/architecture/SERVICE_INVENTORY.md",
+      "sha256": "80cd00ea275511cd927a6da98684f1603a518e434db2c137510066d6824760c7",
+      "size_bytes": 7841
+    },
+    {
+      "path": "docs/audit/2026-11-13-remediation-report.md",
+      "sha256": "3fe17996d72c52edc11f1631bca91666c77d83bbd1a232f498b07cb48421a0cc",
+      "size_bytes": 5193
+    },
+    {
+      "path": "docs/audit/README.md",
+      "sha256": "a6e886748b43afb44d6884b254bc914326f4f5797e875c4def03aea8395edc17",
+      "size_bytes": 467
+    },
+    {
+      "path": "docs/audit/gateway-production-readiness-report.md",
+      "sha256": "71f1c02e93d48172428c40993b95f6138ad6faf5022502abaf1351a6e1049e5f",
+      "size_bytes": 12830
+    },
+    {
+      "path": "docs/deployment/README.md",
+      "sha256": "721d884f950d17e6e485862d95573d0c5b075bcd514dd5a7a0aa7e6f59cd30b9",
+      "size_bytes": 2730
+    },
+    {
+      "path": "docs/implementation/INITIAL_BASELINE.md",
+      "sha256": "7fe163b6dae23dcbfcf8415ec57304c0f3d1e1ee29a30647682d8fb801bdeba1",
+      "size_bytes": 3407
+    },
+    {
+      "path": "docs/implementation/PROGRESS.md",
+      "sha256": "13f7b2e4629c1584bf69071f3635b374bc8828a9a0139ee55a0aa3d1d04aaf4c",
+      "size_bytes": 2406
+    },
+    {
+      "path": "docs/methodology/README.md",
+      "sha256": "dddfafd89b7366e04cb9fb818682f7737c651090fbdd8c1249af7c868ac8b3c7",
+      "size_bytes": 4268
+    },
+    {
+      "path": "docs/responsible-ai/README.md",
+      "sha256": "a7d5585c9656aa1d228223eb40b36f79162606438e7082b903be417be35982af",
+      "size_bytes": 3471
+    },
+    {
+      "path": "docs/security/README.md",
+      "sha256": "0d693d5bb816189ed370429933240e2433c2e8845096d85fc926a15626744a53",
+      "size_bytes": 3750
+    },
+    {
+      "path": "docs/security/THIRD_PARTY_DEPENDENCY_REGISTER.md",
+      "sha256": "d31712e8c34cd4c1584c8ebf5283488f80ff667307812a02c395df74c05ac497",
+      "size_bytes": 3566
+    },
+    {
+      "path": "docs/testing/README.md",
+      "sha256": "b4f1d40c7f08c7b15ffd2ae95ae2a0e5a18348277ca384854931c7f98b67d7a9",
+      "size_bytes": 2980
+    },
+    {
+      "path": "geoalterSense-mercury-exposure-risk-intelligence.md",
+      "sha256": "53ef9cf7a55384d6bfa778988ef811a057234b72c702fc9caf1f1de9efb033fa",
+      "size_bytes": 14191
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Config/.env.example",
+      "sha256": "59ffd221ffd8bed47b26a7058c9c7c56b696c900b46598a71aef99a0ce7b0f56",
+      "size_bytes": 3285
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Config/Config.php",
+      "sha256": "62f744ee331b774cf0a6a755cd98bf5364080e5650d7051f6f623b89f4194286",
+      "size_bytes": 24578
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Config/Database.php",
+      "sha256": "50905b008b76b9cbf49a6d72ee61caf51e449d4f276a40517255c2eaeb871685",
+      "size_bytes": 59360
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Config/VerticalConfiguration.php",
+      "sha256": "3fcaa614c959e82c12616816e59305073becaa8167ff8aedc03df405e2c13689",
+      "size_bytes": 4147
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/DTO/BrowserActionDTO.php",
+      "sha256": "37f119990a0dd7f64b474adba2138f72b050c10e199a2d40c5769343d0eaeaac",
+      "size_bytes": 3111
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/Exceptions/AuthException.php",
+      "sha256": "2107f073cabbcc139b20c8ff6041238ccb81125d0921096e33bb94eac5d8cd31",
+      "size_bytes": 124
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/Exceptions/AuthenticationException.php",
+      "sha256": "9868c9ba3a784c1ec5c8f235334503aa2df21ae19d138cd37037a4f3df0df949",
+      "size_bytes": 130
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/Exceptions/CircuitBreakerOpenException.php",
+      "sha256": "38f339cd004195477970e8d189bf5f79fec6828356bb663c078caa1bffff2435",
+      "size_bytes": 137
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/Exceptions/DatabaseConnectionException.php",
+      "sha256": "cfe05f8b77964bb0194208feb299d27a95c8eaba650a531307f6ce54b0f5c4cf",
+      "size_bytes": 138
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/Exceptions/GatewayException.php",
+      "sha256": "32e9f3361dca781919a5bcd0c9667342401745d4e7b615e2221c76c567eee656",
+      "size_bytes": 127
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/Orchestration/AABABBrain.php",
+      "sha256": "48fb9962623e0ceb3cef787dc9af96969ac63302c90c5b7f508fc738723417a2",
+      "size_bytes": 79480
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/Providers/CerebrasClient.php",
+      "sha256": "1893971bd64042200aee2ccd5b041d955fac3930687c5078e2a9530deadc5b50",
+      "size_bytes": 94527
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Gateway/Providers/OllamaClient.php",
+      "sha256": "e47cc2b212b78c4002bebfb04c39ad8f6a7e3cebee084ffa4b461cd75afeb789",
+      "size_bytes": 45081
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Cache/RedisClient.php",
+      "sha256": "41d4ea22c6a7d722abbc03044a01905479011458067d8a80d30645883be06655",
+      "size_bytes": 7665
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Integrations/GoogleSheetsClient.php",
+      "sha256": "d73331883b08b9c9bb026170512e0923b584c98a1d09bbe110460c0e2727c684",
+      "size_bytes": 72432
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Logging/Logger.php",
+      "sha256": "620061df6429e20d5164f157ee70f5e980e840c10da7d71c737b9232ec0aaff9",
+      "size_bytes": 1661
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Media/MediaProcessingService.php",
+      "sha256": "f681b65e583265c5a4ed6895004a414fedd7904972d7f79f91dadf9ed42c64f4",
+      "size_bytes": 71680
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Memory/ConversationMemoryService.php",
+      "sha256": "0b5c524dfe087266d7a172cc8856fa8f83f86eca05f8818a4849249804734227",
+      "size_bytes": 46952
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Resilience/CircuitBreaker.php",
+      "sha256": "e6aa8af7df2877e9bcb52a679ce2aec8f87a17870642b0dfbb74c71ddcff0ea9",
+      "size_bytes": 4063
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Resilience/RateLimiter.php",
+      "sha256": "dae04db04e3cf81c896f5dfd47a5cefa62a85ac5b85503c7145a1468dfbe8e0a",
+      "size_bytes": 11371
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Retrieval/RAGService.php",
+      "sha256": "b7cb9830decbcfc69ebcc7a80647b9a2b18f5d770f8edc620291d91e595eb887",
+      "size_bytes": 38789
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Security/AccessContext.php",
+      "sha256": "1c7e7a13fbb9cfc5f93fb41151a03cb43447a2ce1c81258838b3da220702a406",
+      "size_bytes": 3078
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Security/NetworkPolicy.php",
+      "sha256": "7930e216162661cb055066cb2b24126eec975ae469cadc6f39d7c4cabf9ece5b",
+      "size_bytes": 2037
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Storage/StorageClient.php",
+      "sha256": "f7522ed7c663ae5eeb2f00cab19c5d4f429095b326109641973d2e525a183139",
+      "size_bytes": 37894
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/Services/Text/TitleGenerator.php",
+      "sha256": "c51ad9f0caf4cbea81f958128032276f28bb9f8b80055be1d4e1ff9ee3292aba",
+      "size_bytes": 14929
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/autoload.php",
+      "sha256": "4e6d9c61e12a716df2b188a100fbe81427c00672f5a8289fba3c85258767618a",
+      "size_bytes": 466
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/index.php",
+      "sha256": "ee3cc1ab8a010828120d2e2296e5aeae714bd2046eeb7b806c67cc873f899d65",
+      "size_bytes": 277868
+    },
+    {
+      "path": "geoaltersense/Gateway/Core/public/index.php",
+      "sha256": "5302a698b7399313780ef17dd6b2ea9f029b5764fdc3454265d38888b5ff3b87",
+      "size_bytes": 72
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/commands/HealthCheckCommand.php",
+      "sha256": "9e42fe3c3abdd234b9a0d7284194ff6caa015378b94dddbc53acafebb2882540",
+      "size_bytes": 18726
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/commands/TestMissionLifecycleCommand.php",
+      "sha256": "8efa3f4ac7acac0534aa1d161a124c730aafd2d7b4564424ac5df52737c78c08",
+      "size_bytes": 9841
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/commands/VerifySchemaCommand.php",
+      "sha256": "e11a6a29c6bf71706377cdaa65c5d15afacd8fa1ca9880784e397639c131b107",
+      "size_bytes": 6303
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/config/Config.php",
+      "sha256": "102adbe317aeb8e3c80bd781fac3ea27da9dd4efd660a8af0bae951731e87c47",
+      "size_bytes": 70840
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/config/Database.php",
+      "sha256": "0740ec30e0fad77bf28aec16768182b4d2c3355597c624c814bcda8459f8855b",
+      "size_bytes": 10920
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/config/HttpsConnection.php",
+      "sha256": "95cd1dfa8d1f6678602d4546d9862accc6e662ee081a0807e760b0a66bdc6f77",
+      "size_bytes": 8846
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/AlterationHandler.php",
+      "sha256": "8ec20d3a1ad13e45ec5d7f8b45671f2056c0ea35f51e047a581fc59b82525c84",
+      "size_bytes": 48873
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/App.php",
+      "sha256": "f6323a8e46bdcf1383113e9b7c396a99262d282103b1b48e87b1939567e45a37",
+      "size_bytes": 52914
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/Kernel.php",
+      "sha256": "5510037256c21205ed8ea820835b5639425aa73cac0939e8d42156273419e599",
+      "size_bytes": 46429
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/MissionController.php",
+      "sha256": "9f05bc520496e2ee2285f996f8192c1f587269490b62063327f667cf77849ab2",
+      "size_bytes": 24508
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/Redis.php",
+      "sha256": "d9c92e66b1f8afc8f4b8d60e85a22e79830eb3e5a794375ba9d9c383dadf0c1d",
+      "size_bytes": 35844
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/RedisClient.php",
+      "sha256": "46818eea92f74ee1a4f55278156f0e9550fc1d396bf009c63440c61e0ced5631",
+      "size_bytes": 48395
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/Security.php",
+      "sha256": "f9557995eb4e21d4dc2fdfaf16d070d7cbc9c977ec6df3c17d0912c7b5ef9ef2",
+      "size_bytes": 48301
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/Services.php",
+      "sha256": "1d970afb170a48e8c59492b4eafe9ad8090a6a440afad192de5cb55018b4b6cb",
+      "size_bytes": 37796
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/controllers/Storage.php",
+      "sha256": "29de793f0cc1fb2eec3a0a82e133cc23c792558c14106b1ae5d88f04de27120b",
+      "size_bytes": 51684
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/index.php",
+      "sha256": "b669d33ae99e11727fe8bf801bc45f400999d92488a10f5ca5e7d836c523f8c9",
+      "size_bytes": 92025
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/AGRAAuthService.php",
+      "sha256": "54122ed796babba05528d1909626b59ec17b1af794397dad1e7610a47634d2da",
+      "size_bytes": 31999
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/AGRAResetTool.php",
+      "sha256": "595235cee49c2d34a50ba692ed52d7c48edb6082b5d608fa01d8e1b315186e76",
+      "size_bytes": 31877
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/AGRASession.php",
+      "sha256": "c8eaac47486813daaebe479da304a3c1d1e95084bca9772669be915f9d43c576",
+      "size_bytes": 37874
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/ApiKeyManager.php",
+      "sha256": "05fdd630574ac79f1c84cdd44c77c6917e0404ab5918ab43f96062f786d02a87",
+      "size_bytes": 901
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/AsyncJobQueue.php",
+      "sha256": "30fa4a401616ad895b7eb74b5a034ea0f1845d24d612c7b688b1796a5e328c17",
+      "size_bytes": 779
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/AuthenticationService.php",
+      "sha256": "f576843333174785980e9f91fa8d4097bbc5a6a40c1b29821850fa8480b383a7",
+      "size_bytes": 29926
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/CacheableQuery.php",
+      "sha256": "eac56484e7eac0b1c1a0fd2947bf3456764e7958a3ef5adc0e572b270b183c68",
+      "size_bytes": 4389
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/CsrfProtection.php",
+      "sha256": "5cf925ca5032a14b6d2a32caff196619866d9105166b521b222c26c45651b9fd",
+      "size_bytes": 2109
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/DatabaseCircuitBreaker.php",
+      "sha256": "29f729be80dac2402526cbe4dd271968dd2f9a23d08d46f44c98c9fecb9f1e3c",
+      "size_bytes": 799
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/DatabaseService.php",
+      "sha256": "0eb3d0e672a3906fac73355ccb07943afc2b16857c8bd97ab0ed472629b645af",
+      "size_bytes": 2637
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/DigitalTwinService.php",
+      "sha256": "750c59ffa877e165dfa47116ae220ba8c515d929d9f518f786d3ac4850237177",
+      "size_bytes": 13177
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/DrillSiteSelector.php",
+      "sha256": "e0d3d1d97ed67a5ba5649c097454b80222267dd2bccff05ffbe6edfb2c68bc69",
+      "size_bytes": 51301
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/FieldOperationsService.php",
+      "sha256": "2fe0c36b8088fd4680d1722db198a489b8131bfcbb77fc0078fe3e08dd4744b5",
+      "size_bytes": 20251
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/GeoReasoningEngine.php",
+      "sha256": "c7356ca2e4f0d6714e5e84b69f3b62c91d3699ccd99a06ad306cfe0d6e471450",
+      "size_bytes": 17877
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/MetricsCollector.php",
+      "sha256": "14bb940be31cdd84b97f15619a0a51e276ffb0bf953dac29d081429ca8e83db9",
+      "size_bytes": 4575
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/MissionRepository.php",
+      "sha256": "2b1677c17434ee61e6fad1ca117a242b9dbdc4f96b8024765f158ced4b9eaf1e",
+      "size_bytes": 17727
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/MissionStateMachine.php",
+      "sha256": "5b3fa7db1978567f55508559468c72e5367d8ddac179774666436cc31beba72a",
+      "size_bytes": 4514
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/RedisService.php",
+      "sha256": "ffd01e87d6f5ae64b33af9f6f149931433e30eba8009942942b0069d1fa91335",
+      "size_bytes": 44016
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/ReportGenerator.php",
+      "sha256": "28490a8efdcc177e9d740e2729da277ca02ee4aa7d8c1006079e9331c0498823",
+      "size_bytes": 86358
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/ResponseHandler.php",
+      "sha256": "6a63c417f9bcc4bda83d3ae0a539ec9e181792db1f91ee046629db325c142841",
+      "size_bytes": 1254
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/Security/CorsPolicy.php",
+      "sha256": "793a1512484c9d5f7b4a141c3207654f078902f0bc934c91c802be3291c24efe",
+      "size_bytes": 225
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/SecurityAudit.php",
+      "sha256": "66259e24947b68a9278e48b9554cdd065717d48ef3192e7d0d70a6e831a895e6",
+      "size_bytes": 854
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/TokenManager.php",
+      "sha256": "9975bd715be85b0f2b2af6435c0e1483b84a3f4c2357194e93621b6127eaf282",
+      "size_bytes": 29319
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/ai/ArybitGatewayClient.php",
+      "sha256": "a5c374e5af741759c820ed59a48ffa28a00f4a357176fbc7a2f4f99abe4e27de",
+      "size_bytes": 74143
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/alteration/AlterationClient.php",
+      "sha256": "f1cf4f09b90ac1a0759941448b21faa7f4f474e73f2ef5b27ad462dc938c5966",
+      "size_bytes": 52846
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/alteration/AlterationProxy.php",
+      "sha256": "3b9ebf8442a71a557462c78727bc84923d6a7dd6462c00ddba67f8d9bc6c5847",
+      "size_bytes": 53418
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/geospatial/GeospatialClient.php",
+      "sha256": "d52aaf1d8d530ff03c0e8456303801445f9c2acae01e529364ddae0b64b5b6c0",
+      "size_bytes": 64227
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/usgs/UsgsM2mController.php",
+      "sha256": "1ae1af55bb1a07c10e1ae651efc0ef4cc3445a62ea4e149fb5427ad4b572e5c3",
+      "size_bytes": 41026
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/services/usgs/UsgsProxyEntrypoint.php",
+      "sha256": "9b4e787e9be4195d0969e1180a8f3eaa528276692bf42a30dd08975fffd5ddfb",
+      "size_bytes": 23430
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/tests/CorsPolicyTest.php",
+      "sha256": "fd9801c8bf4c448dbc9b5a2d5e5b15bef88095d1bb3d8078e2793781e39fd543",
+      "size_bytes": 600
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/tests/MissionStateMachineTest.php",
+      "sha256": "ae375c0425295b7f17e4e5b58a36f86c17836e3cc84a3c28ad34de584807327f",
+      "size_bytes": 2464
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/tests/PopulationAccessibilityGatewayTest.php",
+      "sha256": "0bd881a0ab45b4a624443d591adeb419b91dafdd870db334b28101c18c9b3516",
+      "size_bytes": 1141
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/tests/PopulationAccessibilityProxyTest.php",
+      "sha256": "eb04fc4f471983a106fba17b3ab5fca26da4ec32c96a4b86320a66b15930426a",
+      "size_bytes": 2820
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/tests/RedisAvailabilityTest.php",
+      "sha256": "a19d50454f0e2d0c50261717b4a0f891b0d4d53f0d33bbdde3fb74245762e6ff",
+      "size_bytes": 1008
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/tests/fixtures/PopulationAccessibilityRouter.php",
+      "sha256": "f71ae096cb41dcc3d8ab0477259aff350d95a44070997e0eff892ca7499b7996",
+      "size_bytes": 286
+    },
+    {
+      "path": "geoaltersense/Gateway/GeoAlterSense/tools/check-database-connection.php",
+      "sha256": "8103e706f05f58cc85c682d712503ea387450cc9c58facb503d636013d2bf268",
+      "size_bytes": 1274
+    },
+    {
+      "path": "geoaltersense/Geospatial/.dockerignore",
+      "sha256": "ed7c283ddaeb8708bd4ce4bddbc96ab644781c03d306451ffa03a330ffeb2e49",
+      "size_bytes": 161
+    },
+    {
+      "path": "geoaltersense/Geospatial/.env.example",
+      "sha256": "56420b24a9366a9d244f4eb9dee7a3a007dedfdbddf9df7b23810b827c895c6e",
+      "size_bytes": 4223
+    },
+    {
+      "path": "geoaltersense/Geospatial/.env.providers.example",
+      "sha256": "6c860f5bb39af449cfdf41cdfaa5d4387109491388de207cebc78e32502c7bea",
+      "size_bytes": 3232
+    },
+    {
+      "path": "geoaltersense/Geospatial/Dockerfile",
+      "sha256": "2b4177174d3bba25b07618b75e11790104731b7dec53b8a3705437f5a0451091",
+      "size_bytes": 1068
+    },
+    {
+      "path": "geoaltersense/Geospatial/Dockerfile.offline",
+      "sha256": "6191d72104f78a7814e4e91adfdaaa346b7a8e00af9546ea35b41758433ff664",
+      "size_bytes": 421
+    },
+    {
+      "path": "geoaltersense/Geospatial/Dockerfile.offline.dockerignore",
+      "sha256": "84f59aecfa0856fa54d6cd7b86c7b0380e3066341f8db8132b0248dff48cc15c",
+      "size_bytes": 382
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/__init__.py",
+      "sha256": "490c97c65519c5a5ebbec88e9a825076c2561dea117dbbfb496f207e1c6f44e7",
+      "size_bytes": 68
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/routes/__init__.py",
+      "sha256": "d1e8762b1a36dc37da83691c10774682d6cb0a5c0cfa44a27aa82194fc34dc59",
+      "size_bytes": 842
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/routes/admin.py",
+      "sha256": "71ef2f23ec8e32045547568ac1ea25f541fa6da2f81b1f13a87e69cf952a86c6",
+      "size_bytes": 1568
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/routes/dios.py",
+      "sha256": "a2fd6f6197ade602c179c9479362c56eb1222c5c11441b083418092563ddac2f",
+      "size_bytes": 3572
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/routes/health.py",
+      "sha256": "f1781fbfbd23a0ca07e4975267e7818de265cba348144ca4e6e221fda51fe8f4",
+      "size_bytes": 1213
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/routes/jobs.py",
+      "sha256": "af855126f03af198f47d1138455a5f2169002a32e2d1e51cf958e4f2db8ca630",
+      "size_bytes": 7081
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/routes/mercury.py",
+      "sha256": "a37a1a67e96544f93d3676f9cc0ceb47ae2042b6d5ee719e564c84472209af8a",
+      "size_bytes": 84283
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/routes/mevi.py",
+      "sha256": "fd7212756aa65bcdc6038ea561f0d29f4a44653d078a7f0fb541fdc699cfbe31",
+      "size_bytes": 1880
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/routes/models.py",
+      "sha256": "91c81ac23bb114c4339161230cddd4ad8452cd4d2373b8dc641dbe5585004bc0",
+      "size_bytes": 3389
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/schemas/__init__.py",
+      "sha256": "9de61a74e77e5bc9835c6e8e2d45debcdcf82254d688b1357703b04270dade1c",
+      "size_bytes": 128
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/schemas/jobs.py",
+      "sha256": "9f8a37c86b88b681e0ebc85a4ead48ffa1b3f11063e0526c60107e033a27f4a7",
+      "size_bytes": 1558
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/schemas/mercury.py",
+      "sha256": "a00bc7d924f7a99d136e22bf6736b2e8f13330308b30d47be145e432ec0a13b2",
+      "size_bytes": 9250
+    },
+    {
+      "path": "geoaltersense/Geospatial/api/schemas/mercury_mission.py",
+      "sha256": "a00e1c1d85ac0b2387bf07e097a1e407afb9718f8afb420e2a50f70e10969ce7",
+      "size_bytes": 24070
+    },
+    {
+      "path": "geoaltersense/Geospatial/app.py",
+      "sha256": "e2332fada8e88e5d7905653bf0eefd991a61d050ba487db233637b2712a44c49",
+      "size_bytes": 3355
+    },
+    {
+      "path": "geoaltersense/Geospatial/core/__init__.py",
+      "sha256": "feeec16cbb22479d0066177227d2c8ab03f9210a219d0526bbba01f5bff98eac",
+      "size_bytes": 62
+    },
+    {
+      "path": "geoaltersense/Geospatial/core/config.py",
+      "sha256": "182ed5a33503d0b84fbbda30be20e4bf2814a358c58930f422e0777f7d8bb090",
+      "size_bytes": 8293
+    },
+    {
+      "path": "geoaltersense/Geospatial/core/logging.py",
+      "sha256": "2fff2e101f6c8fcbe0f7af7acb60522e496b5255ac727d1e1482371c30b16844",
+      "size_bytes": 5203
+    },
+    {
+      "path": "geoaltersense/Geospatial/core/middleware.py",
+      "sha256": "a371ae29340f29a78ab9c468be0744d2f6bb41aff0438b1a8383d03e92b0194e",
+      "size_bytes": 2031
+    },
+    {
+      "path": "geoaltersense/Geospatial/core/security.py",
+      "sha256": "de8dd43a4b32eab562adb077091d77b057a6b740ad2fd58bbbea81b3aa4d584f",
+      "size_bytes": 6912
+    },
+    {
+      "path": "geoaltersense/Geospatial/core/sensor_compatibility.py",
+      "sha256": "967dcfd6e76572c5143ad703d697adf26e6aaa7202f2da3a2f7f9ace1398faaf",
+      "size_bytes": 8906
+    },
+    {
+      "path": "geoaltersense/Geospatial/core/sensor_products.py",
+      "sha256": "c24fbaab3ddeaf8b9c51606b92ccffab4b1f06959800dc5643409c73dd665d83",
+      "size_bytes": 8484
+    },
+    {
+      "path": "geoaltersense/Geospatial/core/version.py",
+      "sha256": "43496dd0f9e78e6d66dbaf557c3246e089442be6e4547bf564be6afb1a53e359",
+      "size_bytes": 3341
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/__init__.py",
+      "sha256": "dd67d2fac4e8ce709962840c948a01e238aad00c91d0eedacd32a4fcf7a3b2cb",
+      "size_bytes": 392
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/acquisition_service.py",
+      "sha256": "0c01a68243b688c53d87007a67398757259fd237542bdf861136b7b4907fdf39",
+      "size_bytes": 24398
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/catalog.json",
+      "sha256": "e331b69b3d8ad7d5ccc7089702e9c8a93a135c0492e6a0f731758466cdecac25",
+      "size_bytes": 32192
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/catalog.py",
+      "sha256": "fcdc38c9c0617ce5bb5e845d575ba2d087104c25e2acb6448cc970c2a972523a",
+      "size_bytes": 5832
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/provider_registry.py",
+      "sha256": "3d68e02e99d902289fd76aa6b9dfff3ce266447d6131fa462621e93acf699f2d",
+      "size_bytes": 13852
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/providers/__init__.py",
+      "sha256": "f4377146730d8c05364c564ff9d0ed2480fc21921124b6b67609dc94a6b38fbe",
+      "size_bytes": 54
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/providers/additional_sources.py",
+      "sha256": "0e79693b2ca475b834f2e1a38995e5df0d33a0406649277bc722ba8ea0517c44",
+      "size_bytes": 18152
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/providers/extended_sources.py",
+      "sha256": "dc60ae73bff0dd8107ec78d937f2a5733171ef20a72bc49d317ea3928cf82d30",
+      "size_bytes": 32221
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/providers/gee_provider.py",
+      "sha256": "4faafd16fc3ea32d5c1fc2a9de5830de3d0daaca777410cf1a5d6c739fdb3ba0",
+      "size_bytes": 15247
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/providers/public_sources.py",
+      "sha256": "93f0d343cf161c50f357c55afb71f10722a93e9f3e207d4ae7bc1c02cc149083",
+      "size_bytes": 17191
+    },
+    {
+      "path": "geoaltersense/Geospatial/datasets/providers/worldpop.py",
+      "sha256": "9d2de5ffd8065e23637a9588d7fa12853abdb652733d46c093ab366484855b02",
+      "size_bytes": 6869
+    },
+    {
+      "path": "geoaltersense/Geospatial/dios/__init__.py",
+      "sha256": "ff9d7bcad9b4ed80883053eae3141e4301f38e210651b4e78942859b7e9c8f53",
+      "size_bytes": 45
+    },
+    {
+      "path": "geoaltersense/Geospatial/dios/service.py",
+      "sha256": "f2369b103881395daf688acc12b4378a8291b09ea712a9fe48442426a8394691",
+      "size_bytes": 12265
+    },
+    {
+      "path": "geoaltersense/Geospatial/jobs/__init__.py",
+      "sha256": "6689f6ae1b559c0bcea12ffb814bcb0d86d38a3dcf219d704f935d2567ccb623",
+      "size_bytes": 287
+    },
+    {
+      "path": "geoaltersense/Geospatial/jobs/queue.py",
+      "sha256": "e36ba1c6296e803089b10a3d20ded3d162ab094fb50f0005b142171b84b92bd4",
+      "size_bytes": 1029
+    },
+    {
+      "path": "geoaltersense/Geospatial/jobs/registry.py",
+      "sha256": "37b948b4df47b4d511f15799c2efb71d6717561453762b6ebddf71f300be8b63",
+      "size_bytes": 6286
+    },
+    {
+      "path": "geoaltersense/Geospatial/jobs/tasks.py",
+      "sha256": "f72ab254bca5e99cf9542ddf7ee65ee3db7fe8e6b5cce0b0f12b0f11ce9fb0d4",
+      "size_bytes": 5249
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/__init__.py",
+      "sha256": "9cb12fc1f060e0181d608888db6cd13334187a2fc6f1e9bac37bad04dbbc0d67",
+      "size_bytes": 1785
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/acceptance_export.py",
+      "sha256": "3c4f9a07c806934fe334759cfaaef872a4bf920906bf1b969b780d82352f5fc2",
+      "size_bytes": 1972
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/clay_cpu_smoke.py",
+      "sha256": "235729e0afdaef6d9c9b22304d8154d8ac6357f20c9ba168678c8f5f589027cc",
+      "size_bytes": 9102
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/cpu_benchmark.py",
+      "sha256": "6cf64d5044dca55a1ddf347cbbbabbb4caecd92827b823e861912fd23040213b",
+      "size_bytes": 6349
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/cpu_smoke.py",
+      "sha256": "00736913b9968d807e4c2569212af8bcd3541cf6e77e9ed7cc38f871932cb69e",
+      "size_bytes": 3334
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/inventory.py",
+      "sha256": "d6440cf0a373527f99d5bc2bedbe82ce299843e75ca05f9d05375d162ace3c81",
+      "size_bytes": 10540
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/metrics.py",
+      "sha256": "ec58e3b1d5110e70f1b17bafc2411fd85bc5717570f1fc9c5182e2938459a2ed",
+      "size_bytes": 2910
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/reporting.py",
+      "sha256": "e5bc716f9e4d875bec4d5948bcdbbe6d5070de41aeaca0a0db8b60f650b10ff6",
+      "size_bytes": 947
+    },
+    {
+      "path": "geoaltersense/Geospatial/model_validation/validation.py",
+      "sha256": "62adc9a395b90352c23ea5f37e48ba010c7df064ca86866c8744f061a2a60f88",
+      "size_bytes": 9591
+    },
+    {
+      "path": "geoaltersense/Geospatial/models/catalog.json",
+      "sha256": "0b7c5093a1a6c9d5a1dbfa17fed40aa4e8490c074e8470cee8a71d10e280bca1",
+      "size_bytes": 18234
+    },
+    {
+      "path": "geoaltersense/Geospatial/models/inference.py",
+      "sha256": "114fa07588b687a156149928663b9f511a69949d16f7dbbdad4cb206b06e58bb",
+      "size_bytes": 5335
+    },
+    {
+      "path": "geoaltersense/Geospatial/models/readiness.py",
+      "sha256": "4606d533b902b73510170b9b70cca2b9452b79a4e465b9fabba564927f45c209",
+      "size_bytes": 5786
+    },
+    {
+      "path": "geoaltersense/Geospatial/models/registry.py",
+      "sha256": "d32991668de5e9d3a3e5213cc31ca46433be7d4511afd42290b126af21db58bd",
+      "size_bytes": 7015
+    },
+    {
+      "path": "geoaltersense/Geospatial/models/resources.py",
+      "sha256": "06a0ec1de99a66cc9e74d284ecab5e24a328c9c14c7b5709d112bf116a9da55c",
+      "size_bytes": 4028
+    },
+    {
+      "path": "geoaltersense/Geospatial/models/telemetry.py",
+      "sha256": "cf6e6539f97965ad5cfdf8c2d01f37d6ba7adbda031995e44b1985d30465d106",
+      "size_bytes": 3033
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/__init__.py",
+      "sha256": "fb8ded48db9ce181080bb1e14f2d04df2b7c5a344d4256549e7347e6cd3b0721",
+      "size_bytes": 68
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/aster_l1t_alteration_pipeline.py",
+      "sha256": "7b2d1d32a1b775ebe72b8caa0d702f4d17ddde44a198f13a22cf8e1fdd342cfa",
+      "size_bytes": 38952
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/dataset_acquisition_pipeline.py",
+      "sha256": "2ba9a68a8bda6fbc18502a1355f61398c3d48b2f52f8430cc383c365be46f799",
+      "size_bytes": 6772
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/facility_service_area_pipeline.py",
+      "sha256": "98af37eea8e4ffb832e08016098ce9a045a8d348f2b55f8ee803d9ba8247ef35",
+      "size_bytes": 9731
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/field_observation_pipeline.py",
+      "sha256": "d7ee1276104ae7ec523540a4eb9c2b4e84bda98d6008f4b24abd3b85ea215510",
+      "size_bytes": 12178
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/hydrological_pathway_pipeline.py",
+      "sha256": "6160e403f461213c5b8a08504c7c77964ecb6a9eca9739d069ad7e1ab86c7a9f",
+      "size_bytes": 6891
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/hydrology_dem_pipeline.py",
+      "sha256": "d1562f6ca733f5385faac225346c8adba12d35ac6de8c90120a23b1f8e67d84e",
+      "size_bytes": 29397
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/landsat_alteration_pipeline.py",
+      "sha256": "1865112962b685647108c6276ae79625c80407b0a98ef2688f5c67c674b21102",
+      "size_bytes": 47883
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/landsat_etm_c2_l2_pipeline.py",
+      "sha256": "ecb958b397b580ec40a9399f4ca2db9cb7fdfdb8790647b66e432cf986de8df5",
+      "size_bytes": 41373
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/maternal_health_access_pipeline.py",
+      "sha256": "9f54ca11a51e3b816b69d91872e5cdaea582bc57eff13be328ec34ad08d15505",
+      "size_bytes": 20094
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/maternal_road_network_pipeline.py",
+      "sha256": "0710418106e1e19f5be1bedb40cd553cb3a2013a9a840eea3cbb84337a861ffb",
+      "size_bytes": 9585
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/mercury_exposure_risk_pipeline.py",
+      "sha256": "8103a273170620ad44b3795a15e7188ec2e74fafae90d596251002df4b6bac47",
+      "size_bytes": 4025
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/mercury_measurement_pipeline.py",
+      "sha256": "4538c27572b5a8a9cad6badd411a11ad520b9c6cde49f8ee17ac33dd565b6a7a",
+      "size_bytes": 6117
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/mercury_mission_pipeline.py",
+      "sha256": "63d816a0f67726c451c8115e73880de64980fd95d5cee0ab3505bf09fb7931ba",
+      "size_bytes": 70498
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/mercury_monitoring_priority_pipeline.py",
+      "sha256": "ad8aed3600af642c2441802b4bfbb583aa3593c39a304f242c7b497fa56df3e5",
+      "size_bytes": 835
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/mercury_report_pipeline.py",
+      "sha256": "3a8f73f089053eb400abd4a182338c2451b3bdb39122e2c2918714cf60bbe0a8",
+      "size_bytes": 4161
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/mevi_pipeline.py",
+      "sha256": "314e095afce3a872e37a4f39940185e85382a3a2fdfdb4584fb5245b49a6cdfd",
+      "size_bytes": 4864
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/mining_disturbance_pipeline.py",
+      "sha256": "d3689456b0b0c0dd9a26573708da73b16d5153fac039600d9ffa04f4daabd864",
+      "size_bytes": 6891
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/modis_mcd43a4_pipeline.py",
+      "sha256": "6368baa64e4090c0d77ad0312bbe5b25fc72fb02b6f319c195be7d15fafc37e6",
+      "size_bytes": 31368
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/population_raster_access_pipeline.py",
+      "sha256": "5f3a0b55180296a647930929168e7d6529acfbde471e23b50ebc024ce34c6e15",
+      "size_bytes": 11040
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/population_vulnerability_pipeline.py",
+      "sha256": "fd7d2718998f5bde928e0a6f96e9a2adaf115bb24f2fee9e0e43e5385bd05885",
+      "size_bytes": 4183
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/satellite_screening_pipeline.py",
+      "sha256": "0c2b447dc2d06799a0293b2b80e1a93eac554e5c955011c483c442c584c3a427",
+      "size_bytes": 24292
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/sentinel2a_alteration_pipeline.py",
+      "sha256": "d67fc7d9dc15de7110dc28e2c2caaa0b8c7e7819179f9d50001a95f78c985b24",
+      "size_bytes": 33153
+    },
+    {
+      "path": "geoaltersense/Geospatial/pipelines/spatial_validation_pipeline.py",
+      "sha256": "a269a1dc875f49b9e8797f9dcf8e660900155deffdfecd1df284f039a8a98de6",
+      "size_bytes": 4358
+    },
+    {
+      "path": "geoaltersense/Geospatial/requirements-ci.lock",
+      "sha256": "c8c83605ba6ad274efb8bf9f3da3ffd06cc287b22439e2631310530766a3db09",
+      "size_bytes": 2302
+    },
+    {
+      "path": "geoaltersense/Geospatial/requirements-dev.txt",
+      "sha256": "6b511530b765f52c0e3240dd7b0a17b4aaabaaa36c3b0c4f6de611716879694c",
+      "size_bytes": 65
+    },
+    {
+      "path": "geoaltersense/Geospatial/requirements-gee.txt",
+      "sha256": "0671e0ec83eea63418083dd47beb009a13427fb28c008ea687b80fab1bbd0a3e",
+      "size_bytes": 106
+    },
+    {
+      "path": "geoaltersense/Geospatial/requirements-prod.lock",
+      "sha256": "370bc9091620a479214e913ba616138ad724b5dd81152d957f0eb1ee1dbce0b9",
+      "size_bytes": 161839
+    },
+    {
+      "path": "geoaltersense/Geospatial/requirements.txt",
+      "sha256": "686b38671ebac3c2e613f2b68cb7b59b1ef84ef056c4fc7b00af4f20028f7a18",
+      "size_bytes": 787
+    },
+    {
+      "path": "geoaltersense/Geospatial/spectral/__init__.py",
+      "sha256": "1957780c07de7d61985efb8bbddd2ee9bc8d1d092fcc640f9f8cca4274418cd4",
+      "size_bytes": 483
+    },
+    {
+      "path": "geoaltersense/Geospatial/spectral/reference_library.py",
+      "sha256": "51f5b00d9c5a8cebdda0b9a6109596528167fdf0ccecc71e0f62a2d150c38f76",
+      "size_bytes": 4144
+    },
+    {
+      "path": "geoaltersense/Geospatial/spectral/resampling.py",
+      "sha256": "b78e77ba1df3c64c08ad069e33afa37f9852a1ea5611059a09610d90b581f186",
+      "size_bytes": 1385
+    },
+    {
+      "path": "geoaltersense/Geospatial/spectral/spectral_angle.py",
+      "sha256": "9269c1388f7a4b017c25a3ff6ca27593f6e171a774ae2a66bbb8e39164d9e322",
+      "size_bytes": 6305
+    },
+    {
+      "path": "geoaltersense/Geospatial/storage/__init__.py",
+      "sha256": "d46c2ebf38a0e2a43425dd1f28708d0a5c5a6fe4e9ff9414d0c56afe60df7190",
+      "size_bytes": 196
+    },
+    {
+      "path": "geoaltersense/Geospatial/storage/storage_client.py",
+      "sha256": "7f7bfc886befed7477bd98ae56987f5d7d39906a3f9a2f0be8994d9d3ace9965",
+      "size_bytes": 11603
+    },
+    {
+      "path": "geoaltersense/Geospatial/tests/conftest.py",
+      "sha256": "5f0f491caf38a974af1c4249616edafc2ab98bf0163e38a284f022bc1509d238",
+      "size_bytes": 153
+    },
+    {
+      "path": "geoaltersense/Geospatial/tests/test_dios_service.py",
+      "sha256": "14635a66c80202ad5df94431027f1c2f7b71b3f430609b0869d6c35ca1c20b8f",
+      "size_bytes": 4116
+    },
+    {
+      "path": "geoaltersense/Geospatial/tests/test_mevi_pipeline.py",
+      "sha256": "d1291dd5334d63947ccbc4dae569b6f49dded334790f326dcf7922d6ae2aa248",
+      "size_bytes": 2735
+    },
+    {
+      "path": "geoaltersense/Geospatial/tests/test_production_config.py",
+      "sha256": "0bd7fe2830483cce67e8139f418453705c0d4b107e8e1c79f68595cafc7b29fe",
+      "size_bytes": 1801
+    },
+    {
+      "path": "geoaltersense/Geospatial/tests/test_release_bundle_safety.py",
+      "sha256": "d6e39ddf4f447c37fad7cb7a76d6aebe9f41ff2662086ebf0c503178e0e008eb",
+      "size_bytes": 1949
+    },
+    {
+      "path": "geoaltersense/migrations/00_init.sql",
+      "sha256": "e1b243948f76addec783a92e373925fb3a53e366c0ce7e380d68f4ba14bcac5d",
+      "size_bytes": 17260
+    },
+    {
+      "path": "geoaltersense/migrations/01_dios_extensions.sql",
+      "sha256": "ce10e5aecc40acabc3776b4b95e1aa5339f08290ee5d7c5d4e9f22c3104abf2f",
+      "size_bytes": 3688
+    },
+    {
+      "path": "geoaltersense/migrations/02_mercury.sql",
+      "sha256": "7db6e65e44a603fa9cc4e064e7a712a513261bdad9e79c30e7410184e509472b",
+      "size_bytes": 9835
+    },
+    {
+      "path": "geoaltersense/migrations/03_mevi.sql",
+      "sha256": "795e873cc9144c4a4767ec5b94a6776d3f6ef5374bdc245a7b0db9591452a087",
+      "size_bytes": 7662
+    },
+    {
+      "path": "geoaltersense/migrations/04_processing_and_api.sql",
+      "sha256": "160571030409527cb5cb4d448f5b7f0d9df5ffdb8df729622f94f13c7a03c99a",
+      "size_bytes": 5008
+    },
+    {
+      "path": "geoaltersense/migrations/05_spatial_optional.sql",
+      "sha256": "79253375dff8a1393cad3c37438d4134b2e0946107cc934046d0d53aecdb1211",
+      "size_bytes": 583
+    },
+    {
+      "path": "geoaltersense/migrations/06_permission_catalog.sql",
+      "sha256": "425de29b398e71c5f1799312a6881e2b197243951d8a20a962e169ccf8c576e4",
+      "size_bytes": 1728
+    },
+    {
+      "path": "geoaltersense/web-ui/README.md",
+      "sha256": "0f7d0b9745caeef15c123e8121d13a10a40f99cfd3e51d411b25757ffc30cb3a",
+      "size_bytes": 7852
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/agent.css",
+      "sha256": "3582c4e4ca5d4cb49d4f3cc82f42dbdcf61e9ca1720996a6d64b5feabda863e5",
+      "size_bytes": 14689
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/coding.css",
+      "sha256": "d7301f1d431390866b05a722b36bb019a3e6c6c9d5040546246c89b2d1f5c64d",
+      "size_bytes": 24434
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/composer.css",
+      "sha256": "70f5d6638fccbcd425331248c63ba5f41ecf2fa0c0a002621c5f023270604585",
+      "size_bytes": 18898
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/doc.css",
+      "sha256": "45f556975f5cb4e6acec548d17c367fc7dd588058242e6a9a93438902d9f8978",
+      "size_bytes": 7564
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/map.css",
+      "sha256": "548d4a8a549a56785576a8d3c2649c4fd33b94ea90e8e5e2afcb1cc668ed7b25",
+      "size_bytes": 15577
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/mercury-workspace.css",
+      "sha256": "1f3b83deb5af5115a46764552ef5fd5fddea8185b5f403fe8afb1e5a4273cf26",
+      "size_bytes": 9654
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/messages.css",
+      "sha256": "d051ec2f61f843542f206c63c98e941e01029347141c224054bdea8cf4b8c0ea",
+      "size_bytes": 20088
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/mission.css",
+      "sha256": "cbe957984b31ca2f82289f600606df19dee4ecace4e71078ee33068d4f104b2d",
+      "size_bytes": 17145
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/modals.css",
+      "sha256": "fa3548298a0196da9c38c9f2b59c9e4248978ae448314c1717fcdf5cda6d1de1",
+      "size_bytes": 18127
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/report-atlas.css",
+      "sha256": "656069400486b90029a18a0f8211f6d9661b5abe88b85e21e7ef1b42eac3e5e2",
+      "size_bytes": 63050
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/toasts.css",
+      "sha256": "b83b92ef0de551357c33df6309d55ee13ce1d874b6b33228722bcc75cb6b8b72",
+      "size_bytes": 8954
+    },
+    {
+      "path": "geoaltersense/web-ui/css/components/welcome.css",
+      "sha256": "a50fc3a7d1d04128abd8947ce9abbe68e22d2ef07f250f0b7a4b40c6b43001dd",
+      "size_bytes": 3714
+    },
+    {
+      "path": "geoaltersense/web-ui/css/core/reset.css",
+      "sha256": "055f803d70a1b019423a8054e183d7814d47f22eae3056f6dffc39613df6a7ff",
+      "size_bytes": 7831
+    },
+    {
+      "path": "geoaltersense/web-ui/css/core/tokens.css",
+      "sha256": "b4ceaa0a4d4f28de3189964412ae668a4dac189145169310f655e240625019c5",
+      "size_bytes": 5869
+    },
+    {
+      "path": "geoaltersense/web-ui/css/fsqspatialagent.css",
+      "sha256": "d8190aa1f515138ce3fadcc1f8be5e15ab54514db604ba8929809aedaa7795b3",
+      "size_bytes": 100979
+    },
+    {
+      "path": "geoaltersense/web-ui/css/layout/app-shell.css",
+      "sha256": "542d53c198cf3b1897105bd167dfd1e1f30ca7843957debd3c126d152fcf6f4c",
+      "size_bytes": 4959
+    },
+    {
+      "path": "geoaltersense/web-ui/css/layout/browser.css",
+      "sha256": "7908ad58d3523da9577c04270d3ed620aaa08ae860f39cc5274ce00fbcc2e438",
+      "size_bytes": 20034
+    },
+    {
+      "path": "geoaltersense/web-ui/css/layout/header.css",
+      "sha256": "a45368f930ebd38afec2d0d46d1a9bf8a85f98c4a9d0b1854cf8bf4135ad9678",
+      "size_bytes": 22366
+    },
+    {
+      "path": "geoaltersense/web-ui/css/layout/inspector.css",
+      "sha256": "c1082b4ba8316be2bba851e0152d83653f12c38bd847458976dedc1e76b55654",
+      "size_bytes": 26577
+    },
+    {
+      "path": "geoaltersense/web-ui/css/layout/main.css",
+      "sha256": "d601eeae4b55e41cf223581d0547cb592337f4a51f48a330545210d934a8e136",
+      "size_bytes": 20036
+    },
+    {
+      "path": "geoaltersense/web-ui/css/layout/sidebar.css",
+      "sha256": "c31c973e69287e84d0a3f2afd6b992531fff9f646e62162a449c099cfb7d4d41",
+      "size_bytes": 23208
+    },
+    {
+      "path": "geoaltersense/web-ui/css/themes/dark.css",
+      "sha256": "bee99ee8d3568268acafb30656ac3dc7147f1805bf207da3288a32c2800898e0",
+      "size_bytes": 44015
+    },
+    {
+      "path": "geoaltersense/web-ui/css/themes/light.css",
+      "sha256": "f97e90c4c604f35e45a4d455d3df8609d0044319d5ecfc9f2f9c4266361052f0",
+      "size_bytes": 42024
+    },
+    {
+      "path": "geoaltersense/web-ui/css/utilities/helpers.css",
+      "sha256": "4d3ec3f238407944a3cb63d4b79f0e99ab99c4aa9892b823ba28e8b59ced59d4",
+      "size_bytes": 26887
+    },
+    {
+      "path": "geoaltersense/web-ui/css/utilities/responsive.css",
+      "sha256": "2cf18ff451551036087bc765f7f4d944909a0862909c60d0dde133d029238fb7",
+      "size_bytes": 39859
+    },
+    {
+      "path": "geoaltersense/web-ui/css/vendor/leaflet-overrides.css",
+      "sha256": "82384b163837fd536462d534de4a23f1fa6aff32caefe0e483754404ea08889e",
+      "size_bytes": 17824
+    },
+    {
+      "path": "geoaltersense/web-ui/img/arybit-geoaltersense-icon.svg",
+      "sha256": "2a7343d275fc8109c4e902fa00c6950b6a961f3fe34c01b6d459311991abe573",
+      "size_bytes": 259
+    },
+    {
+      "path": "geoaltersense/web-ui/index.html",
+      "sha256": "8061650877dbe729df9661d180ecb6c862691dec9baf184e7e5be496e20d0f3c",
+      "size_bytes": 52260
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/AtlasData.js",
+      "sha256": "6dba7c49cced18b5d8145e8b267675a8d699d83be9c3eeb47d29848e3197e585",
+      "size_bytes": 5054
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/AuthController.js",
+      "sha256": "4c66ebd9f1da833b1bef207beca0affef8ee2b47a7ff45ac00ccc4866cf567bb",
+      "size_bytes": 21444
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/ComposerController.js",
+      "sha256": "62264c36efae7c78dfc31e81b8cc54c18eed26688c12d6e3d150b5faf9d08e77",
+      "size_bytes": 31962
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/DataController.js",
+      "sha256": "a381b0d10c5f37343dc0417cae42316a940c392280bf52b5b7b0fa6be8da53a1",
+      "size_bytes": 25500
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/HealthController.js",
+      "sha256": "4e39eb85ba8935c75482f4d6cc6f1fac6c6b61bf8603e1998fe7327e17b142ea",
+      "size_bytes": 24329
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/InspectorController.js",
+      "sha256": "67a4f6e2f22a8a246089a3d4510c4949f7d6bca3323cc8dcbdd3e3324c0964f9",
+      "size_bytes": 31419
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/MapController.js",
+      "sha256": "011da6988a2efa44d532a266c1f64f51250437cfcc7d0ef360c76726839ba62e",
+      "size_bytes": 43311
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/MercuryController.js",
+      "sha256": "16cf819e419f48e3106a3bfb4e3912e7a3775aa565d48e7195d29bfbec4d7b04",
+      "size_bytes": 62171
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/MissionController.js",
+      "sha256": "1d25cb5cf895879f381b72068d592a393658e4fd0e54742925733903af91263b",
+      "size_bytes": 37373
+    },
+    {
+      "path": "geoaltersense/web-ui/js/controllers/ReportController.js",
+      "sha256": "6921c1f88e1b3d6547a4f4a6aaa77119057c9d1b7e33237920cfeea1c63608a3",
+      "size_bytes": 17988
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/Cursor.js",
+      "sha256": "f626878378ab308ffb897aad847628a9a232d969a319ee01e5074fb1fb5a2aa9",
+      "size_bytes": 31280
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/Doc.js",
+      "sha256": "72b28948349ba8fffef0755cf79a0c1b89627e94733d266e2c06fea155eb2385",
+      "size_bytes": 81574
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/FSQApiClient.js",
+      "sha256": "92bd6a30f731e5d40dc999baa2f15aa50fad6ecd57a65fef52e846126cf9019b",
+      "size_bytes": 30349
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/FSQConfig.js",
+      "sha256": "38117d12c4aa400908452b3bb9391a59298949ad63d2e1f5e6d8cf4812f12d85",
+      "size_bytes": 66982
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/FSQEventBus.js",
+      "sha256": "f5c36f750b80f72306477619217bf944d981d90deb3f422bc151c686f0462312",
+      "size_bytes": 15876
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/HealthController.js",
+      "sha256": "b1255afcd1bae1975b8aa030268815d43384bf55c8de1118763993253620eaa3",
+      "size_bytes": 24221
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/HealthStatus.js",
+      "sha256": "178e1562aac7033b2e7ca6f453219cbf99218f973304e91c00b7c19cec0dc5e6",
+      "size_bytes": 254
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/IntelligentSim.js",
+      "sha256": "3fa05a82636fd225a1ee9460b2f77f75e2fefdf1b87871e50da99c57e65b5732",
+      "size_bytes": 63163
+    },
+    {
+      "path": "geoaltersense/web-ui/js/core/Utils.js",
+      "sha256": "7bcf8140016d208cf0ae9ad76221b41d275be0d317439ad269267f784ee1aa4b",
+      "size_bytes": 31008
+    },
+    {
+      "path": "geoaltersense/web-ui/js/fsqspatialagent.js",
+      "sha256": "95d0c794724dde61442324eaf9a6474faa0ed0cbb887205ea2c9cc8d778f2bc5",
+      "size_bytes": 188112
+    },
+    {
+      "path": "geoaltersense/web-ui/js/runtime-config.js",
+      "sha256": "679c1c46b89104c4393088540dbd7aa4fc3fde28b0736d0d796101558b1e29a7",
+      "size_bytes": 738
+    },
+    {
+      "path": "geoaltersense/web-ui/js/services/AlterationService.js",
+      "sha256": "0545efa5e5812250385e4a08a074d628151f1032fd3e40907170c5d5f7b6defd",
+      "size_bytes": 29766
+    },
+    {
+      "path": "geoaltersense/web-ui/js/services/EIKGService.js",
+      "sha256": "35decaf3d24d729b67c2b948f132da989c6d90a7a51dc8259ecdd8392823c05e",
+      "size_bytes": 34685
+    },
+    {
+      "path": "geoaltersense/web-ui/js/services/STACService.js",
+      "sha256": "6f2d57a1ad779cde3bd82945157baa256678c13f96dddc9b7aee314312bf4692",
+      "size_bytes": 31909
+    },
+    {
+      "path": "mercury-use-case/hydrology/README.md",
+      "sha256": "b7c6487044aa85b81c05f8a6fb20b89d66c3165548659ee920afc88b4f23df7e",
+      "size_bytes": 1561
+    },
+    {
+      "path": "mercury-use-case/maternal-vulnerability/README.md",
+      "sha256": "6a3784542b3c12f8b4fa4b40aae2cf8fd3e0910cd0e26a04cc200eec183246be",
+      "size_bytes": 3686
+    },
+    {
+      "path": "mercury-use-case/mercury-risk/README.md",
+      "sha256": "43d220212dcfa05c01c722234f970e45d941306d3390e6ec3b336fdc5e67ba22",
+      "size_bytes": 2086
+    },
+    {
+      "path": "mercury-use-case/priority-action-zones/README.md",
+      "sha256": "ee6affe4761180f821831728af136e1cc50b3faa55ef28d41deff914d1652658",
+      "size_bytes": 1578
+    },
+    {
+      "path": "pytest.ini",
+      "sha256": "ecbebdaa0e43c4a2a7bdf87b103d3de746e5e6747f90a26530c34e776b212154",
+      "size_bytes": 61
+    },
+    {
+      "path": "release/known-limitations.md",
+      "sha256": "bf5735d7a9340ff9979e1eb794c7667c3015491a4ea9749897f3e56ec26edcb0",
+      "size_bytes": 1399
+    },
+    {
+      "path": "release/release-readiness.md",
+      "sha256": "7580badf3dcbf7f02af048fa300e846dc0840af2e4e9edb3dfd4d2b92f573d95",
+      "size_bytes": 1849
+    },
+    {
+      "path": "run.sh",
+      "sha256": "f8b89f6a3d59a9c2703abe933886481b9a4d4665df9bd2bf4257df3a8b68f53e",
+      "size_bytes": 225
+    },
+    {
+      "path": "scripts/dev_runtime.py",
+      "sha256": "53a9dca3c5b3c4f86328e2406722dcfbffb2b1390347f5d24052f5186968baf9",
+      "size_bytes": 11081
+    },
+    {
+      "path": "scripts/dev_ui_server.py",
+      "sha256": "feca999612611ab289a80f88e988c9320c25152d299f9aa34734a049b7aa734a",
+      "size_bytes": 8010
+    },
+    {
+      "path": "scripts/migrate.py",
+      "sha256": "51c45b19f1d43d02e648dc48c10922feae211ee41fb0ce5f87f05388de4b9522",
+      "size_bytes": 12343
+    },
+    {
+      "path": "scripts/production_preflight.py",
+      "sha256": "6ee6f9957cb3f55e8da8d36c426a03eadf8c2f48e37b4686afc06350d1b2b9dd",
+      "size_bytes": 1890
+    },
+    {
+      "path": "scripts/release_bundle.py",
+      "sha256": "754d9b2f978260786925850f3981b9c621fc29961929faf0c6d5d3019b777d8d",
+      "size_bytes": 4994
+    },
+    {
+      "path": "scripts/tests/test_dev_runtime.py",
+      "sha256": "62b9c328f4456d33eea8d9b39b2857b22043f3c66f14eb87613ba25ca04a159b",
+      "size_bytes": 3559
+    },
+    {
+      "path": "scripts/tests/test_migrate.py",
+      "sha256": "93c229952515c19fa27670a020e69a366d713d229ba9f0506271c1396d17951e",
+      "size_bytes": 3535
+    },
+    {
+      "path": "scripts/verify_database.py",
+      "sha256": "e4287e8c70daff4d2826f949fa098959b5e30670bcc3b4c73aefde592bc577d0",
+      "size_bytes": 8671
+    },
+    {
+      "path": "submission/demonstration-script.md",
+      "sha256": "3383ac6362b9ab2445c4e53a9a336bbe3f2a4f788759f18e8c1903a2467aad26",
+      "size_bytes": 4116
+    },
+    {
+      "path": "submission/executive-summary.md",
+      "sha256": "859067a90552751de896655b6a345fcda6f879afe98d59742e02dc53e7f3a677",
+      "size_bytes": 3528
+    },
+    {
+      "path": "submission/innovation-and-impact.md",
+      "sha256": "40a6d9ab7fc28dff059590f3d4dce0d5954093575de28f039196245ea1286fc3",
+      "size_bytes": 2223
+    },
+    {
+      "path": "submission/jury-question-bank.md",
+      "sha256": "ba6d833b76ce155971c450531afd1e3437cee43aa208b454c68c145d38ce7949",
+      "size_bytes": 2475
+    },
+    {
+      "path": "submission/submission-checklist.md",
+      "sha256": "b2129a7748a8859bd9c726d01e32b25b836d99eaefff09e25735235654a5ace4",
+      "size_bytes": 3056
+    },
+    {
+      "path": "submission/technical-overview.md",
+      "sha256": "0dd3fe74d24ba48e2015818c59d35b08926c572dae8b553426d61dd0e2adeb03",
+      "size_bytes": 4054
+    }
+  ],
+  "security_scan": {
+    "findings": [],
+    "limitations": "Does not scan Git history, binary documents, remote secrets, or all credential formats.",
+    "method": "heuristic source scan"
+  }
+}

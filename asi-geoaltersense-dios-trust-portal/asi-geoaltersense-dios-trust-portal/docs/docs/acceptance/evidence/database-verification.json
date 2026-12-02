@@ -1,0 +1,53 @@
+{
+  "captured_at_utc": "2026-11-12T09:09:25.993399+00:00",
+  "checks": [
+    {
+      "actual_result": "11.4.13-MariaDB",
+      "id": "DB-01",
+      "requirement": "MySQL/MariaDB is running at a supported version",
+      "status": "PASS"
+    },
+    {
+      "actual_result": "host=127.0.0.1; bind_address=127.0.0.1; port=3306; port_forwarded=False",
+      "id": "DB-02",
+      "requirement": "Database binds privately and is not forwarded",
+      "status": "PASS"
+    },
+    {
+      "actual_result": "7 recorded, 0 pending",
+      "id": "DB-03",
+      "requirement": "Migrations are applied and checksums match local files",
+      "status": "PASS"
+    },
+    {
+      "actual_result": "tables=32/32 expected; foreign_keys=73; secondary_indexes=162",
+      "id": "DB-SCHEMA",
+      "requirement": "All migration-declared tables, foreign keys, and indexes exist",
+      "status": "PASS"
+    },
+    {
+      "actual_result": "23 permission entries",
+      "id": "DB-PERMISSIONS",
+      "requirement": "Permission catalog is seeded",
+      "status": "PASS"
+    },
+    {
+      "actual_result": "crud_grants=True; ddl_or_global_grants=False",
+      "id": "DB-04",
+      "requirement": "Application account has scoped CRUD privileges without DDL",
+      "status": "PASS"
+    },
+    {
+      "actual_result": "synthetic_acceptance_records=1",
+      "id": "DB-CRUD",
+      "requirement": "Application account can read a synthetic persisted record",
+      "status": "PASS"
+    }
+  ],
+  "database": "arybit_population_intelligence_lab",
+  "engine": "11.4.13-MariaDB",
+  "environment": "Codespaces recovery container",
+  "host": "127.0.0.1",
+  "overall": "PASS",
+  "port": 3306
+}
