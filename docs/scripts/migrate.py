@@ -3,7 +3,7 @@
 ===============================================================================
 Project:       Arybit ASI
 Module:        ASI Python Node API
-File:          asi-atlas-node-api/docs/scripts/migrate.py
+File:          asi-atlas-node-api/aether-mercury/docs/scripts/migrate.py
 Version:       14.1.2
 Description:   Python utility module migrate for the repository runtime.
 Author:        Arybit Technologies

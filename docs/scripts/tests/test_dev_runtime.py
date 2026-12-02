@@ -2,7 +2,7 @@
 ===============================================================================
 Project:       Arybit ASI
 Module:        ASI Python Node API
-File:          asi-atlas-node-api/docs/scripts/tests/test_dev_runtime.py
+File:          asi-atlas-node-api/aether-mercury/docs/scripts/tests/test_dev_runtime.py
 Version:       14.1.2
 Description:   Python utility module test_dev_runtime for the repository runtime.
 Author:        Arybit Technologies
@@ -28,7 +28,7 @@ Constraints:
 from __future__ import annotations
 """Verify runtime URL discovery, environment validation, and UI proxy allowlists.
 
-File: asi-atlas-node-api/docs/scripts/tests/test_dev_runtime.py
+File: asi-atlas-node-api/aether-mercury/docs/scripts/tests/test_dev_runtime.py
 Scenario:
     Exercise local and Codespaces configuration, browser-safe URLs, and proxy paths.
 """

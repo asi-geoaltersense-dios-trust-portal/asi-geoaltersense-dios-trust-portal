@@ -2,7 +2,7 @@
 ===============================================================================
 Project:       Arybit ASI
 Module:        ASI Python Node API
-File:          asi-atlas-node-api/docs/scripts/tests/test_migrate.py
+File:          asi-atlas-node-api/aether-mercury/docs/scripts/tests/test_migrate.py
 Version:       14.1.2
 Description:   Python utility module test_migrate for the repository runtime.
 Author:        Arybit Technologies
@@ -28,7 +28,7 @@ Constraints:
 from __future__ import annotations
 """Verify migration configuration, ordering, naming, and checksum validation.
 
-File: asi-atlas-node-api/docs/scripts/tests/test_migrate.py
+File: asi-atlas-node-api/aether-mercury/docs/scripts/tests/test_migrate.py
 Scenario:
     Exercise validation and file-based migration planning without a database connection.
 """

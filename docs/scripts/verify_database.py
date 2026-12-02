@@ -3,7 +3,7 @@
 ===============================================================================
 Project:       Arybit ASI
 Module:        ASI Python Node API
-File:          asi-atlas-node-api/docs/scripts/verify_database.py
+File:          asi-atlas-node-api/aether-mercury/docs/scripts/verify_database.py
 Version:       14.1.2
 Description:   Python utility module verify_database for the repository runtime.
 Author:        Arybit Technologies

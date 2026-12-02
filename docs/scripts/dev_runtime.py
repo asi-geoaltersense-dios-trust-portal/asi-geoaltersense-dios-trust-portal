@@ -3,7 +3,7 @@
 ===============================================================================
 Project:       Arybit ASI
 Module:        ASI Python Node API
-File:          asi-atlas-node-api/docs/scripts/dev_runtime.py
+File:          asi-atlas-node-api/aether-mercury/docs/scripts/dev_runtime.py
 Version:       14.1.2
 Description:   Python utility module dev_runtime for the repository runtime.
 Author:        Arybit Technologies
