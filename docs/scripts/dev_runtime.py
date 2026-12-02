@@ -1,7 +1,34 @@
 #!/usr/bin/env python3
-"""Discover private service URLs and public Codespaces frontend URLs."""
+"""
+===============================================================================
+Project:       Arybit ASI
+Module:        ASI Python Node API
+File:          asi-atlas-node-api/docs/scripts/dev_runtime.py
+Version:       14.1.2
+Description:   Python utility module dev_runtime for the repository runtime.
+Author:        Arybit Technologies
+License:       Proprietary
+===============================================================================
+
+Responsibilities:
+    - Implement the dev_runtime utility behavior used by this subsystem.
+
+Dependencies:
+    - Python standard library and declared project dependencies
+
+Security:
+    - Validate inputs and keep secrets and sensitive payloads out of logs
+
+Constraints:
+    - Preserve existing runtime and public interfaces
+
+===============================================================================
+"""
+
 
 from __future__ import annotations
+"""Discover private service URLs and public Codespaces frontend URLs."""
+
 
 import argparse
 import json
@@ -104,6 +131,17 @@ def _load_registry(env: dict[str, str]) -> dict:
 
 
 def build_runtime_config(env: dict[str, str] | None = None) -> dict:
+    """Build validated service, database, and browser URL configuration.
+
+    Args:
+        env: Environment-variable mapping; defaults to the process environment.
+
+    Returns:
+        Runtime configuration containing service URLs, ports, and database settings.
+
+    Raises:
+        ValueError: If URL, port, or Codespaces configuration is invalid.
+    """
     env = os.environ if env is None else env
     registry = _load_registry(env)
     name = env.get("CODESPACE_NAME", "").strip()
@@ -182,6 +220,14 @@ def build_runtime_config(env: dict[str, str] | None = None) -> dict:
 
 
 def render_frontend_config(runtime_config: dict) -> str:
+    """Serialize browser-safe service URLs into the frontend runtime JavaScript.
+
+    Args:
+        runtime_config: Validated configuration returned by ``build_runtime_config``.
+
+    Returns:
+        JavaScript that initializes the browser runtime configuration globals.
+    """
     frontend_services = {}
     for name, config in runtime_config["services"].items():
         frontend_services[name] = {
@@ -229,6 +275,14 @@ def _write_atomic(path: Path, contents: str) -> None:
 
 
 def print_summary(runtime_config: dict) -> None:
+    """Print local service URLs, public URLs, and the private database endpoint.
+
+    Args:
+        runtime_config: Runtime configuration returned by ``build_runtime_config``.
+
+    Side Effects:
+        Writes the selected service and database endpoints to standard output.
+    """
     for service in (
         "web_ui",
         "geospatial_api",
@@ -245,6 +299,11 @@ def print_summary(runtime_config: dict) -> None:
 
 
 def main() -> int:
+    """Parse command-line options and emit or write runtime configuration.
+
+    Returns:
+        Exit status: zero on success, or two when configuration/output fails.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--json", action="store_true", help="write the runtime configuration as JSON")

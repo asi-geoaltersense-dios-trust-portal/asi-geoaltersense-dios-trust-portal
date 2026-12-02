@@ -1,7 +1,34 @@
 #!/usr/bin/env python3
-"""Plan or apply ordered MySQL/MariaDB migrations with checksum tracking."""
+"""
+===============================================================================
+Project:       Arybit ASI
+Module:        ASI Python Node API
+File:          asi-atlas-node-api/docs/scripts/migrate.py
+Version:       14.1.2
+Description:   Python utility module migrate for the repository runtime.
+Author:        Arybit Technologies
+License:       Proprietary
+===============================================================================
+
+Responsibilities:
+    - Implement the migrate utility behavior used by this subsystem.
+
+Dependencies:
+    - Python standard library and declared project dependencies
+
+Security:
+    - Validate inputs and keep secrets and sensitive payloads out of logs
+
+Constraints:
+    - Preserve existing runtime and public interfaces
+
+===============================================================================
+"""
+
 
 from __future__ import annotations
+"""Plan or apply ordered MySQL/MariaDB migrations with checksum tracking."""
+
 
 import argparse
 from contextlib import contextmanager
@@ -25,11 +52,18 @@ IDENTIFIER = re.compile(r"^[A-Za-z0-9_]+$")
 
 
 class MigrationError(RuntimeError):
+    """Represent invalid migration configuration or a failed migration operation."""
+
     pass
 
 
 @dataclass(frozen=True)
 class Connection:
+    """Store database connection parameters for the migration client.
+
+    The password is kept in memory and must not be included in logs or reports.
+    """
+
     host: str
     port: int
     database: str
@@ -39,6 +73,8 @@ class Connection:
 
 @dataclass(frozen=True)
 class Migration:
+    """Represent a validated SQL migration and its content checksum."""
+
     name: str
     version: str
     checksum: str
@@ -47,6 +83,17 @@ class Migration:
 
 
 def load_connection(env: dict[str, str] | None = None) -> Connection:
+    """Load and validate migration-user connection settings.
+
+    Args:
+        env: Environment-variable mapping; defaults to the process environment.
+
+    Returns:
+        Validated host, port, database, user, and password settings.
+
+    Raises:
+        MigrationError: If required credentials or connection values are invalid.
+    """
     env = os.environ if env is None else env
     host = env.get("MYSQL_HOST", env.get("DB_HOST", "127.0.0.1")).strip()
     database = env.get("MYSQL_DATABASE", env.get("DB_NAME", "")).strip()
@@ -76,6 +123,18 @@ def load_connection(env: dict[str, str] | None = None) -> Connection:
 
 
 def load_migrations(directory: Path = DEFAULT_MIGRATIONS) -> list[Migration]:
+    """Load ordered SQL migrations and compute checksums from their exact bytes.
+
+    Args:
+        directory: Directory containing numbered SQL migration files.
+
+    Returns:
+        Validated migrations in filename order.
+
+    Raises:
+        MigrationError: If the directory, filenames, numbering, or file contents are invalid.
+        UnicodeError: If a migration is not valid UTF-8.
+    """
     if not directory.is_dir():
         raise MigrationError(f"Migration directory does not exist: {directory}")
     migrations = []
@@ -114,6 +173,14 @@ def load_migrations(directory: Path = DEFAULT_MIGRATIONS) -> list[Migration]:
 
 
 def validate_server_version(version: str) -> None:
+    """Require a supported MySQL or MariaDB server version.
+
+    Args:
+        version: Version string returned by the database server.
+
+    Raises:
+        MigrationError: If the version is malformed or older than the supported minimum.
+    """
     match = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
     if not match:
         raise MigrationError("Could not identify MySQL/MariaDB server version")
@@ -242,6 +309,20 @@ def inspect_target(
     connection: Connection,
     migrations: list[Migration],
 ) -> tuple[str, dict[tuple[str, str], str], list[Migration]]:
+    """Verify target database identity, migration checksums, and pending work.
+
+    Args:
+        client: MySQL/MariaDB client executable.
+        options: Temporary client option file containing credentials.
+        connection: Validated database connection settings.
+        migrations: Local migrations to compare with the database registry.
+
+    Returns:
+        Server version, applied migration checksums, and pending migrations.
+
+    Raises:
+        MigrationError: If the database identity, server version, or checksums are invalid.
+    """
     response = _run_client(
         client,
         options,
@@ -280,6 +361,21 @@ def apply_migrations(
     migrations: list[Migration],
     pending: list[Migration],
 ) -> None:
+    """Apply pending migrations and record each successful checksum.
+
+    Args:
+        client: MySQL/MariaDB client executable.
+        options: Temporary client option file containing credentials.
+        connection: Validated database connection settings.
+        migrations: Complete local migration set.
+        pending: Migrations selected by ``inspect_target`` for application.
+
+    Raises:
+        MigrationError: If a migration or its registry update fails.
+
+    Side Effects:
+        Executes SQL against the target database and writes migration registry rows.
+    """
     for migration in pending:
         try:
             _run_client(
@@ -305,6 +401,14 @@ def apply_migrations(
 
 
 def main() -> int:
+    """Inspect migration state and optionally apply and verify pending migrations.
+
+    Returns:
+        Exit status: zero when inspection or application succeeds, nonzero on failure.
+
+    Security:
+        Uses a restricted migration account and temporary mode-0600 client credentials.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true", help="apply pending migrations")

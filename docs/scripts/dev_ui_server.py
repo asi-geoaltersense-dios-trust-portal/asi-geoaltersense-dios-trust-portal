@@ -1,7 +1,34 @@
 #!/usr/bin/env python3
-"""Serve the frontend with runtime URLs and same-origin private API proxies."""
+"""
+===============================================================================
+Project:       Arybit ASI
+Module:        ASI Python Node API
+File:          asi-atlas-node-api/docs/scripts/dev_ui_server.py
+Version:       14.1.2
+Description:   Python utility module dev_ui_server for the repository runtime.
+Author:        Arybit Technologies
+License:       Proprietary
+===============================================================================
+
+Responsibilities:
+    - Implement the dev_ui_server utility behavior used by this subsystem.
+
+Dependencies:
+    - Python standard library and declared project dependencies
+
+Security:
+    - Validate inputs and keep secrets and sensitive payloads out of logs
+
+Constraints:
+    - Preserve existing runtime and public interfaces
+
+===============================================================================
+"""
+
 
 from __future__ import annotations
+"""Serve the frontend with runtime URLs and same-origin private API proxies."""
+
 
 import argparse
 import http.client
@@ -33,6 +60,11 @@ HOP_BY_HOP_HEADERS = {
 
 
 class RuntimeConfigHandler(SimpleHTTPRequestHandler):
+    """Serve static frontend files and proxy configured API paths to local services.
+
+    The proxy accepts only the configured API prefixes, limits request-body size,
+    and targets loopback service ports from the validated runtime configuration.
+    """
     protocol_version = "HTTP/1.1"
     server_version = "ArybitRuntime"
     sys_version = ""
@@ -42,11 +74,13 @@ class RuntimeConfigHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, **kwargs)
 
     def end_headers(self) -> None:
+        """Add baseline browser security headers to each HTTP response."""
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         super().end_headers()
 
     def do_GET(self) -> None:
+        """Serve static content, health/runtime configuration, or an allowed API proxy."""
         route = urlsplit(self.path).path
         if route == "/healthz":
             body = json.dumps(
@@ -77,24 +111,30 @@ class RuntimeConfigHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_HEAD(self) -> None:
+        """Proxy configured API HEAD requests and otherwise serve static metadata."""
         if self._is_proxy_path(urlsplit(self.path).path):
             self._proxy()
             return
         super().do_HEAD()
 
     def do_POST(self) -> None:
+        """Forward a POST request through the configured API proxy."""
         self._proxy()
 
     def do_PUT(self) -> None:
+        """Forward a PUT request through the configured API proxy."""
         self._proxy()
 
     def do_PATCH(self) -> None:
+        """Forward a PATCH request through the configured API proxy."""
         self._proxy()
 
     def do_DELETE(self) -> None:
+        """Forward a DELETE request through the configured API proxy."""
         self._proxy()
 
     def do_OPTIONS(self) -> None:
+        """Forward an OPTIONS request through the configured API proxy."""
         self._proxy()
 
     @staticmethod
@@ -200,6 +240,14 @@ class RuntimeConfigHandler(SimpleHTTPRequestHandler):
 
 
 def main() -> int:
+    """Run the development frontend server with configured local API proxies.
+
+    Returns:
+        Exit status: zero after normal shutdown, or two for invalid startup configuration.
+
+    Side Effects:
+        Binds an HTTP server to the configured host and port until interrupted.
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=3000)

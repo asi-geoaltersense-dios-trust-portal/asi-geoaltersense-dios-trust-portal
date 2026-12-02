@@ -1,11 +1,38 @@
 #!/usr/bin/env python3
+"""
+===============================================================================
+Project:       Arybit ASI
+Module:        ASI Python Node API
+File:          asi-atlas-node-api/docs/scripts/release_bundle.py
+Version:       14.1.2
+Description:   Python utility module release_bundle for the repository runtime.
+Author:        Arybit Technologies
+License:       Proprietary
+===============================================================================
+
+Responsibilities:
+    - Implement the release_bundle utility behavior used by this subsystem.
+
+Dependencies:
+    - Python standard library and declared project dependencies
+
+Security:
+    - Validate inputs and keep secrets and sensitive payloads out of logs
+
+Constraints:
+    - Preserve existing runtime and public interfaces
+
+===============================================================================
+"""
+
+
+from __future__ import annotations
 """Build a deterministic, path-safe source release archive with SHA-256 manifest.
 
 This tool excludes local secrets, VCS metadata, caches, runtime state and prior bundles.
 It performs a conservative heuristic scan; it is not a substitute for secret scanning,
 license review, or a Git-history audit.
 """
-from __future__ import annotations
 import argparse, hashlib, json, os, re, sys, zipfile
 from pathlib import Path, PurePosixPath
 from datetime import datetime, timezone
@@ -21,6 +48,17 @@ SECRET_PATTERNS = [
 ]
 
 def safe_name(name: str) -> PurePosixPath:
+    """Validate an archive member path and return its POSIX representation.
+
+    Args:
+        name: Relative archive member path to validate.
+
+    Returns:
+        A safe, non-empty POSIX path.
+
+    Raises:
+        ValueError: If the name is absolute, traverses directories, or uses unsafe separators.
+    """
     if "\\" in name or ":" in name:
         raise ValueError(f"Unsafe archive member name: {name}")
     path = PurePosixPath(name)
@@ -29,6 +67,14 @@ def safe_name(name: str) -> PurePosixPath:
     return path
 
 def excluded(path: Path) -> bool:
+    """Return whether a path matches the release archive's exclusion rules.
+
+    Args:
+        path: Path relative to the source root.
+
+    Returns:
+        True for secret, generated, local-state, or archive files excluded from packaging.
+    """
     parts = set(path.parts)
     name = path.name
     if parts & EXCLUDED_DIRS or name in EXCLUDED_NAMES:
@@ -44,6 +90,17 @@ def excluded(path: Path) -> bool:
     return False
 
 def scan_file(path: Path) -> list[str]:
+    """Scan a bounded UTF-8 text file for configured secret-pattern matches.
+
+    Args:
+        path: Source file to scan.
+
+    Returns:
+        Labels for detected patterns; unreadable, binary, or oversized files return no labels.
+
+    Security:
+        Findings identify possible secrets and must be reviewed before packaging.
+    """
     try:
         if path.stat().st_size > 10 * 1024 * 1024:
             return []
@@ -57,6 +114,23 @@ def scan_file(path: Path) -> list[str]:
     return hits
 
 def build(root: Path, output: Path, strict: bool = True) -> dict:
+    """Build a deterministic source archive and a SHA-256 manifest.
+
+    Args:
+        root: Source tree to package.
+        output: Destination ZIP archive path.
+        strict: Reject packaging when the heuristic scanner reports possible secrets.
+
+    Returns:
+        Manifest containing file hashes, scan findings, and archive metadata.
+
+    Raises:
+        ValueError: If the root or an archive member path is invalid.
+        RuntimeError: If strict scanning finds a possible secret.
+
+    Side Effects:
+        Reads source files and writes the ZIP archive and its manifest.
+    """
     root=root.resolve(); output=output.resolve()
     if not root.is_dir(): raise ValueError(f"Project root does not exist: {root}")
     files=[]; findings=[]
@@ -85,6 +159,11 @@ def build(root: Path, output: Path, strict: bool = True) -> dict:
     return manifest
 
 def main() -> int:
+    """Parse release-bundle options and report the resulting manifest.
+
+    Returns:
+        Exit status: zero on success, or two if archive generation fails.
+    """
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output",type=Path,required=True)
