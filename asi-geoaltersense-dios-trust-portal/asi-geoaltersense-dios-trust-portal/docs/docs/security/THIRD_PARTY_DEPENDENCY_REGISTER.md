@@ -6,7 +6,7 @@
 
 | Component | Source to inventory | Release evidence required |
 |---|---|---|
-| Geospatial Python API | `asi-geoaltersense-geospatial-node-api/requirements.txt`, `requirements-prod.lock`, `requirements-dev.txt`, `requirements-gee.txt`, Docker base image | Generate SPDX/CycloneDX SBOM from the exact production lock/image; review direct/transitive licenses, vulnerabilities and notices |
+| Geospatial Python API | `asi-aion-mercury-engine-node-api/requirements.txt`, `requirements-dev.txt`, `requirements-gee.txt`, Docker base image | Generate SPDX/CycloneDX SBOM from the exact production lock/image; review direct/transitive licenses, vulnerabilities and notices |
 | PHP Gateway/Auth APIs | PHP source, runtime extensions, deployment dependencies and build artifacts in their respective repos | Inventory runtime version/extensions, libraries, base image/packages, licenses, CVEs and provenance |
 | Browser Portal | HTML/CSS/ES modules, imported libraries, fonts, map/tile services and runtime configuration | Inventory bundled and remotely loaded components, exact versions, notices, SRI/CSP and privacy implications |
 | Build/release tooling | Python release scripts, CI actions, container tooling and deployment scripts | Pin action/tool versions, document provenance, scan build dependencies and protect signing credentials |

@@ -2,7 +2,7 @@
 
 ## Current documentation status
 
-The main technical, API, deployment and security documentation was reconciled against source in the Portal, Gateway, Authentication API and Geospatial API repositories on 26 November 2026. This is source inspection only. It is not a production audit, penetration test, scientific validation, or live deployment verification.
+The main technical, API, deployment and security documentation was reconciled against source in the Portal, Gateway, Authentication API, Database API and Geospatial API repositories on 2 December 2026. This is source inspection only. It is not a production audit, penetration test, scientific validation, or live deployment verification.
 
 Focused source tests recorded for the provider-credential change:
 

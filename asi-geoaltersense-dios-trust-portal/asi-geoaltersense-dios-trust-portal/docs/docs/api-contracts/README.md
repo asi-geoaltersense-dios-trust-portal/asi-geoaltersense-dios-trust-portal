@@ -1,6 +1,6 @@
 # API and Integration Contracts
 
-This document describes source-defined contracts reviewed 26 November 2026. Runtime URLs and routes must be checked against the exact deployed release before integration. The Portal sends geospatial requests through the PHP Gateway and calls the Authentication API directly for login and session management. The Python Geospatial API and secret-valued provider-credential endpoint are not browser-facing service boundaries.
+This document describes source-defined contracts reviewed 2 December 2026. Runtime URLs and routes must be checked against the exact deployed release before integration. The Portal sends geospatial requests through the PHP Gateway and calls the Authentication API directly for login and session management. The Python Geospatial API and secret-valued provider-credential endpoint are not browser-facing service boundaries.
 
 ## Browser-facing Gateway
 

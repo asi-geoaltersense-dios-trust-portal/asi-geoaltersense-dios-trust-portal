@@ -1,6 +1,6 @@
 # Implementation and Documentation Progress
 
-## Current system snapshot — 26 November 2026
+## Current system snapshot — 2 December 2026
 
 The application references have been inspected across the Portal, Gateway, Authentication API and Geospatial API repositories. The current project documentation is being aligned to those sources.
 

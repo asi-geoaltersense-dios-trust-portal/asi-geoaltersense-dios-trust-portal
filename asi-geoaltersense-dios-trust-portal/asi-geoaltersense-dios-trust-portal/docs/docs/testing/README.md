@@ -2,7 +2,7 @@
 
 ## Current evidence
 
-On 26 November 2026, the following focused tests were run from the referenced source checkouts:
+On 26 November 2026, the following focused tests were run from source snapshots then available in the workspace:
 
 | Source | Command | Result | What it covers |
 |---|---|---|---|
@@ -15,22 +15,28 @@ These are targeted, source-level checks. They do not prove that the repositories
 
 ## Reproduce the targeted checks
 
-Run in each sibling source repository:
+Run from the workspace root (`/workspaces/asi-superintelligence-core`):
 
 ```bash
 # Geospatial API
-cd ../asi-geoaltersense-geospatial-node-api
+cd asi-aion-mercury-engine-node-api
 python -m pytest tests/test_provider_credentials.py -q
 
 # PHP Gateway
-cd ../asi-geoaltersense-gateway-node-api
+cd ../asi-aether-aion-mercury-engine-node-api
 php tests/GeospatialProviderCredentialFallbackTest.php
 php -l index.php
 php -l services/geospatial/GeospatialClient.php
 
+# Database API
+cd ../asi-aether-aion-mercury-strata-engine-node-api
+php tests/MissionQueryTest.php
+php tests/HealthEndpointTest.php
+
 # Portal ES module syntax
-node --input-type=module --check < ../asi-geoaltersense-dios-trust-portal/js/controllers/MercuryController.js
-node --input-type=module --check < ../asi-geoaltersense-dios-trust-portal/js/core/FSQConfig.js
+cd ../asi-atlas-node-api/aether-mercury
+node --input-type=module --check js/controllers/MercuryController.js
+node --input-type=module --check js/core/FSQConfig.js
 ```
 
 Install dependencies only from the source repository's supported lock/manifest. Production image builds must use the hash-locked `requirements-prod.lock` and run in CI.

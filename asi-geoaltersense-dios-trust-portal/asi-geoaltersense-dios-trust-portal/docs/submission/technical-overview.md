@@ -4,11 +4,12 @@
 
 The Mercury workflow is implemented across separate application repositories and documented here as a system, not a single deployable application:
 
-1. **Portal (`asi-geoaltersense-dios-trust-portal`)** — static ES-module frontend; authenticated Mercury workspace and settings UI.
-2. **PHP Gateway (`asi-geoaltersense-gateway-node-api`)** — public `/geoaltersense` API boundary, authenticated routing, request validation, user-context forwarding and upstream proxy.
-3. **Authentication API (`asi-authenticate-node-api`)** — user identity and allowlisted per-user provider-credential metadata endpoints.
-4. **Geospatial API (`asi-geoaltersense-geospatial-node-api`)** — FastAPI Mercury missions, dataset integrations, spatial processing, status and reports; Redis/RQ-backed mission processing is required in production.
-5. **Worker and infrastructure** — asynchronous RQ worker, Redis, approved storage, external providers, monitoring and secret management; deployment acceptance remains external.
+1. **Portal (`asi-atlas-node-api/aether-mercury`)** — static ES-module frontend; authenticated Mercury workspace and settings UI.
+2. **PHP Gateway (`asi-aether-aion-mercury-engine-node-api`)** — public `/geoaltersense` API boundary, authenticated routing, request validation, user-context forwarding and upstream proxy.
+3. **Authentication API (`asi-aether-keystone-identity-node-api`)** — user identity and allowlisted per-user provider-credential metadata endpoints.
+4. **Geospatial API (`asi-aion-mercury-engine-node-api`)** — FastAPI Mercury missions, dataset integrations, spatial processing, status and reports; Redis/RQ-backed mission processing is required in production.
+5. **Database API (`asi-aether-aion-mercury-strata-engine-node-api`)** — owner-scoped mission persistence and database-backed query operations.
+6. **Worker and infrastructure** — asynchronous RQ worker, Redis, approved storage, external providers, monitoring and secret management; deployment acceptance remains external.
 
 ## Provider settings to mission flow
 

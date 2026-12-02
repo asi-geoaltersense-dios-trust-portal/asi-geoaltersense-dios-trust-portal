@@ -10,10 +10,11 @@ The system does **not** detect mercury from satellite imagery, confirm contamina
 
 The checked source references are maintained separately:
 
-- Portal: `asi-geoaltersense-dios-trust-portal`
-- PHP Gateway: `asi-geoaltersense-gateway-node-api`
-- Authentication API: `asi-authenticate-node-api`
-- Python Geospatial API: `asi-geoaltersense-geospatial-node-api`
+- Portal: `asi-atlas-node-api/aether-mercury`
+- PHP Gateway: `asi-aether-aion-mercury-engine-node-api`
+- Database API: `asi-aether-aion-mercury-strata-engine-node-api`
+- Authentication API: `asi-aether-keystone-identity-node-api`
+- Python Geospatial API: `asi-aion-mercury-engine-node-api`
 
 The browser Portal calls authenticated Mercury routes through the PHP Gateway. The Gateway forwards identity to Auth and the Geospatial API. Mercury mission work depends on Redis/RQ in production and on a compatible worker. External provider access requires provider configuration, user/system credentials where applicable, rights review and network availability.
 

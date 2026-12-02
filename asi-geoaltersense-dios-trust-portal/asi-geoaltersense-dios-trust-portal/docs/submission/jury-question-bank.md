@@ -21,5 +21,5 @@ It keeps uncertainty visible, preserves provenance, restricts inference from pro
 ## Related documentation
 
 - [Executive summary](executive-summary.md), [technical overview](technical-overview.md), and [innovation and impact](innovation-and-impact.md)
-- [DIOS Trust Portal](../dios-trust-portal/README.md) and [responsible AI and governance](../docs/responsible-ai/README.md)
+- [Legacy DIOS material](../legacy/aion-profile/dios-trust-portal/README.md) and [responsible AI and governance](../docs/responsible-ai/README.md)
 - [Demonstration script](demonstration-script.md) and [submission checklist](submission-checklist.md)

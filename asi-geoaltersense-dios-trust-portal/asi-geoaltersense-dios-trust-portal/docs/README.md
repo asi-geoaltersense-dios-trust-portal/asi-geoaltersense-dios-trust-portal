@@ -1,65 +1,84 @@
-# AION Documentation
+# GeoAlterSense DIOS Mercury Exposure-Risk Intelligence
 
-This documentation is the architectural reference for the proposed evolution of
-ARYBIT AION into a modular intelligence engine family. It is intended for engineers,
-architects, reviewers, and future implementation agents who do not already know the
-Arybit ecosystem.
+This directory is the documentation, governance, and release-evidence package for the GeoAlterSense Mercury pilot. It is not the application monorepo.
 
-## Current status
+> **Release status: NOT PRODUCTION ACCEPTED.** Source-level workflows exist, but no production deployment, end-to-end acceptance, scientific validation, or operational sign-off is evidenced here. Do not treat a hostname or successful unit test as proof of availability or correctness.
 
-The repository is a profile and documentation repository, not an engine implementation.
-The architecture, interfaces, schemas, diagrams, security controls, and integration
-flows below are proposals unless specifically labeled otherwise. An example is not an
-endpoint, a schema is not a deployed API, and a diagram does not prove a running service.
-See [development status](01-foundation/development-status.md) for the status vocabulary.
+## System purpose
 
-## Reading path
+The Mercury workspace organizes authorized environmental evidence and prioritizes locations for human-led investigation and sampling. It does not detect mercury from imagery, confirm contamination, establish contaminant transport, measure human exposure, diagnose illness, or establish causal health outcomes.
 
-1. [Identity](01-foundation/identity.md), [terminology](01-foundation/terminology.md),
-   and [development status](01-foundation/development-status.md).
-2. [System architecture](02-architecture/system-architecture.md) and
-   [engine architecture](02-architecture/engine-architecture.md).
-3. [Engine-domain specifications](03-engine-domains/README.md), beginning with
-   [AION Core](03-engine-domains/core/README.md).
-4. [AION–AETHER integration](06-integration/aether-integration.md) and
-   [interface conventions](05-interfaces/README.md).
-5. [Security architecture](07-security/README.md), [engineering standards](09-engineering/README.md),
-   and [roadmap](10-roadmap/README.md).
+Field/laboratory measurements, source authorization, local governance, uncertainty assessment, and qualified human review are required before any environmental decision is made.
+
+## Implementation components
+
+| Component | Workspace source | Responsibility |
+|---|---|---|
+| Portal | `asi-atlas-node-api/aether-mercury` | Browser UI, authenticated workspace, mission controls, evidence views, reports and provider-settings interaction |
+| PHP Gateway | `asi-aether-aion-mercury-engine-node-api` | `/geoaltersense` route boundary, authentication, forwarding and provider-credential proxying |
+| Database API | `asi-aether-aion-mercury-strata-engine-node-api` | Geo mission persistence and database-backed mission/query operations |
+| Geospatial API and worker | `asi-aion-mercury-engine-node-api` | FastAPI routes, acquisition and analysis pipelines, mission queueing and report/artifact generation |
+
+## Runtime flow
+
+```text
+Browser Portal
+  -> HTTPS PHP Gateway /geoaltersense
+       -> Authentication API (profile and provider credentials)
+       -> Geospatial FastAPI (mission and data operations)
+            -> Redis/RQ mission queue
+            -> separately operated worker
+            -> approved local or external datasets
+
+Gateway / Database API
+  -> owner-scoped mission records
+```
+
+Source paths and configured hostnames are implementation evidence, not a live-deployment health report. Verify DNS, TLS, CORS, authentication, database connectivity, queue readiness, and deployed revisions before release.
+
+## Evidence boundary
+
+1. Measurements have explicit source classifications: direct, laboratory, field observation, satellite proxy, model estimate, derived indicator, or unverified report.
+2. Satellite alteration, terrain, hydrology, mining context and population accessibility are contextual indicators. They cannot establish mercury presence or exposure.
+3. Mission approval records workflow authorization but does not independently validate scientific data or provider rights.
+4. Reports must preserve provenance, missing evidence, uncertainty, limitations and review state.
+5. Individual health, pregnancy or clinical conclusions must not be inferred from location or proxy data.
 
 ## Documentation map
 
-| Area | Purpose |
-| --- | --- |
-| [01 Foundation](01-foundation/identity.md) | Identity, mission, terminology, philosophy, and status |
-| [02 Architecture](02-architecture/system-architecture.md) | System boundaries, components, execution, lifecycle, scale, and ADRs |
-| [03 Engine domains](03-engine-domains/README.md) | Core, inference, compute, and runtime specifications |
-| [04 Intelligence](04-intelligence/README.md) | Models, reasoning, modalities, context, memory, tools, and workloads |
-| [05 Interfaces](05-interfaces/README.md) | API, service, event, versioning, and illustrative contract conventions |
-| [06 Integration](06-integration/README.md) | AETHER, applications, and external system boundaries |
-| [07 Security](07-security/README.md) | Threat model and proposed security requirements |
-| [08 Operations](08-operations/README.md) | Observability, deployment models, and resilience |
-| [09 Engineering](09-engineering/README.md) | Repository, testing, quality, releases, and documentation practices |
-| [10 Roadmap](10-roadmap/README.md) | Progressive architecture and implementation milestones |
-| [Glossary](glossary/README.md) | Terms used consistently throughout this repository |
-| [Specifications](../specifications/README.md) | Consolidated component requirements and acceptance criteria |
-| [Schemas](../schemas/README.md) and [examples](../examples/README.md) | Illustrative, non-operational artifacts |
-| [Templates](../templates/README.md) | ADR and specification authoring templates |
+- [Mercury pilot concept](geoalterSense-mercury-exposure-risk-intelligence.md)
+- [System architecture](docs/architecture/README.md)
+- [Service inventory](docs/architecture/SERVICE_INVENTORY.md)
+- [API and integration contracts](docs/api-contracts/README.md)
+- [Deployment and operations](docs/deployment/README.md)
+- [Security](docs/security/README.md)
+- [Testing](docs/testing/README.md)
+- [Methodology](docs/methodology/README.md)
+- [Responsible AI](docs/responsible-ai/README.md)
+- [Release readiness](release/release-readiness.md)
+- [Known limitations](release/known-limitations.md)
+- [Historical audit index](docs/audit/README.md)
 
-## Architecture diagrams
+## Quick validation
 
-The diagrams are conceptual and describe intended boundaries, not deployed components:
+Run focused checks from each implementation component, not from this documentation directory:
 
-- [Ecosystem and AETHER–AION relationship](02-architecture/system-architecture.md)
-- [Engine family](02-architecture/engine-architecture.md)
-- [Execution flow and data flow](02-architecture/execution-architecture.md)
-- [Inference lifecycle and external model integration](03-engine-domains/inference/specification.md)
-- [Compute allocation and future distributed execution](03-engine-domains/compute/specification.md)
-- [Runtime workload lifecycle](03-engine-domains/runtime/specification.md)
-- [Security boundaries](07-security/threat-model.md)
+```bash
+# Geospatial API tests
+cd ../asi-aion-mercury-engine-node-api
+python -m pytest tests -q
 
-## Proposing changes
+# PHP Gateway tests
+cd ../asi-aether-aion-mercury-engine-node-api
+php tests/GeospatialProviderCredentialFallbackTest.php
 
-Record consequential architectural choices as ADRs using the
-[ADR process](02-architecture/architectural-decisions/README.md). Do not label a
-proposal accepted without maintainer approval. Update links here when adding major
-documents, and run `python3 tests/documentation/validate.py` before submitting.
+# Database API tests
+cd ../asi-aether-aion-mercury-strata-engine-node-api
+php tests/MissionQueryTest.php
+
+# Portal JavaScript syntax
+cd ../asi-atlas-node-api/aether-mercury
+node --input-type=module --check js/controllers/MercuryController.js
+```
+
+These checks do not replace live integration, browser acceptance, tenancy isolation, provider-rights review, scientific validation, or production health tests.

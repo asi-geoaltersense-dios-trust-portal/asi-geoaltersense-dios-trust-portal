@@ -8,7 +8,7 @@ The workflow does not detect mercury from satellites, confirm contamination, qua
 
 ## Implementation
 
-The Portal, PHP Gateway, Authentication API and Python Geospatial API are developed in separate repositories. Source includes authenticated Mercury mission routes and approval/status/report flows, provider catalog and data operations, measurement metadata validation, exploratory sampling-priority requests, and a per-user provider-credential lifecycle.
+The Portal, PHP Gateway, Authentication API, Database API and Python Geospatial API are maintained as separate workspace components. Source includes authenticated Mercury mission routes and approval/status/report flows, provider catalog and data operations, measurement metadata validation, exploratory sampling-priority requests, and a per-user provider-credential lifecycle.
 
 The Portal submits credential updates to the Gateway; the Gateway proxies them to the authenticated user's Auth record. The Portal sees only configured/not-configured flags. For missions, Gateway passes selected-provider credentials to the Geospatial API, which validates provider matching and encrypts user values before asynchronous mission persistence.
 

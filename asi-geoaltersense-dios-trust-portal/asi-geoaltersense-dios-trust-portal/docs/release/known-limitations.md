@@ -1,6 +1,6 @@
 # Known Limitations and Production Blockers
 
-This list reflects the source and evidence reviewed on 26 November 2026. It is not exhaustive and should be reconciled with each release's live test results.
+This list reflects the workspace source and evidence reviewed on 2 December 2026. It is not exhaustive and should be reconciled with each release's live test results.
 
 ## Deployment and operations
 
