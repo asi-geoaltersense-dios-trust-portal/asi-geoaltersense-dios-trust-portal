@@ -3,7 +3,7 @@
 Project:       Arybit ASI
 Module:        ASI Python Node API
 File:          asi-atlas-node-api/aether-mercury/docs/scripts/tests/test_migrate.py
-Version:       1.0.0.1.1
+Version:       1.0.0.1.2
 Description:   Python utility module test_migrate for the repository runtime.
 Author:        Arybit Technologies
 License:       Proprietary
