@@ -6,6 +6,12 @@ API** and describe its entry point as an API gateway. This is a source-based
 description of the repository, not evidence that the service is deployed or
 that every configured capability is enabled.
 
+The configured production application URL is
+`https://aether-aion-mercury-engine.arybit.co.ke`. Geospatial and alteration
+clients target `https://aion-mercury-engine.arybit.co.ke`, while the AI gateway
+client defaults to `https://aether-aion-engine.arybit.co.ke`. These configured
+destinations do not establish production reachability.
+
 ## Current implementation
 
 The primary request handler and route dispatch are in [`../index.php`](../index.php).

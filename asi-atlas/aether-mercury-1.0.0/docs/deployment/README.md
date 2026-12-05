@@ -52,10 +52,10 @@ If `GEE_ENABLED=true`, configure a valid `GEE_PROJECT_ID` and `GEE_EXPORT_BUCKET
 The PHP Gateway must have HTTPS cURL support and a secret-safe runtime configuration. Configure:
 
 ```text
-AUTH_API_BASE=https://asi-authenticate-node-api.arybit.co.ke
-AUTH_USERINFO_URL=https://asi-authenticate-node-api.arybit.co.ke/users/me
-AUTH_SOCIAL_KEYS_URL=https://asi-authenticate-node-api.arybit.co.ke/users/me/social-keys
-AUTH_PROVIDER_CREDENTIALS_URL=https://asi-authenticate-node-api.arybit.co.ke/users/me/provider-credentials
+AUTH_API_BASE=https://aether-keystone-identity.arybit.co.ke
+AUTH_USERINFO_URL=https://aether-keystone-identity.arybit.co.ke/users/me
+AUTH_SOCIAL_KEYS_URL=https://aether-keystone-identity.arybit.co.ke/users/me/social-keys
+AUTH_PROVIDER_CREDENTIALS_URL=https://aether-keystone-identity.arybit.co.ke/users/me/provider-credentials
 GEOSPATIAL_API_BASE_URL=<private Geospatial API origin>
 ```
 

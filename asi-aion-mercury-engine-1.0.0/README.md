@@ -7,11 +7,13 @@ Arybit ecosystem.
 
 ## Current status
 
-The repository is a profile and documentation repository, not an engine implementation.
-The architecture, interfaces, schemas, diagrams, security controls, and integration
-flows below are proposals unless specifically labeled otherwise. An example is not an
-endpoint, a schema is not a deployed API, and a diagram does not prove a running service.
-See [development status](01-foundation/development-status.md) for the status vocabulary.
+This documentation directory describes the proposed AION architecture. The parent
+repository also contains a Python service configured for
+`https://aion-mercury-engine.arybit.co.ke`. That configured hostname does not prove
+the service is deployed or reachable. The architecture, interfaces, schemas,
+diagrams, security controls, and integration flows below remain proposals unless
+specifically labeled otherwise. See
+[development status](01-foundation/development-status.md) for the status vocabulary.
 
 ## Reading path
 

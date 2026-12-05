@@ -2,6 +2,10 @@
 
 **Repository status: PHP gateway source and two test scripts are present. Deployment and production behavior are unverified here.**
 
+The configured production target is
+`https://aether-aion-mercury-strata-engine.arybit.co.ke`; no live deployment or
+production connectivity is verified by this repository.
+
 ## Evidence in this repository
 
 The root [`index.php`](../../index.php) implements a PHP HTTP gateway and

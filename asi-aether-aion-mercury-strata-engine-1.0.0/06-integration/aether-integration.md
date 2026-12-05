@@ -1,6 +1,12 @@
 # AION–AETHER Integration Contract
 
-**Status: Proposed; no production endpoints, credentials, or live integration are defined.**
+**Status: Proposed; a production host is configured, but live integration is unverified.**
+
+The configured service host is
+`https://aether-aion-mercury-strata-engine.arybit.co.ke`. This identifies the
+production target only; it does not define an integration contract or prove
+availability. Credentials and environment-specific settings remain external
+configuration.
 
 ## Complementary responsibilities
 
@@ -72,7 +78,8 @@ Integrated and standalone behavior must state which provider supplies each contr
 
 Delegated identity format, token audience/expiry, service discovery, event transport,
 data residency, tenant model, and responsibility for durable workload state require
-joint maintainer and security review. No production URL is defined here.
+joint maintainer and security review. The configured host above does not change
+those open contract decisions.
 
 Related: [ADR-0002](../02-architecture/architectural-decisions/ADR-0002-aion-aether-boundary.md),
 [service contracts](../05-interfaces/service-contracts.md), [security](../07-security/README.md).

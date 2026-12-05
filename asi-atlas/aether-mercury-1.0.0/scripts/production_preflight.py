@@ -41,7 +41,7 @@ for key in ("REDIS_URL","STORAGE_JWT_SECRET","CORS_ORIGINS"):
     if not get(key): errors.append(f"Missing required production setting: {key}")
 auth=get("AUTH_MODE") or "remote"
 if auth!="remote": errors.append("Production AUTH_MODE must be remote")
-auth_url=urlsplit(get("AUTH_API_BASE") or "https://asi-authenticate-node-api.arybit.co.ke")
+auth_url=urlsplit(get("AUTH_API_BASE") or "https://aether-keystone-identity.arybit.co.ke")
 if auth_url.scheme!="https" or not auth_url.hostname or auth_url.username or auth_url.password:
     errors.append("AUTH_API_BASE must be an HTTPS URL without embedded credentials")
 if get("DIOS_ALLOW_SQLITE_PRODUCTION").lower() in {"1","true","yes"}:

@@ -1,6 +1,13 @@
 # AION–AETHER Integration Contract
 
-**Status: Proposed; no production endpoints, credentials, or live integration are defined.**
+**Status: Proposed; production destinations are configured, but live integration is unverified.**
+
+The PHP application is configured for
+`https://aether-aion-mercury-engine.arybit.co.ke`. Its geospatial and alteration
+clients target `https://aion-mercury-engine.arybit.co.ke`, and its AI gateway
+client defaults to `https://aether-aion-engine.arybit.co.ke`. These hostnames do
+not define an integration contract or confirm that the services are reachable.
+Credentials and environment-specific settings remain external configuration.
 
 ## Complementary responsibilities
 
@@ -72,7 +79,8 @@ Integrated and standalone behavior must state which provider supplies each contr
 
 Delegated identity format, token audience/expiry, service discovery, event transport,
 data residency, tenant model, and responsibility for durable workload state require
-joint maintainer and security review. No production URL is defined here.
+joint maintainer and security review. The configured destinations above do not
+change those open contract decisions.
 
 Related: [ADR-0002](../02-architecture/architectural-decisions/ADR-0002-aion-aether-boundary.md),
 [service contracts](../05-interfaces/service-contracts.md), [security](../07-security/README.md).

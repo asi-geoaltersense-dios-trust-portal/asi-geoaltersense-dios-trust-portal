@@ -1,6 +1,11 @@
 # AION–AETHER Integration Contract
 
-**Status: Proposed; no production endpoints, credentials, or live integration are defined.**
+**Status: Proposed; the AION service target is configured, but live AETHER integration is unverified.**
+
+The configured AION service production URL is
+`https://aion-mercury-engine.arybit.co.ke`. This identifies the service host only; it
+does not define an integration endpoint contract or prove production availability.
+Credentials and environment-specific settings remain external configuration.
 
 ## Complementary responsibilities
 
@@ -37,7 +42,8 @@ sequenceDiagram
 ```
 
 This sequence is illustrative. It does not prescribe token format, trust keys, transport,
-endpoint path, or deployment topology.
+endpoint path, or deployment topology. The configured service URL above does not
+change those open contract decisions.
 
 ## Contract areas
 
@@ -72,7 +78,8 @@ Integrated and standalone behavior must state which provider supplies each contr
 
 Delegated identity format, token audience/expiry, service discovery, event transport,
 data residency, tenant model, and responsibility for durable workload state require
-joint maintainer and security review. No production URL is defined here.
+joint maintainer and security review. The URL above identifies the configured
+production destination only; live integration remains unverified.
 
 Related: [ADR-0002](../02-architecture/architectural-decisions/ADR-0002-aion-aether-boundary.md),
 [service contracts](../05-interfaces/service-contracts.md), [security](../07-security/README.md).

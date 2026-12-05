@@ -34,9 +34,9 @@ Browser Portal
 
 Default public service origins found in source configuration:
 
-- Portal/Gateway: `https://asi-geoaltersense-mercury-gateway-node-api.arybit.co.ke`
+- Portal/Gateway: `https://aether-aion-mercury-engine.arybit.co.ke`
 - Authentication: `https://asi-authenticate-node-api.arybit.co.ke`
-- Geospatial: `https://asi-mercury-geospatial-node-api.arybit.co.ke`
+- Geospatial: `https://aion-mercury-engine.arybit.co.ke`
 - Browser-facing Gateway prefix: `/geoaltersense`
 
 These are configured URLs, not a live-service health report. Verify DNS, TLS, deployment version, CORS, authentication, and readiness in the target environment.

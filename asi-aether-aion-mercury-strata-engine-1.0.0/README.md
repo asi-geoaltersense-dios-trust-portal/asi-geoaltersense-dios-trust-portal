@@ -6,6 +6,10 @@ API** and describe its entry point as an API gateway. This is a source-based
 description of the repository, not evidence that the service is deployed or
 that every configured capability is enabled.
 
+The configured production URL is
+`https://aether-aion-mercury-strata-engine.arybit.co.ke`. This target does not
+establish that the service is deployed or reachable.
+
 ## Current implementation
 
 The primary request handler and route dispatch are in [`../index.php`](../index.php).

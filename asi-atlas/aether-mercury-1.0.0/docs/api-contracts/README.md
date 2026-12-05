@@ -7,7 +7,7 @@ This document describes source-defined contracts reviewed 2 December 2026. Runti
 Base URL configured in the Portal:
 
 ```text
-https://asi-geoaltersense-mercury-gateway-node-api.arybit.co.ke/geoaltersense
+https://aether-aion-mercury-engine.arybit.co.ke/geoaltersense
 ```
 
 Mercury routes are authenticated unless explicitly noted:

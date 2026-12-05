@@ -4,11 +4,11 @@
 
 ## Repository evidence
 
-The repository currently contains a public profile README, brand material, and
-architecture documentation. No engine implementation, deployed API, model-serving
-integration, compute scheduler, runtime service, or production environment is
-established by these files. Reassess this statement against repository contents before
-making future status claims.
+The repository contains a Python ASGI service implementation and automated tests.
+Its configured production hostname is
+`https://aion-mercury-engine.arybit.co.ke`; configuration alone does not establish a
+live deployment, production connectivity, or model-serving availability. The
+architecture documentation remains proposed unless a document states otherwise.
 
 ## Status vocabulary
 
