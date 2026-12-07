@@ -1,7 +1,7 @@
 # AION Engine API Documentation
 
 This documentation is aligned with the PHP application in
-`asi-aether-aion-engine-node-api/`. Source headers identify it as the **ASI Node
+`asi-aether-aion-mercury-engine-node-api/`. Source headers identify it as the **ASI Node
 API** and describe its entry point as an API gateway. This is a source-based
 description of the repository, not evidence that the service is deployed or
 that every configured capability is enabled.
@@ -9,7 +9,7 @@ that every configured capability is enabled.
 The configured production application URL is
 `https://aether-aion-mercury-engine.arybit.co.ke`. Geospatial and alteration
 clients target `https://aion-mercury-engine.arybit.co.ke`, while the AI gateway
-client defaults to `https://aether-aion-engine.arybit.co.ke`. These configured
+client defaults to `https://aether-aion-mercury-engine.arybit.co.ke`. These configured
 destinations do not establish production reachability.
 
 ## Current implementation

@@ -5,9 +5,12 @@
 The PHP application is configured for
 `https://aether-aion-mercury-engine.arybit.co.ke`. Its geospatial and alteration
 clients target `https://aion-mercury-engine.arybit.co.ke`, and its AI gateway
-client defaults to `https://aether-aion-engine.arybit.co.ke`. These hostnames do
+client defaults to `https://aether-aion-mercury-engine.arybit.co.ke`. These hostnames do
 not define an integration contract or confirm that the services are reachable.
-Credentials and environment-specific settings remain external configuration.
+Authentication requests default to
+`https://aether-keystone-identity.arybit.co.ke`, and mission persistence uses
+`https://aether-aion-mercury-strata-engine.arybit.co.ke`. Credentials and
+environment-specific settings remain external configuration.
 
 ## Complementary responsibilities
 
@@ -67,6 +70,23 @@ endpoint path, or deployment topology.
    signals. No raw prompt collection by default.
 10. **Errors:** stable safe codes and correlation references; do not expose credentials,
     internal stack traces, or sensitive infrastructure details.
+
+## Atlas browser console logs
+
+The Atlas Mercury console bridge sends redacted browser log events to the Aether Mercury
+API at `https://aether-aion-mercury-engine.arybit.co.ke/geoaltersense/asi_atlas_aether_log`.
+The bridge omits browser credentials, batches at most ten events, and retries batches
+that are not accepted. The API validates the browser origin and payload, sanitizes
+fields again server-side, and appends JSON Lines records to the private root-level file
+`asi_atlas_aether-X.Y.Z.log` (default version `1.0.0`). Direct web access to these log
+files is denied; each versioned file is capped at 1 MiB.
+
+The authenticated Mercury deployment uploader requests a bounded snapshot of the
+matching versioned log through the deployment receiver. It verifies the byte count and
+SHA-256 response headers before atomically saving
+`log/asi_atlas_aether-X.Y.Z.log` under the selected local engine source. A not-yet-created
+remote log is returned as a valid empty snapshot. The application error log remains a
+separate file, `log/error_log.log`.
 
 ## Standalone mode
 

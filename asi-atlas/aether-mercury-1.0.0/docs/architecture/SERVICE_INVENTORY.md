@@ -19,7 +19,7 @@
 The source repositories contain these default hosts:
 
 - Portal/Gateway: `aether-aion-mercury-engine.arybit.co.ke`
-- Auth: `asi-authenticate-node-api.arybit.co.ke`
+- Auth: `aether-keystone-identity.arybit.co.ke`
 - Geospatial: `aion-mercury-engine.arybit.co.ke`
 
 Configured values are defaults and can be overridden. Confirm the final production URLs, certificates, upstream allowlists and actual deployment revisions before release.
