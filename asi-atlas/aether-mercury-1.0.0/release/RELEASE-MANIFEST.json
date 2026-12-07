@@ -1238,7 +1238,7 @@
       "size_bytes": 17824
     },
     {
-      "path": "geoaltersense/web-ui/img/arybit-geoaltersense-icon.svg",
+      "path": "geoaltersense/web-ui/img/atlas-mercury.svg",
       "sha256": "2a7343d275fc8109c4e902fa00c6950b6a961f3fe34c01b6d459311991abe573",
       "size_bytes": 259
     },
@@ -1248,57 +1248,57 @@
       "size_bytes": 52260
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/AtlasData.js",
+      "path": "geoaltersense/web-ui/js/controllers/atlas-data.js",
       "sha256": "6dba7c49cced18b5d8145e8b267675a8d699d83be9c3eeb47d29848e3197e585",
       "size_bytes": 5054
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/AuthController.js",
+      "path": "geoaltersense/web-ui/js/controllers/auth-controller.js",
       "sha256": "4c66ebd9f1da833b1bef207beca0affef8ee2b47a7ff45ac00ccc4866cf567bb",
       "size_bytes": 21444
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/ComposerController.js",
+      "path": "geoaltersense/web-ui/js/controllers/composer-controller.js",
       "sha256": "62264c36efae7c78dfc31e81b8cc54c18eed26688c12d6e3d150b5faf9d08e77",
       "size_bytes": 31962
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/DataController.js",
+      "path": "geoaltersense/web-ui/js/controllers/data-controller.js",
       "sha256": "a381b0d10c5f37343dc0417cae42316a940c392280bf52b5b7b0fa6be8da53a1",
       "size_bytes": 25500
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/HealthController.js",
+      "path": "geoaltersense/web-ui/js/controllers/health-controller.js",
       "sha256": "4e39eb85ba8935c75482f4d6cc6f1fac6c6b61bf8603e1998fe7327e17b142ea",
       "size_bytes": 24329
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/InspectorController.js",
+      "path": "geoaltersense/web-ui/js/controllers/inspector-controller.js",
       "sha256": "67a4f6e2f22a8a246089a3d4510c4949f7d6bca3323cc8dcbdd3e3324c0964f9",
       "size_bytes": 31419
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/MapController.js",
+      "path": "geoaltersense/web-ui/js/controllers/map-controller.js",
       "sha256": "011da6988a2efa44d532a266c1f64f51250437cfcc7d0ef360c76726839ba62e",
       "size_bytes": 43311
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/MercuryController.js",
+      "path": "geoaltersense/web-ui/js/controllers/mercury-controller.js",
       "sha256": "16cf819e419f48e3106a3bfb4e3912e7a3775aa565d48e7195d29bfbec4d7b04",
       "size_bytes": 62171
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/MissionController.js",
+      "path": "geoaltersense/web-ui/js/controllers/mission-controller.js",
       "sha256": "1d25cb5cf895879f381b72068d592a393658e4fd0e54742925733903af91263b",
       "size_bytes": 37373
     },
     {
-      "path": "geoaltersense/web-ui/js/controllers/ReportController.js",
+      "path": "geoaltersense/web-ui/js/controllers/report-controller.js",
       "sha256": "6921c1f88e1b3d6547a4f4a6aaa77119057c9d1b7e33237920cfeea1c63608a3",
       "size_bytes": 17988
     },
     {
-      "path": "geoaltersense/web-ui/js/core/Cursor.js",
+      "path": "geoaltersense/web-ui/js/core/cursor.js",
       "sha256": "f626878378ab308ffb897aad847628a9a232d969a319ee01e5074fb1fb5a2aa9",
       "size_bytes": 31280
     },
@@ -1308,42 +1308,42 @@
       "size_bytes": 81574
     },
     {
-      "path": "geoaltersense/web-ui/js/core/FSQApiClient.js",
+      "path": "geoaltersense/web-ui/js/core/fsq-api-client.js",
       "sha256": "92bd6a30f731e5d40dc999baa2f15aa50fad6ecd57a65fef52e846126cf9019b",
       "size_bytes": 30349
     },
     {
-      "path": "geoaltersense/web-ui/js/core/FSQConfig.js",
+      "path": "geoaltersense/web-ui/js/core/fsq-config.js",
       "sha256": "38117d12c4aa400908452b3bb9391a59298949ad63d2e1f5e6d8cf4812f12d85",
       "size_bytes": 66982
     },
     {
-      "path": "geoaltersense/web-ui/js/core/FSQEventBus.js",
+      "path": "geoaltersense/web-ui/js/core/fsq-event-bus.js",
       "sha256": "f5c36f750b80f72306477619217bf944d981d90deb3f422bc151c686f0462312",
       "size_bytes": 15876
     },
     {
-      "path": "geoaltersense/web-ui/js/core/HealthController.js",
+      "path": "geoaltersense/web-ui/js/core/health-controller.js",
       "sha256": "b1255afcd1bae1975b8aa030268815d43384bf55c8de1118763993253620eaa3",
       "size_bytes": 24221
     },
     {
-      "path": "geoaltersense/web-ui/js/core/HealthStatus.js",
+      "path": "geoaltersense/web-ui/js/core/health-status.js",
       "sha256": "178e1562aac7033b2e7ca6f453219cbf99218f973304e91c00b7c19cec0dc5e6",
       "size_bytes": 254
     },
     {
-      "path": "geoaltersense/web-ui/js/core/IntelligentSim.js",
+      "path": "geoaltersense/web-ui/js/core/intelligent-sim.js",
       "sha256": "3fa05a82636fd225a1ee9460b2f77f75e2fefdf1b87871e50da99c57e65b5732",
       "size_bytes": 63163
     },
     {
-      "path": "geoaltersense/web-ui/js/core/Utils.js",
+      "path": "geoaltersense/web-ui/js/core/utils.js",
       "sha256": "7bcf8140016d208cf0ae9ad76221b41d275be0d317439ad269267f784ee1aa4b",
       "size_bytes": 31008
     },
     {
-      "path": "geoaltersense/web-ui/js/fsqspatialagent.js",
+      "path": "geoaltersense/web-ui/js/fsq-spatial-agent.js",
       "sha256": "95d0c794724dde61442324eaf9a6474faa0ed0cbb887205ea2c9cc8d778f2bc5",
       "size_bytes": 188112
     },
@@ -1353,17 +1353,17 @@
       "size_bytes": 738
     },
     {
-      "path": "geoaltersense/web-ui/js/services/AlterationService.js",
+      "path": "geoaltersense/web-ui/js/services/alteration-service.js",
       "sha256": "0545efa5e5812250385e4a08a074d628151f1032fd3e40907170c5d5f7b6defd",
       "size_bytes": 29766
     },
     {
-      "path": "geoaltersense/web-ui/js/services/EIKGService.js",
+      "path": "geoaltersense/web-ui/js/services/eikg-service.js",
       "sha256": "35decaf3d24d729b67c2b948f132da989c6d90a7a51dc8259ecdd8392823c05e",
       "size_bytes": 34685
     },
     {
-      "path": "geoaltersense/web-ui/js/services/STACService.js",
+      "path": "geoaltersense/web-ui/js/services/stac-service.js",
       "sha256": "6f2d57a1ad779cde3bd82945157baa256678c13f96dddc9b7aee314312bf4692",
       "size_bytes": 31909
     },

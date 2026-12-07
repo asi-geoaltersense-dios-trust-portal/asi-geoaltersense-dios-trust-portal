@@ -73,7 +73,7 @@ cd ../asi-geoaltersense-gateway-node-api
 php tests/GeospatialProviderCredentialFallbackTest.php
 
 # Check Portal module syntax (Node.js required; no dependencies are installed)
-node --input-type=module --check < ../asi-geoaltersense-dios-trust-portal/js/controllers/MercuryController.js
+node --input-type=module --check < ../asi-geoaltersense-dios-trust-portal/js/controllers/mercury-controller.js
 ```
 
 These focused checks do not replace full locked-dependency suites, live Auth/Gateway/Geospatial contract tests, browser tests, provider acceptance, or production health checks. See [testing](docs/testing/README.md).

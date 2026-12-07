@@ -78,7 +78,7 @@ php tests/MissionQueryTest.php
 
 # Portal JavaScript syntax
 cd ../asi-atlas-node-api/aether-mercury
-node --input-type=module --check js/controllers/MercuryController.js
+node --input-type=module --check js/controllers/mercury-controller.js
 ```
 
 These checks do not replace live integration, browser acceptance, tenancy isolation, provider-rights review, scientific validation, or production health tests.

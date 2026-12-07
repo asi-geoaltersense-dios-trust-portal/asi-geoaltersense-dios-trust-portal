@@ -8,7 +8,7 @@ On 26 November 2026, the following focused tests were run from source snapshots 
 |---|---|---|---|
 | Geospatial API | `python -m pytest tests/test_provider_credentials.py -q` | 8 passed | Credential schema/redaction, provider matching, encryption round-trip/tamper rejection, request-scoped overrides |
 | PHP Gateway | `php tests/GeospatialProviderCredentialFallbackTest.php` | Passed | Selected-provider fallback behavior and avoiding unrelated credential forwarding |
-| Portal | `node --input-type=module --check < js/controllers/MercuryController.js` | Passed at the credential UI integration change | JavaScript parse/syntax only |
+| Portal | `node --input-type=module --check < js/controllers/mercury-controller.js` | Passed at the credential UI integration change | JavaScript parse/syntax only |
 | PHP source | `php -l` on edited Gateway/Auth files | Passed at the relevant change | PHP syntax only |
 
 These are targeted, source-level checks. They do not prove that the repositories currently share the same deployed revision, that services are reachable, or that a user can complete an end-to-end production workflow. Historical test counts in dated audit reports refer to different source snapshots and are not current suite results.
@@ -35,8 +35,8 @@ php tests/HealthEndpointTest.php
 
 # Portal ES module syntax
 cd ../asi-atlas-node-api/aether-mercury
-node --input-type=module --check js/controllers/MercuryController.js
-node --input-type=module --check js/core/FSQConfig.js
+node --input-type=module --check js/controllers/mercury-controller.js
+node --input-type=module --check js/core/fsq-config.js
 ```
 
 Install dependencies only from the source repository's supported lock/manifest. Production image builds must use the hash-locked `requirements-prod.lock` and run in CI.
